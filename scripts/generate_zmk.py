@@ -1,5 +1,5 @@
 """
-Step 4 ZMK Firmware Repository Generator & Validator for FORGE-75 (Split75-ChocV2).
+Step 4 ZMK Firmware Repository Generator & Validator for SPINE-75 (Split75-ChocV2).
 Pulls exact 86-key coordinates from layout_spec.py and exact 19/21 GPIO pinout from
 pinout_spec.py so KiCad PCB and ZMK Devicetree are 100.00% guaranteed bit-identical!
 
@@ -41,7 +41,7 @@ config SHIELD_SPLIT75_RIGHT
 if SHIELD_SPLIT75_LEFT
 
 config ZMK_KEYBOARD_NAME
-    default "FORGE-75"
+    default "SPINE-75"
 
 config ZMK_SPLIT_ROLE_CENTRAL
     default y
@@ -112,7 +112,7 @@ def generate_layouts_and_dtsi():
         "/ {\n"
         "    physical_layout0: physical_layout_0 {\n"
         '        compatible = "zmk,physical-layout";\n'
-        '        display-name = "FORGE-75 Standard 16U";\n'
+        '        display-name = "SPINE-75 Standard 16U";\n'
         "        kscan = <&kscan0>;\n"
         "        transform = <&default_transform>;\n"
         "        keys\n"
@@ -132,7 +132,7 @@ def generate_layouts_and_dtsi():
         "/ {\n"
         "    physical_layout0: physical_layout_0 {\n"
         '        compatible = "zmk,physical-layout";\n'
-        '        display-name = "FORGE-75 Standard 16U";\n'
+        '        display-name = "SPINE-75 Standard 16U";\n'
         "        kscan = <&kscan0>;\n"
         "        transform = <&default_transform>;\n"
         "        keys  // 86 keys + 2 forehead encoder clicks (88 total)\n"
@@ -390,7 +390,7 @@ CONFIG_ZMK_DISPLAY=n
     # User-level shared config (config/split75.conf — strictly valid on BOTH Central & Peripheral!)
     write(CFG_DIR / "split75.conf", """
 # ==============================================================================
-# FORGE-75 (Split75-ChocV2) Shared ZMK User Configuration (Left + Right)
+# SPINE-75 (Split75-ChocV2) Shared ZMK User Configuration (Left + Right)
 # ==============================================================================
 
 # --- 1. Strong Wireless RF & Battery Reporting ---
@@ -428,7 +428,7 @@ CONFIG_NFCT_PINS_AS_GPIOS=y
 def generate_keymap():
     keymap_txt = """
 /*
- * FORGE-75 (Split75-ChocV2) Default Keymap
+ * SPINE-75 (Split75-ChocV2) Default Keymap
  * 88 Logical Bindings per Layer:
  *   - 86 Physical Keys (Left 37 + Right 49)
  *   -  2 Forehead Encoder Push Switches:
@@ -571,7 +571,7 @@ manifest:
 """)
 
     write(ZMK_DIR / "build.yaml", """
-# FORGE-75 (Split75-ChocV2) GitHub Actions Cloud Build Matrix
+# SPINE-75 (Split75-ChocV2) GitHub Actions Cloud Build Matrix
 # Builds 3 ready-to-flash UF2 firmware files:
 #   1. split75_left  (Central + 1.3" SH1106 Bongo Cat OLED + ZMK Studio)
 #   2. split75_right (Peripheral + EC11 + 49 RGB)
@@ -582,19 +582,19 @@ include:
     shield: split75_left nice_oled
     snippet: studio-rpc-usb-uart
     cmake-args: -DCONFIG_ZMK_STUDIO=y
-    artifact-name: forge75_left_central
+    artifact-name: spine75_left_central
 
   - board: nice_nano_v2
     shield: split75_right
-    artifact-name: forge75_right_peripheral
+    artifact-name: spine75_right_peripheral
 
   - board: nice_nano_v2
     shield: settings_reset
-    artifact-name: forge75_settings_reset
+    artifact-name: spine75_settings_reset
 """)
 
     write(WF_DIR / "build.yml", """
-name: Build FORGE-75 ZMK Firmware
+name: Build SPINE-75 ZMK Firmware
 
 on:
   push:
@@ -610,7 +610,7 @@ jobs:
 """)
 
     write(ROOT / "docs" / "ZMK_Firmware_Guide.md", """
-# FORGE-75 (Split75-ChocV2) ZMK 固件使用与刷机指南
+# SPINE-75 (Split75-ChocV2) ZMK 固件使用与刷机指南
 
 本仓库根目录已内置完整的 ZMK 配置（`.github/workflows/build.yml`、`build.yaml`、`config/`），推送至 GitHub 即可自动触发 GitHub Actions 云编译，无需在本地配置 Zephyr 编译环境。
 
@@ -629,27 +629,25 @@ jobs:
 ---
 
 ## 2. GitHub Actions 一键云编译步骤
-1. 在 GitHub 新建一个仓库（例如 `zmk-config-forge75`），将本 `zmk-config/` 文件夹内的**所有内容**（含 `.github/`、`build.yaml`、`config/`）推送到 `main` 分支：
+1. 将本仓库推送至 GitHub（如 `SPINE-75`），或直接 Fork 本仓库：
    ```bash
-   cd zmk-config
-   git init -b main
    git add .
-   git commit -m "feat: initial FORGE-75 ZMK firmware"
-   git remote add origin https://github.com/<你的用户名>/zmk-config-forge75.git
+   git commit -m "feat: SPINE-75 ZMK firmware"
+   git remote set-url origin https://github.com/<你的用户名>/SPINE-75.git
    git push -u origin main
    ```
 2. 打开仓库的 **Actions** 页面，等待约 2~3 分钟绿勾通过，下载产物 `firmware.zip`，解压后得到 3 个 `.uf2` 文件：
-   - `forge75_left_central.uf2`（刷入**左半边** SuperMini nRF52840）
-   - `forge75_right_peripheral.uf2`（刷入**右半边** SuperMini nRF52840）
-   - `forge75_settings_reset.uf2`（首次配对或换主控异常时用于清空配对记录）
+   - `spine75_left_central.uf2`（刷入**左半边** SuperMini nRF52840）
+   - `spine75_right_peripheral.uf2`（刷入**右半边** SuperMini nRF52840）
+   - `spine75_settings_reset.uf2`（首次配对或换主控异常时用于清空配对记录）
 
 ---
 
 ## 3. 首次刷机与左右分体配对步骤
-1. 用 USB-C 连左半边 → 用卡针**双击背面复位孔** → 电脑弹出 `NICENANO` U 盘 → 拖入 `forge75_left_central.uf2`（自动重启即完成）。
-2. 用 USB-C 连右半边 → **双击背面复位孔** → 拖入 `forge75_right_peripheral.uf2`。
-3. 拔线、同时打开左右两半的物理电源开关，约 2~3 秒后左右半边自动完成无线配对；电脑/手机搜索蓝牙设备 **`FORGE-75`** 连接即可。
-4. *(若日后左右连不上：先给左右两边都刷一遍 `forge75_settings_reset.uf2`，再重新分别刷入左/右正式固件即可秒恢复。)*
+1. 用 USB-C 连左半边 → 用卡针**双击背面复位孔** → 电脑弹出 `NICENANO` U 盘 → 拖入 `spine75_left_central.uf2`（自动重启即完成）。
+2. 用 USB-C 连右半边 → **双击背面复位孔** → 拖入 `spine75_right_peripheral.uf2`。
+3. 拔线、同时打开左右两半的物理电源开关，约 2~3 秒后左右半边自动完成无线配对；电脑/手机搜索蓝牙设备 **`SPINE-75`** 连接即可。
+4. *(若日后左右连不上：先给左右两边都刷一遍 `spine75_settings_reset.uf2`，再重新分别刷入左/右正式固件即可秒恢复。)*
 
 ---
 

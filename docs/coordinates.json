@@ -1398,7 +1398,7 @@
     },
     {
       "mod_id": "R_NAMEPLATE",
-      "label": "FORGE-75 黄铜铭牌 (60×16)",
+      "label": "SPINE-75 磁吸铭牌 (60×16)",
       "side": "R",
       "kind": "nameplate",
       "cx": 180.0,

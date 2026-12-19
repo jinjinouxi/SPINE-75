@@ -3,7 +3,7 @@
 / {
     physical_layout0: physical_layout_0 {
         compatible = "zmk,physical-layout";
-        display-name = "FORGE-75 Standard 16U";
+        display-name = "SPINE-75 Standard 16U";
         kscan = <&kscan0>;
         transform = <&default_transform>;
         keys  // 86 keys + 2 forehead encoder clicks (88 total)

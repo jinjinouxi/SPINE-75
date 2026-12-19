@@ -1,4 +1,4 @@
-name: Build FORGE-75 ZMK Firmware
+name: Build SPINE-75 ZMK Firmware
 
 on:
   push:

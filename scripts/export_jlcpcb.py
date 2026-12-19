@@ -1,24 +1,24 @@
 """
-FORGE-75 (Split75-ChocV2) Step 5 JLCPCB Manufacturing Exporter & SMT Rail Panelizer.
+SPINE-75 (Split75-ChocV2) Step 5 JLCPCB Manufacturing Exporter & SMT Rail Panelizer.
 Runs under KiCad 10's bundled Python:
   "C:/Users/admin/AppData/Local/Programs/KiCad/10.0/bin/python.exe" scripts/export_jlcpcb.py
 
 Generates:
   1. hardware/kicad/production/split75_left/
-       - FORGE75_left_gerbers.zip   (F.Cu, B.Cu, F.Mask, B.Mask, F.SilkS, B.SilkS, F.Paste, B.Paste, Edge.Cuts + PTH/NPTH .drl)
-       - FORGE75_left_bom.csv       (JLCPCB SMT BOM, single-sided Bottom)
-       - FORGE75_left_cpl.csv       (JLCPCB Pick-and-Place CPL)
+       - SPINE75_left_gerbers.zip   (F.Cu, B.Cu, F.Mask, B.Mask, F.SilkS, B.SilkS, F.Paste, B.Paste, Edge.Cuts + PTH/NPTH .drl)
+       - SPINE75_left_bom.csv       (JLCPCB SMT BOM, single-sided Bottom)
+       - SPINE75_left_cpl.csv       (JLCPCB Pick-and-Place CPL)
   2. hardware/kicad/production/split75_right/
-       - FORGE75_right_gerbers.zip
-       - FORGE75_right_bom.csv
-       - FORGE75_right_cpl.csv
+       - SPINE75_right_gerbers.zip
+       - SPINE75_right_bom.csv
+       - SPINE75_right_cpl.csv
   3. hardware/kicad/split75_panel/split75_panel.kicad_pcb
        (Factory-grade JLCPCB SMT panel with Top/Bottom 5mm breakaway rails, 8 mouse-bite tabs on straight outer edges
         so the center split seam stays 100% CNC-smooth, and 4x Ø2.0mm conveyor tooling holes!)
      + hardware/kicad/production/split75_panel/
-       - FORGE75_panel_gerbers.zip
-       - FORGE75_panel_bom.csv
-       - FORGE75_panel_cpl.csv
+       - SPINE75_panel_gerbers.zip
+       - SPINE75_panel_bom.csv
+       - SPINE75_panel_cpl.csv
   4. Updated routed PCB visual preview SVGs:
        - hardware/kicad/split75_left/split75_left_pcb_preview.svg
        - hardware/kicad/split75_right/split75_right_pcb_preview.svg
@@ -370,16 +370,16 @@ def main():
 
     print("\n=== 2. Exporting JLCPCB Gerbers, Drills, SMT BOM, CPL & Visual SVGs ===")
     jobs = [
-        ("split75_left",  KICAD_DIR / "split75_left" / "split75_left.kicad_pcb",   PROD_DIR / "split75_left",  "FORGE75_left",  KICAD_DIR / "split75_left" / "split75_left_pcb_preview.svg"),
-        ("split75_right", KICAD_DIR / "split75_right" / "split75_right.kicad_pcb", PROD_DIR / "split75_right", "FORGE75_right", KICAD_DIR / "split75_right" / "split75_right_pcb_preview.svg"),
-        ("split75_panel", panel_pcb,                                               PROD_DIR / "split75_panel", "FORGE75_panel", PANEL_DIR / "split75_panel_pcb_preview.svg"),
+        ("split75_left",  KICAD_DIR / "split75_left" / "split75_left.kicad_pcb",   PROD_DIR / "split75_left",  "SPINE75_left",  KICAD_DIR / "split75_left" / "split75_left_pcb_preview.svg"),
+        ("split75_right", KICAD_DIR / "split75_right" / "split75_right.kicad_pcb", PROD_DIR / "split75_right", "SPINE75_right", KICAD_DIR / "split75_right" / "split75_right_pcb_preview.svg"),
+        ("split75_panel", panel_pcb,                                               PROD_DIR / "split75_panel", "SPINE75_panel", PANEL_DIR / "split75_panel_pcb_preview.svg"),
     ]
     for label, pcb_p, out_d, pref, svg_p in jobs:
         res = export_board_package(pcb_p, out_d, pref, svg_p)
         print(f"  [{label}] ZIP={res['zip'].relative_to(ROOT)} ({res['gerber_files']} files), SMT={res['smt_parts']} parts ({res['bom_lines']} BOM lines), SVG={res['svg'].relative_to(ROOT)}")
 
     final_cpl = ROOT / "bom" / "jlcpcb_smt_cpl_final.csv"
-    final_cpl.write_text((PROD_DIR / "split75_panel" / "FORGE75_panel_cpl.csv").read_text(encoding="utf-8"), encoding="utf-8")
+    final_cpl.write_text((PROD_DIR / "split75_panel" / "SPINE75_panel_cpl.csv").read_text(encoding="utf-8"), encoding="utf-8")
     print(f"\nSynced final panel CPL -> {final_cpl.relative_to(ROOT)}")
 
 

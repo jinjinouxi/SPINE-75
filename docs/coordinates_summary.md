@@ -40,7 +40,7 @@
 | `L_MCU` | 左 SuperMini nRF52840 | L | `62.50` | `-25.35` | `18.0 × 33.3` | Central MCU, USB-C flush at top edge (y=-42.5mm) |
 | `L_RST_SW` | 左复位 | L | `76.50` | `-38.50` | `4.5 × 4.5` | Tactile reset switch (double-tap for UF2 bootloader) |
 | `L_OLED` | 1.3" SH1106 OLED (30°) | L | `103.00` | `-19.50` | `35.4 × 29.0` | Active display 29.4x14.7mm inside 3D-printed 30deg forehead hood; 4-pin I2C header below |
-| `R_NAMEPLATE` | FORGE-75 黄铜铭牌 (60×16) | R | `180.00` | `-19.50` | `60.0 × 16.0` | 60x16x3mm stonewashed brass magnetic seesaw nameplate (C2.5 chamfers, rear Ø6.2 magnet) |
+| `R_NAMEPLATE` | SPINE-75 磁吸铭牌 (60×16) | R | `180.00` | `-19.50` | `60.0 × 16.0` | 60x16x3mm cherry wood / brass interchangeable magnetic seesaw nameplate (C2.5 chamfers, rear Ø6.2 magnet) |
 | `R_MCU` | 右 SuperMini nRF52840 | R | `228.00` | `-25.35` | `18.0 × 33.3` | Peripheral MCU, USB-C flush at top edge (y=-42.5mm) |
 | `R_PWR_SW` | 右电源开关 | R | `245.50` | `-39.50` | `8.6 × 4.5` | Right power slide switch accessible from top edge |
 | `R_RST_SW` | 右复位 | R | `256.50` | `-38.50` | `4.5 × 4.5` | Right tactile reset switch |

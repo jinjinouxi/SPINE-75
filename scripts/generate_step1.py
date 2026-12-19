@@ -564,12 +564,12 @@ def export_blueprint_svg(
                 ))
             elif m.kind == "nameplate":
                 dwg.add(dwg.text(
-                    "FORGE-75", insert=(tx(m.cx, m.side), ty(m.cy) - 1),
+                    "SPINE-75", insert=(tx(m.cx, m.side), ty(m.cy) - 1),
                     text_anchor="middle", fill="#fde047", font_size="10.5px", font_weight="bold",
                     font_family="Segoe UI, Microsoft YaHei, sans-serif"
                 ))
                 dwg.add(dwg.text(
-                    "60×16 黄铜铭牌", insert=(tx(m.cx, m.side), ty(m.cy) + 10),
+                    "60×16 磁吸铭牌", insert=(tx(m.cx, m.side), ty(m.cy) + 10),
                     text_anchor="middle", fill="#fcd34d", font_size="8px",
                     font_family="Segoe UI, Microsoft YaHei, sans-serif"
                 ))

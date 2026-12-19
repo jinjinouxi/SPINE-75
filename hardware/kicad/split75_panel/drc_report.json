@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-20T00:54:38",
+    "date": "2026-12-20T02:48:44",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -688,7 +688,7 @@
                         "x": 227.0,
                         "y": 33.0
                     },
-                    "uuid": "596e8d32-d6a6-436c-8e4d-4efd7f62c2ec"
+                    "uuid": "87230471-58b6-4805-8e1d-0cf83afd18fe"
                 },
                 {
                     "description": "U_R1 的 矩形, 位于 F.Silkscreen",
@@ -711,7 +711,7 @@
                         "x": 72.0,
                         "y": 33.0
                     },
-                    "uuid": "1ff3ba51-2350-4700-9817-7da2be15650b"
+                    "uuid": "4bf9c329-ec3b-4636-8f9c-af52ceb599a4"
                 },
                 {
                     "description": "U_L1 的 矩形, 位于 F.Silkscreen",
@@ -2806,135 +2806,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_R27 的参考字段",
+                    "description": "SW_L17 的参考字段",
                     "pos": {
-                        "x": 205.1125,
-                        "y": 140.175
-                    },
-                    "uuid": "d4d3ce41-122e-51e4-bc58-4f56d2307df1"
-                },
-                {
-                    "description": "SW_R27 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 205.1125,
-                        "y": 141.675
-                    },
-                    "uuid": "475543a6-c094-57cd-963b-0d5abf048985"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R27 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 198.1125,
-                        "y": 134.675
-                    },
-                    "uuid": "aa9c36fb-3579-5a3d-a182-101388ad305c"
-                },
-                {
-                    "description": "SW_R27 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 205.1125,
-                        "y": 147.575
-                    },
-                    "uuid": "7914f744-4aec-501d-a03a-45b6b1d91f60"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L32 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 171.5875,
-                        "y": 153.725
-                    },
-                    "uuid": "47580a54-3581-50e3-aa1e-7422946fdfb7"
-                },
-                {
-                    "description": "SW_L32 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 178.5875,
-                        "y": 166.625
-                    },
-                    "uuid": "9120a2a5-c54c-5e66-8f6f-c49949a9f6f2"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R35 的参考字段",
-                    "pos": {
-                        "x": 214.6375,
-                        "y": 159.225
-                    },
-                    "uuid": "0a69c9f1-161e-57cb-9ab2-18c6ef2e7504"
-                },
-                {
-                    "description": "SW_R35 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 214.6375,
-                        "y": 160.725
-                    },
-                    "uuid": "d20437d6-933f-557b-bacd-fa04d6a5aa0e"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R35 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 207.6375,
-                        "y": 153.725
-                    },
-                    "uuid": "2331fc16-b964-53df-8238-785326f40133"
-                },
-                {
-                    "description": "SW_R35 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 214.6375,
-                        "y": 166.625
-                    },
-                    "uuid": "ae3901cc-1659-5300-99a9-c9b96e885462"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L20 的参考字段",
-                    "pos": {
-                        "x": 164.3,
+                        "x": 107.15,
                         "y": 121.125
                     },
-                    "uuid": "ee956890-0287-5789-b092-2eb59bffd654"
+                    "uuid": "5ff271a5-d7a1-5182-9f50-e30cc3af50bf"
                 },
                 {
-                    "description": "SW_L20 的 NPTH 焊盘",
+                    "description": "SW_L17 的 NPTH 焊盘",
                     "pos": {
-                        "x": 164.3,
+                        "x": 107.15,
                         "y": 122.625
                     },
-                    "uuid": "c44bebd5-6645-5813-8506-6ffaf9b6f276"
+                    "uuid": "e697dce7-c4d2-5cac-8d7d-d99328bf2c2d"
                 }
             ],
             "severity": "warning",
@@ -2944,20 +2829,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_L20 的 矩形, 位于 F.Silkscreen",
+                    "description": "SW_L17 的 矩形, 位于 F.Silkscreen",
                     "pos": {
-                        "x": 157.3,
+                        "x": 100.15,
                         "y": 115.625
                     },
-                    "uuid": "28070197-03fe-5b6e-b50d-fc5a6a747d84"
+                    "uuid": "ba337462-e9d8-5974-b5d8-1235784ecf9a"
                 },
                 {
-                    "description": "SW_L20 的 NPTH 焊盘",
+                    "description": "SW_L17 的 NPTH 焊盘",
                     "pos": {
-                        "x": 164.3,
+                        "x": 107.15,
                         "y": 128.525
                     },
-                    "uuid": "560d5680-325a-5b4c-ab24-36ae5911e327"
+                    "uuid": "210a6fe0-a107-54cc-902d-b662f333ec04"
                 }
             ],
             "severity": "warning",
@@ -2967,66 +2852,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_L14 的 矩形, 位于 F.Silkscreen",
+                    "description": "SW_L23 的参考字段",
                     "pos": {
-                        "x": 166.825,
-                        "y": 96.575
-                    },
-                    "uuid": "ae680069-f564-5463-bfda-d6f5716086a3"
-                },
-                {
-                    "description": "SW_L14 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 173.825,
-                        "y": 109.475
-                    },
-                    "uuid": "c014ff11-3923-5fe8-8297-f536f657f049"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L32 的参考字段",
-                    "pos": {
-                        "x": 178.5875,
-                        "y": 159.225
-                    },
-                    "uuid": "32a795f2-a4ca-5105-ae10-5afa57c2132e"
-                },
-                {
-                    "description": "SW_L32 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 178.5875,
-                        "y": 160.725
-                    },
-                    "uuid": "48741a49-f9d1-5ef5-b970-5ed7c882dc15"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L26 的参考字段",
-                    "pos": {
-                        "x": 169.0625,
+                        "x": 111.9125,
                         "y": 140.175
                     },
-                    "uuid": "43e317b3-3002-5a41-8819-2740a5fbd4d2"
+                    "uuid": "94dba97c-d642-5b3d-b2a2-4d029a676316"
                 },
                 {
-                    "description": "SW_L26 的 NPTH 焊盘",
+                    "description": "SW_L23 的 NPTH 焊盘",
                     "pos": {
-                        "x": 169.0625,
+                        "x": 111.9125,
                         "y": 141.675
                     },
-                    "uuid": "662e5874-cbbd-5450-9d05-a8f4dd908e93"
+                    "uuid": "b3ea9c15-b234-5cce-a0d8-13f09156f996"
                 }
             ],
             "severity": "warning",
@@ -3036,20 +2875,135 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "L_HOOD_FR 的参考字段",
+                    "description": "SW_L23 的 矩形, 位于 F.Silkscreen",
                     "pos": {
-                        "x": 177.0,
-                        "y": 67.5
+                        "x": 104.9125,
+                        "y": 134.675
                     },
-                    "uuid": "7832bba9-7c06-5d11-90f0-be2e0a8e8b35"
+                    "uuid": "b25d55e2-2904-54b3-82b5-a85502499692"
                 },
                 {
-                    "description": "L_HOOD_FR 的 NPTH 焊盘",
+                    "description": "SW_L23 的 NPTH 焊盘",
                     "pos": {
-                        "x": 177.0,
-                        "y": 69.0
+                        "x": 111.9125,
+                        "y": 147.575
                     },
-                    "uuid": "0b74a0ef-61b5-590f-a81d-ac554d1dd292"
+                    "uuid": "e85e1f7c-0d78-5ae0-be58-98b7cdcd3a5f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L22 的参考字段",
+                    "pos": {
+                        "x": 92.8625,
+                        "y": 140.175
+                    },
+                    "uuid": "31ea29b6-c261-59e0-81cf-f90062a1e1ab"
+                },
+                {
+                    "description": "SW_L22 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 92.8625,
+                        "y": 141.675
+                    },
+                    "uuid": "2e78bed0-398d-5f73-9cfe-796ce56dd576"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L22 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 85.8625,
+                        "y": 134.675
+                    },
+                    "uuid": "167aa2ae-2dee-5f6c-bd59-9b5025570df8"
+                },
+                {
+                    "description": "SW_L22 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 92.8625,
+                        "y": 147.575
+                    },
+                    "uuid": "5d7a5ae7-4ac8-554f-b0b0-6cb6845a03fc"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L16 的参考字段",
+                    "pos": {
+                        "x": 88.1,
+                        "y": 121.125
+                    },
+                    "uuid": "877327ee-7074-5cdd-a223-f3984514a0da"
+                },
+                {
+                    "description": "SW_L16 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 88.1,
+                        "y": 122.625
+                    },
+                    "uuid": "da068feb-ed15-565a-9709-ee5882a0299e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L16 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 81.1,
+                        "y": 115.625
+                    },
+                    "uuid": "52e90c07-34b4-5af2-9be8-c5c7b40ef59b"
+                },
+                {
+                    "description": "SW_L16 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 88.1,
+                        "y": 128.525
+                    },
+                    "uuid": "57fafdbe-7733-5bab-8961-7941339988f0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "L_M2_TM 的参考字段",
+                    "pos": {
+                        "x": 132.0,
+                        "y": 34.0
+                    },
+                    "uuid": "900312ac-0c13-5132-acff-7e9f7f9290c0"
+                },
+                {
+                    "description": "L_M2_TM 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 132.0,
+                        "y": 35.5
+                    },
+                    "uuid": "67c72d8f-19a1-50a0-8f64-4e97bdc5a610"
                 }
             ],
             "severity": "warning",
@@ -3073,328 +3027,6 @@
                         "y": 35.5
                     },
                     "uuid": "5a3ffcf9-66c0-5f71-a837-c2c50d19b082"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R10 的参考字段",
-                    "pos": {
-                        "x": 209.875,
-                        "y": 102.075
-                    },
-                    "uuid": "1cb709e3-7563-5437-a867-2beef6950641"
-                },
-                {
-                    "description": "SW_R10 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 209.875,
-                        "y": 103.575
-                    },
-                    "uuid": "d386ffb9-da84-51dc-93c3-1adb159e8709"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "R_HOOD_FL 的参考字段",
-                    "pos": {
-                        "x": 207.0,
-                        "y": 67.5
-                    },
-                    "uuid": "7fd73c1f-7771-5808-814b-50c1aff3fe57"
-                },
-                {
-                    "description": "R_HOOD_FL 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 207.0,
-                        "y": 69.0
-                    },
-                    "uuid": "ecc7968d-8796-529a-bb7d-88cf56cd29d5"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R1 的参考字段",
-                    "pos": {
-                        "x": 209.875,
-                        "y": 83.025
-                    },
-                    "uuid": "70b9e17e-2bcd-574b-801b-33b8860cd7d0"
-                },
-                {
-                    "description": "SW_R1 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 209.875,
-                        "y": 84.525
-                    },
-                    "uuid": "bc00ce74-775f-520e-93f3-039a79e96572"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R1 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 202.875,
-                        "y": 77.525
-                    },
-                    "uuid": "37033b09-4fe4-5ae3-b392-9b12e7324bcf"
-                },
-                {
-                    "description": "SW_R1 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 209.875,
-                        "y": 90.425
-                    },
-                    "uuid": "cf9463ee-af42-5dba-9251-cb400c7f8c0b"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L31 的参考字段",
-                    "pos": {
-                        "x": 159.5375,
-                        "y": 159.225
-                    },
-                    "uuid": "5ad06dc1-3eae-5e56-8c70-40fa3349be1d"
-                },
-                {
-                    "description": "SW_L31 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 159.5375,
-                        "y": 160.725
-                    },
-                    "uuid": "0838531d-d123-5f85-b722-ba74bf80876c"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L30 的参考字段",
-                    "pos": {
-                        "x": 140.4875,
-                        "y": 159.225
-                    },
-                    "uuid": "ce9bd646-3378-5236-ab8e-d899d0ed55f6"
-                },
-                {
-                    "description": "SW_L30 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 140.4875,
-                        "y": 160.725
-                    },
-                    "uuid": "f4ce8194-b3e1-5a14-b291-83b683f7a7a2"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L25 的参考字段",
-                    "pos": {
-                        "x": 150.0125,
-                        "y": 140.175
-                    },
-                    "uuid": "9a087f6b-8b49-5909-b1e9-4709cc961651"
-                },
-                {
-                    "description": "SW_L25 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 150.0125,
-                        "y": 141.675
-                    },
-                    "uuid": "65817294-d265-53d1-9f3f-a65104b3ba5c"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L25 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 143.0125,
-                        "y": 134.675
-                    },
-                    "uuid": "da5e3b03-de62-5d9c-9097-c52512640df6"
-                },
-                {
-                    "description": "SW_L25 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 150.0125,
-                        "y": 147.575
-                    },
-                    "uuid": "3965d64f-8f47-5f31-8adf-5a6fa4111641"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L19 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 138.25,
-                        "y": 115.625
-                    },
-                    "uuid": "d7342911-7e47-55db-8777-609038e5a862"
-                },
-                {
-                    "description": "SW_L19 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 145.25,
-                        "y": 128.525
-                    },
-                    "uuid": "60d07ccf-96a1-5826-8066-7c78ae01728e"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L26 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 162.0625,
-                        "y": 134.675
-                    },
-                    "uuid": "fa31435c-83d8-520d-8d83-c8e4c0c21d2c"
-                },
-                {
-                    "description": "SW_L26 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 169.0625,
-                        "y": 147.575
-                    },
-                    "uuid": "3f9b1bd2-9dfe-5fdf-a633-c0f0c70b6815"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L19 的参考字段",
-                    "pos": {
-                        "x": 145.25,
-                        "y": 121.125
-                    },
-                    "uuid": "a0dc558f-426f-55f8-93fb-97d3cf194a17"
-                },
-                {
-                    "description": "SW_L19 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 145.25,
-                        "y": 122.625
-                    },
-                    "uuid": "b8952b14-143a-55fb-adc9-70964106a18a"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L14 的参考字段",
-                    "pos": {
-                        "x": 173.825,
-                        "y": 102.075
-                    },
-                    "uuid": "4e4fcd25-a573-516b-b36c-c0c405ebcab8"
-                },
-                {
-                    "description": "SW_L14 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 173.825,
-                        "y": 103.575
-                    },
-                    "uuid": "44ae8d37-ff26-51a9-be54-f58bb4bddf3e"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L7 的参考字段",
-                    "pos": {
-                        "x": 173.825,
-                        "y": 83.025
-                    },
-                    "uuid": "77dbd95b-7ddd-5e69-9d1e-294be1673167"
-                },
-                {
-                    "description": "SW_L7 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 173.825,
-                        "y": 84.525
-                    },
-                    "uuid": "bf1a1a9a-e9ce-53be-980f-2a76b724c158"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L7 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 166.825,
-                        "y": 77.525
-                    },
-                    "uuid": "14cf9ba7-b7ba-5642-8971-0244b35ac254"
-                },
-                {
-                    "description": "SW_L7 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 173.825,
-                        "y": 90.425
-                    },
-                    "uuid": "e3e7f5c9-63fd-5712-8386-b204c0fc850b"
                 }
             ],
             "severity": "warning",
@@ -3450,20 +3082,135 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_L5 的参考字段",
+                    "description": "ENC_L1 的参考字段",
                     "pos": {
-                        "x": 135.725,
+                        "x": 66.5,
+                        "y": 54.0
+                    },
+                    "uuid": "3fa84f5f-4700-5e2a-a574-ae518338e7fe"
+                },
+                {
+                    "description": "ENC_L1 的PTH 焊盘 A [L_ENC_A]",
+                    "pos": {
+                        "x": 66.5,
+                        "y": 53.0
+                    },
+                    "uuid": "30ce60ef-db83-5cec-8eb3-b3c2b06ff4ee"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "ENC_L1 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 63.7,
+                        "y": 50.3
+                    },
+                    "uuid": "6adf8215-557e-5682-8b95-3d321a5b4ec3"
+                },
+                {
+                    "description": "ENC_L1 的PTH 焊盘 MP [<no net>]",
+                    "pos": {
+                        "x": 66.5,
+                        "y": 50.6
+                    },
+                    "uuid": "a8b7d8f1-3e89-5258-a090-9ecf6d594741"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "ENC_L1 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 63.7,
+                        "y": 50.3
+                    },
+                    "uuid": "6adf8215-557e-5682-8b95-3d321a5b4ec3"
+                },
+                {
+                    "description": "ENC_L1 的PTH 焊盘 MP [<no net>]",
+                    "pos": {
+                        "x": 66.5,
+                        "y": 60.4
+                    },
+                    "uuid": "9b9ea6fa-a89d-5344-a1cb-f8ac2a19e0f6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_LPWR 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 91.9,
+                        "y": 33.3
+                    },
+                    "uuid": "1d9ef2f6-980f-5667-b073-19732ec64748"
+                },
+                {
+                    "description": "SW_LPWR 的PTH 焊盘 MP [<no net>]",
+                    "pos": {
+                        "x": 101.1,
+                        "y": 35.5
+                    },
+                    "uuid": "f4be768d-2038-54a4-9cb8-3cd486bd309f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_LPWR 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 91.9,
+                        "y": 33.3
+                    },
+                    "uuid": "1d9ef2f6-980f-5667-b073-19732ec64748"
+                },
+                {
+                    "description": "SW_LPWR 的PTH 焊盘 MP [<no net>]",
+                    "pos": {
+                        "x": 91.9,
+                        "y": 35.5
+                    },
+                    "uuid": "13599071-f0f0-5439-921b-8002a9357c84"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L2 的参考字段",
+                    "pos": {
+                        "x": 78.575,
                         "y": 83.025
                     },
-                    "uuid": "33e1d2ec-744d-526d-ae5a-5caa5cd5eafd"
+                    "uuid": "2fba8051-a659-5895-9735-7a665a6c64e2"
                 },
                 {
-                    "description": "SW_L5 的 NPTH 焊盘",
+                    "description": "SW_L2 的 NPTH 焊盘",
                     "pos": {
-                        "x": 135.725,
+                        "x": 78.575,
                         "y": 84.525
                     },
-                    "uuid": "b7252f4e-eb64-54ed-a000-db1929f97d68"
+                    "uuid": "dbc9a7f9-8a03-509e-8bd2-edb96e2ade10"
                 }
             ],
             "severity": "warning",
@@ -3473,20 +3220,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_L12 的参考字段",
+                    "description": "SW_L2 的 矩形, 位于 F.Silkscreen",
                     "pos": {
-                        "x": 135.725,
-                        "y": 102.075
+                        "x": 71.575,
+                        "y": 77.525
                     },
-                    "uuid": "b412e926-e987-5aa7-a6fb-4d99e919f138"
+                    "uuid": "9b014d46-0d4a-5ad5-b68d-dc778e4fa877"
                 },
                 {
-                    "description": "SW_L12 的 NPTH 焊盘",
+                    "description": "SW_L2 的 NPTH 焊盘",
                     "pos": {
-                        "x": 135.725,
-                        "y": 103.575
+                        "x": 78.575,
+                        "y": 90.425
                     },
-                    "uuid": "f5d33a74-9e4f-58e0-b88c-ba0ae0ea0f8d"
+                    "uuid": "7d3f82e9-bcbb-5f2f-af07-6c34ef935ccf"
                 }
             ],
             "severity": "warning",
@@ -3496,20 +3243,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_L13 的参考字段",
+                    "description": "SW_L1 的参考字段",
                     "pos": {
-                        "x": 154.775,
-                        "y": 102.075
+                        "x": 59.525,
+                        "y": 83.025
                     },
-                    "uuid": "a0348e26-7025-5c59-a267-15f780edbae1"
+                    "uuid": "1a1b530c-106e-5ea1-8792-550723afcd5f"
                 },
                 {
-                    "description": "SW_L13 的 NPTH 焊盘",
+                    "description": "SW_L1 的 NPTH 焊盘",
                     "pos": {
-                        "x": 154.775,
-                        "y": 103.575
+                        "x": 59.525,
+                        "y": 84.525
                     },
-                    "uuid": "52dace86-1121-51c4-8754-302e0c85d900"
+                    "uuid": "ec5cb397-43f6-5cbb-ac9b-93c3961317fa"
                 }
             ],
             "severity": "warning",
@@ -3519,20 +3266,43 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_R10 的 矩形, 位于 F.Silkscreen",
+                    "description": "SW_L1 的 矩形, 位于 F.Silkscreen",
                     "pos": {
-                        "x": 202.875,
+                        "x": 52.525,
+                        "y": 77.525
+                    },
+                    "uuid": "60f135b6-3e80-597c-8fc8-0181d6077407"
+                },
+                {
+                    "description": "SW_L1 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 59.525,
+                        "y": 90.425
+                    },
+                    "uuid": "03afec69-ca25-54a7-bf16-df3fd2b46870"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L8 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 52.525,
                         "y": 96.575
                     },
-                    "uuid": "c979a79b-3341-5364-a8a9-7eba79779fa9"
+                    "uuid": "1f95a98c-19f5-589e-ac14-88efd86d5fd8"
                 },
                 {
-                    "description": "SW_R10 的 NPTH 焊盘",
+                    "description": "SW_L8 的 NPTH 焊盘",
                     "pos": {
-                        "x": 209.875,
+                        "x": 59.525,
                         "y": 109.475
                     },
-                    "uuid": "8d3bf602-cca0-50d3-988c-103aaa39eaa8"
+                    "uuid": "fda28843-a885-5f38-ae86-e816369370d9"
                 }
             ],
             "severity": "warning",
@@ -3542,66 +3312,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_R18 的参考字段",
+                    "description": "SW_L3 的参考字段",
                     "pos": {
-                        "x": 200.35,
-                        "y": 121.125
+                        "x": 97.625,
+                        "y": 83.025
                     },
-                    "uuid": "a7d14b59-3ebf-5349-89c8-a86d5cf10e3d"
+                    "uuid": "54f67567-1f1f-5fbf-a77a-3fd0cc1db6d7"
                 },
                 {
-                    "description": "SW_R18 的 NPTH 焊盘",
+                    "description": "SW_L3 的 NPTH 焊盘",
                     "pos": {
-                        "x": 200.35,
-                        "y": 122.625
+                        "x": 97.625,
+                        "y": 84.525
                     },
-                    "uuid": "431558f5-c8d3-5766-bf6c-9d592318f58f"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R18 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 193.35,
-                        "y": 115.625
-                    },
-                    "uuid": "c9d97cb4-e039-5272-a7c1-2a2b645658cd"
-                },
-                {
-                    "description": "SW_R18 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 200.35,
-                        "y": 128.525
-                    },
-                    "uuid": "31bc2dc3-0430-566c-8b04-2fdb4c188ac3"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R19 的参考字段",
-                    "pos": {
-                        "x": 219.4,
-                        "y": 121.125
-                    },
-                    "uuid": "e84d76b6-9a49-50df-99b5-96e3573b2a14"
-                },
-                {
-                    "description": "SW_R19 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 219.4,
-                        "y": 122.625
-                    },
-                    "uuid": "00572dfa-be84-55a6-8ef1-05d51ce67b3f"
+                    "uuid": "e570739a-6396-5879-85e0-800664f9f00e"
                 }
             ],
             "severity": "warning",
@@ -3933,319 +3657,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "L_M2_TM 的参考字段",
+                    "description": "SW_R10 的参考字段",
                     "pos": {
-                        "x": 132.0,
-                        "y": 34.0
-                    },
-                    "uuid": "900312ac-0c13-5132-acff-7e9f7f9290c0"
-                },
-                {
-                    "description": "L_M2_TM 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 132.0,
-                        "y": 35.5
-                    },
-                    "uuid": "67c72d8f-19a1-50a0-8f64-4e97bdc5a610"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L5 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 128.725,
-                        "y": 77.525
-                    },
-                    "uuid": "cbb6c970-3dd9-5619-888b-f6c50f94bb78"
-                },
-                {
-                    "description": "SW_L5 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 135.725,
-                        "y": 90.425
-                    },
-                    "uuid": "6c0b01ba-5f00-5f11-a8d3-073166886bb8"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_LPWR 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 91.9,
-                        "y": 33.3
-                    },
-                    "uuid": "1d9ef2f6-980f-5667-b073-19732ec64748"
-                },
-                {
-                    "description": "SW_LPWR 的PTH 焊盘 MP [<no net>]",
-                    "pos": {
-                        "x": 101.1,
-                        "y": 35.5
-                    },
-                    "uuid": "f4be768d-2038-54a4-9cb8-3cd486bd309f"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_LPWR 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 91.9,
-                        "y": 33.3
-                    },
-                    "uuid": "1d9ef2f6-980f-5667-b073-19732ec64748"
-                },
-                {
-                    "description": "SW_LPWR 的PTH 焊盘 MP [<no net>]",
-                    "pos": {
-                        "x": 91.9,
-                        "y": 35.5
-                    },
-                    "uuid": "13599071-f0f0-5439-921b-8002a9357c84"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "ENC_L1 的参考字段",
-                    "pos": {
-                        "x": 66.5,
-                        "y": 54.0
-                    },
-                    "uuid": "3fa84f5f-4700-5e2a-a574-ae518338e7fe"
-                },
-                {
-                    "description": "ENC_L1 的PTH 焊盘 A [L_ENC_A]",
-                    "pos": {
-                        "x": 66.5,
-                        "y": 53.0
-                    },
-                    "uuid": "30ce60ef-db83-5cec-8eb3-b3c2b06ff4ee"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "ENC_L1 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 63.7,
-                        "y": 50.3
-                    },
-                    "uuid": "6adf8215-557e-5682-8b95-3d321a5b4ec3"
-                },
-                {
-                    "description": "ENC_L1 的PTH 焊盘 MP [<no net>]",
-                    "pos": {
-                        "x": 66.5,
-                        "y": 50.6
-                    },
-                    "uuid": "a8b7d8f1-3e89-5258-a090-9ecf6d594741"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "ENC_L1 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 63.7,
-                        "y": 50.3
-                    },
-                    "uuid": "6adf8215-557e-5682-8b95-3d321a5b4ec3"
-                },
-                {
-                    "description": "ENC_L1 的PTH 焊盘 MP [<no net>]",
-                    "pos": {
-                        "x": 66.5,
-                        "y": 60.4
-                    },
-                    "uuid": "9b9ea6fa-a89d-5344-a1cb-f8ac2a19e0f6"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L2 的参考字段",
-                    "pos": {
-                        "x": 78.575,
-                        "y": 83.025
-                    },
-                    "uuid": "2fba8051-a659-5895-9735-7a665a6c64e2"
-                },
-                {
-                    "description": "SW_L2 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 78.575,
-                        "y": 84.525
-                    },
-                    "uuid": "dbc9a7f9-8a03-509e-8bd2-edb96e2ade10"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L1 的参考字段",
-                    "pos": {
-                        "x": 59.525,
-                        "y": 83.025
-                    },
-                    "uuid": "1a1b530c-106e-5ea1-8792-550723afcd5f"
-                },
-                {
-                    "description": "SW_L1 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 59.525,
-                        "y": 84.525
-                    },
-                    "uuid": "ec5cb397-43f6-5cbb-ac9b-93c3961317fa"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L1 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 52.525,
-                        "y": 77.525
-                    },
-                    "uuid": "60f135b6-3e80-597c-8fc8-0181d6077407"
-                },
-                {
-                    "description": "SW_L1 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 59.525,
-                        "y": 90.425
-                    },
-                    "uuid": "03afec69-ca25-54a7-bf16-df3fd2b46870"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "L_HOOD_FL 的参考字段",
-                    "pos": {
-                        "x": 57.0,
-                        "y": 67.5
-                    },
-                    "uuid": "f754f01c-d460-5438-b3de-a12c9e650ce8"
-                },
-                {
-                    "description": "L_HOOD_FL 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 57.0,
-                        "y": 69.0
-                    },
-                    "uuid": "2493f262-88f9-5c5b-8425-b5ea1c3d86a4"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L2 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 71.575,
-                        "y": 77.525
-                    },
-                    "uuid": "9b014d46-0d4a-5ad5-b68d-dc778e4fa877"
-                },
-                {
-                    "description": "SW_L2 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 78.575,
-                        "y": 90.425
-                    },
-                    "uuid": "7d3f82e9-bcbb-5f2f-af07-6c34ef935ccf"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L3 的参考字段",
-                    "pos": {
-                        "x": 97.625,
-                        "y": 83.025
-                    },
-                    "uuid": "54f67567-1f1f-5fbf-a77a-3fd0cc1db6d7"
-                },
-                {
-                    "description": "SW_L3 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 97.625,
-                        "y": 84.525
-                    },
-                    "uuid": "e570739a-6396-5879-85e0-800664f9f00e"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L9 的参考字段",
-                    "pos": {
-                        "x": 78.575,
+                        "x": 209.875,
                         "y": 102.075
                     },
-                    "uuid": "12815e5f-fcdd-53c1-8795-297c36d15901"
+                    "uuid": "1cb709e3-7563-5437-a867-2beef6950641"
                 },
                 {
-                    "description": "SW_L9 的 NPTH 焊盘",
+                    "description": "SW_R10 的 NPTH 焊盘",
                     "pos": {
-                        "x": 78.575,
+                        "x": 209.875,
                         "y": 103.575
                     },
-                    "uuid": "795ed81e-f182-5fc1-86b6-213a0a42cd69"
+                    "uuid": "d386ffb9-da84-51dc-93c3-1adb159e8709"
                 }
             ],
             "severity": "warning",
@@ -4255,20 +3680,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_L9 的 矩形, 位于 F.Silkscreen",
+                    "description": "SW_R10 的 矩形, 位于 F.Silkscreen",
                     "pos": {
-                        "x": 71.575,
+                        "x": 202.875,
                         "y": 96.575
                     },
-                    "uuid": "1356b7ad-2084-5235-8b84-e326c6c8c3b4"
+                    "uuid": "c979a79b-3341-5364-a8a9-7eba79779fa9"
                 },
                 {
-                    "description": "SW_L9 的 NPTH 焊盘",
+                    "description": "SW_R10 的 NPTH 焊盘",
                     "pos": {
-                        "x": 78.575,
+                        "x": 209.875,
                         "y": 109.475
                     },
-                    "uuid": "6c211829-5d8d-5f2b-836b-a465b135cd33"
+                    "uuid": "8d3bf602-cca0-50d3-988c-103aaa39eaa8"
                 }
             ],
             "severity": "warning",
@@ -4278,20 +3703,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_L10 的参考字段",
+                    "description": "SW_R27 的参考字段",
                     "pos": {
-                        "x": 97.625,
-                        "y": 102.075
+                        "x": 205.1125,
+                        "y": 140.175
                     },
-                    "uuid": "7d92f2cc-5bb4-5b74-a843-2b6dce99ec6c"
+                    "uuid": "d4d3ce41-122e-51e4-bc58-4f56d2307df1"
                 },
                 {
-                    "description": "SW_L10 的 NPTH 焊盘",
+                    "description": "SW_R27 的 NPTH 焊盘",
                     "pos": {
-                        "x": 97.625,
-                        "y": 103.575
+                        "x": 205.1125,
+                        "y": 141.675
                     },
-                    "uuid": "0255d29c-d615-58bb-a3bd-ff8e6eb46f78"
+                    "uuid": "475543a6-c094-57cd-963b-0d5abf048985"
                 }
             ],
             "severity": "warning",
@@ -4301,20 +3726,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_L8 的参考字段",
+                    "description": "SW_R27 的 矩形, 位于 F.Silkscreen",
                     "pos": {
-                        "x": 59.525,
-                        "y": 102.075
+                        "x": 198.1125,
+                        "y": 134.675
                     },
-                    "uuid": "6f69c3ba-fbe6-58f6-89e7-5fad579d480a"
+                    "uuid": "aa9c36fb-3579-5a3d-a182-101388ad305c"
                 },
                 {
-                    "description": "SW_L8 的 NPTH 焊盘",
+                    "description": "SW_R27 的 NPTH 焊盘",
                     "pos": {
-                        "x": 59.525,
-                        "y": 103.575
+                        "x": 205.1125,
+                        "y": 147.575
                     },
-                    "uuid": "c1629d25-9139-55a7-8c2a-7798ef7fe71b"
+                    "uuid": "7914f744-4aec-501d-a03a-45b6b1d91f60"
                 }
             ],
             "severity": "warning",
@@ -4324,20 +3749,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_L8 的 矩形, 位于 F.Silkscreen",
+                    "description": "SW_R35 的参考字段",
                     "pos": {
-                        "x": 52.525,
-                        "y": 96.575
+                        "x": 214.6375,
+                        "y": 159.225
                     },
-                    "uuid": "1f95a98c-19f5-589e-ac14-88efd86d5fd8"
+                    "uuid": "0a69c9f1-161e-57cb-9ab2-18c6ef2e7504"
                 },
                 {
-                    "description": "SW_L8 的 NPTH 焊盘",
+                    "description": "SW_R35 的 NPTH 焊盘",
                     "pos": {
-                        "x": 59.525,
-                        "y": 109.475
+                        "x": 214.6375,
+                        "y": 160.725
                     },
-                    "uuid": "fda28843-a885-5f38-ae86-e816369370d9"
+                    "uuid": "d20437d6-933f-557b-bacd-fa04d6a5aa0e"
                 }
             ],
             "severity": "warning",
@@ -4347,20 +3772,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_L3 的 矩形, 位于 F.Silkscreen",
+                    "description": "SW_R28 的 矩形, 位于 F.Silkscreen",
                     "pos": {
-                        "x": 90.625,
-                        "y": 77.525
+                        "x": 217.1625,
+                        "y": 134.675
                     },
-                    "uuid": "5377c510-f93d-53dc-950e-7229296aad70"
+                    "uuid": "2e97287d-4c87-513e-b27a-e2fd080914a6"
                 },
                 {
-                    "description": "SW_L3 的 NPTH 焊盘",
+                    "description": "SW_R28 的 NPTH 焊盘",
                     "pos": {
-                        "x": 97.625,
-                        "y": 90.425
+                        "x": 224.1625,
+                        "y": 147.575
                     },
-                    "uuid": "5c0e698d-45ee-525e-b8f2-c1580c5afabb"
+                    "uuid": "6da1bdf8-5c73-5f92-ac01-89766a7cf26f"
                 }
             ],
             "severity": "warning",
@@ -4370,20 +3795,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_L4 的参考字段",
+                    "description": "SW_R36 的参考字段",
                     "pos": {
-                        "x": 116.675,
-                        "y": 83.025
+                        "x": 233.6875,
+                        "y": 159.225
                     },
-                    "uuid": "149b8d51-06c5-57a5-b6fb-728c354625ba"
+                    "uuid": "dea98672-09b1-5f40-ac1e-50a994730104"
                 },
                 {
-                    "description": "SW_L4 的 NPTH 焊盘",
+                    "description": "SW_R36 的 NPTH 焊盘",
                     "pos": {
-                        "x": 116.675,
-                        "y": 84.525
+                        "x": 233.6875,
+                        "y": 160.725
                     },
-                    "uuid": "116a96aa-aec8-5cd4-a230-3d1024866d0a"
+                    "uuid": "5867d46e-2a67-5916-8b44-53dce9970b4d"
                 }
             ],
             "severity": "warning",
@@ -4393,89 +3818,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_L4 的 矩形, 位于 F.Silkscreen",
+                    "description": "SW_R18 的参考字段",
                     "pos": {
-                        "x": 109.675,
-                        "y": 77.525
+                        "x": 200.35,
+                        "y": 121.125
                     },
-                    "uuid": "dab5ee93-e372-5f5b-b16f-aabb793da5cf"
+                    "uuid": "a7d14b59-3ebf-5349-89c8-a86d5cf10e3d"
                 },
                 {
-                    "description": "SW_L4 的 NPTH 焊盘",
+                    "description": "SW_R18 的 NPTH 焊盘",
                     "pos": {
-                        "x": 116.675,
-                        "y": 90.425
+                        "x": 200.35,
+                        "y": 122.625
                     },
-                    "uuid": "540709ee-b2ec-5039-920a-67e86fb40728"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L11 的参考字段",
-                    "pos": {
-                        "x": 116.675,
-                        "y": 102.075
-                    },
-                    "uuid": "2057fb0e-b34c-5efa-a7e2-892ad5c85bbd"
-                },
-                {
-                    "description": "SW_L11 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 116.675,
-                        "y": 103.575
-                    },
-                    "uuid": "035dde8e-9ffe-5625-ab93-a0bc3345f86b"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L10 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 90.625,
-                        "y": 96.575
-                    },
-                    "uuid": "f6e1a42b-0eac-5312-a866-893a876ce434"
-                },
-                {
-                    "description": "SW_L10 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 97.625,
-                        "y": 109.475
-                    },
-                    "uuid": "3e818dcd-f80e-5081-a3ff-2c94ad1d5e2a"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L11 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 109.675,
-                        "y": 96.575
-                    },
-                    "uuid": "6d8caa61-7813-56cc-af42-23106bdf656b"
-                },
-                {
-                    "description": "SW_L11 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 116.675,
-                        "y": 109.475
-                    },
-                    "uuid": "42997203-11b7-51b0-8a14-6a6af1ee4158"
+                    "uuid": "431558f5-c8d3-5766-bf6c-9d592318f58f"
                 }
             ],
             "severity": "warning",
@@ -4522,98 +3878,6 @@
                         "y": 109.475
                     },
                     "uuid": "c23cfb27-d69a-5490-83b4-21bde60dd1e1"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R21 的参考字段",
-                    "pos": {
-                        "x": 257.5,
-                        "y": 121.125
-                    },
-                    "uuid": "88b11143-f9a9-5ff7-b761-a67f01d80d99"
-                },
-                {
-                    "description": "SW_R21 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 257.5,
-                        "y": 122.625
-                    },
-                    "uuid": "739afb8c-08e1-5e57-bbff-376fc73d11f6"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R22 的参考字段",
-                    "pos": {
-                        "x": 276.55,
-                        "y": 121.125
-                    },
-                    "uuid": "e11d0b12-a6ba-593c-86a9-9aa0a1d6c21d"
-                },
-                {
-                    "description": "SW_R22 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 276.55,
-                        "y": 122.625
-                    },
-                    "uuid": "6421ae4a-a802-5b18-bada-bc1493fb8855"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R13 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 260.025,
-                        "y": 96.575
-                    },
-                    "uuid": "f263197b-bf93-5d91-86d5-7369f5ab34c4"
-                },
-                {
-                    "description": "SW_R13 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 267.025,
-                        "y": 109.475
-                    },
-                    "uuid": "5bcf9081-723d-5082-be80-48ada19cf057"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R22 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 269.55,
-                        "y": 115.625
-                    },
-                    "uuid": "ab75fa57-e921-5cbe-bca9-657e7ce50959"
-                },
-                {
-                    "description": "SW_R22 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 276.55,
-                        "y": 128.525
-                    },
-                    "uuid": "623e8a5e-fc45-5aa4-a012-54a7d02d6ad4"
                 }
             ],
             "severity": "warning",
@@ -4715,181 +3979,43 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_R31 的参考字段",
+                    "description": "SW_R12 的参考字段",
                     "pos": {
-                        "x": 281.3125,
+                        "x": 247.975,
+                        "y": 102.075
+                    },
+                    "uuid": "e0adcb4a-e784-5645-92c1-29ad4f58ec22"
+                },
+                {
+                    "description": "SW_R12 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 247.975,
+                        "y": 103.575
+                    },
+                    "uuid": "5d3899fe-60d2-5c08-a3db-0d3fba2341ae"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R29 的参考字段",
+                    "pos": {
+                        "x": 243.2125,
                         "y": 140.175
                     },
-                    "uuid": "92f8fe70-7cc9-5f42-b412-bb3a9f85ff2a"
+                    "uuid": "f300291a-1b00-5032-86d3-4bd117fc5987"
                 },
                 {
-                    "description": "SW_R31 的 NPTH 焊盘",
+                    "description": "SW_R29 的 NPTH 焊盘",
                     "pos": {
-                        "x": 281.3125,
+                        "x": 243.2125,
                         "y": 141.675
                     },
-                    "uuid": "aafa7718-a2c7-5b5f-aec7-1fbbf5a2e70b"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R30 的参考字段",
-                    "pos": {
-                        "x": 262.2625,
-                        "y": 140.175
-                    },
-                    "uuid": "60a4446b-e92f-5640-896a-5d1dce77d9b6"
-                },
-                {
-                    "description": "SW_R30 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 262.2625,
-                        "y": 141.675
-                    },
-                    "uuid": "be82d92f-ca0e-5530-bb4f-d8cfa98bbb66"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R37 的参考字段",
-                    "pos": {
-                        "x": 252.7375,
-                        "y": 159.225
-                    },
-                    "uuid": "ebecc60e-2196-590e-8a0f-db8e4f09f429"
-                },
-                {
-                    "description": "SW_R37 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 252.7375,
-                        "y": 160.725
-                    },
-                    "uuid": "95514367-abf8-573e-a687-83bf1fcc862a"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R30 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 255.2625,
-                        "y": 134.675
-                    },
-                    "uuid": "c4a73672-c170-5d6d-aa7d-bafde4fedba2"
-                },
-                {
-                    "description": "SW_R30 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 262.2625,
-                        "y": 147.575
-                    },
-                    "uuid": "696314a5-a201-54af-abe3-478934ea01ab"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R38 的参考字段",
-                    "pos": {
-                        "x": 271.7875,
-                        "y": 159.225
-                    },
-                    "uuid": "f1a11f21-5bc5-5606-9aa0-a0c969ca5f8d"
-                },
-                {
-                    "description": "SW_R38 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 271.7875,
-                        "y": 160.725
-                    },
-                    "uuid": "9810baaa-c159-546b-8a5a-e21328fc4200"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R28 的参考字段",
-                    "pos": {
-                        "x": 224.1625,
-                        "y": 140.175
-                    },
-                    "uuid": "ba84aaa5-877a-58f2-a8b6-ae72fb830ff5"
-                },
-                {
-                    "description": "SW_R28 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 224.1625,
-                        "y": 141.675
-                    },
-                    "uuid": "b2392e20-a641-5de7-aa67-bf4ed9bcbfe8"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R19 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 212.4,
-                        "y": 115.625
-                    },
-                    "uuid": "64b501d0-8c6e-5ca8-b050-bb34d8ddaaaa"
-                },
-                {
-                    "description": "SW_R19 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 219.4,
-                        "y": 128.525
-                    },
-                    "uuid": "8528cc2e-1ff0-514c-91df-617a2f7c5aef"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R20 的参考字段",
-                    "pos": {
-                        "x": 238.45,
-                        "y": 121.125
-                    },
-                    "uuid": "6c9d65ee-45e6-50a3-9f0f-2e74581423d4"
-                },
-                {
-                    "description": "SW_R20 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 238.45,
-                        "y": 122.625
-                    },
-                    "uuid": "741b48b6-3614-5f3a-93ea-6846876b35fb"
+                    "uuid": "2df6b3c6-0997-556a-a6fe-2eb9abb60916"
                 }
             ],
             "severity": "warning",
@@ -4913,6 +4039,29 @@
                         "y": 128.525
                     },
                     "uuid": "37963ac6-7d58-542f-9660-89e1caaf182d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R28 的参考字段",
+                    "pos": {
+                        "x": 224.1625,
+                        "y": 140.175
+                    },
+                    "uuid": "ba84aaa5-877a-58f2-a8b6-ae72fb830ff5"
+                },
+                {
+                    "description": "SW_R28 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 224.1625,
+                        "y": 141.675
+                    },
+                    "uuid": "b2392e20-a641-5de7-aa67-bf4ed9bcbfe8"
                 }
             ],
             "severity": "warning",
@@ -4968,319 +4117,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_R12 的参考字段",
+                    "description": "SW_R2 的 矩形, 位于 F.Silkscreen",
                     "pos": {
-                        "x": 247.975,
-                        "y": 102.075
+                        "x": 221.925,
+                        "y": 77.525
                     },
-                    "uuid": "e0adcb4a-e784-5645-92c1-29ad4f58ec22"
+                    "uuid": "bfffdbd6-5216-540a-b00e-769ecbb048be"
                 },
                 {
-                    "description": "SW_R12 的 NPTH 焊盘",
+                    "description": "SW_R2 的 NPTH 焊盘",
                     "pos": {
-                        "x": 247.975,
-                        "y": 103.575
+                        "x": 228.925,
+                        "y": 90.425
                     },
-                    "uuid": "5d3899fe-60d2-5c08-a3db-0d3fba2341ae"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R12 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 240.975,
-                        "y": 96.575
-                    },
-                    "uuid": "490e6d9b-7bcd-5a78-ba15-cb83098af369"
-                },
-                {
-                    "description": "SW_R12 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 247.975,
-                        "y": 109.475
-                    },
-                    "uuid": "ea764aa5-a6dc-53cb-877d-7f774f5708b6"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R21 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 250.5,
-                        "y": 115.625
-                    },
-                    "uuid": "62cb14e0-d856-575d-8873-c2408d56d142"
-                },
-                {
-                    "description": "SW_R21 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 257.5,
-                        "y": 128.525
-                    },
-                    "uuid": "cac0a15a-d478-59fb-9749-c6c8c2fd011e"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R29 的参考字段",
-                    "pos": {
-                        "x": 243.2125,
-                        "y": 140.175
-                    },
-                    "uuid": "f300291a-1b00-5032-86d3-4bd117fc5987"
-                },
-                {
-                    "description": "SW_R29 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 243.2125,
-                        "y": 141.675
-                    },
-                    "uuid": "2df6b3c6-0997-556a-a6fe-2eb9abb60916"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R13 的参考字段",
-                    "pos": {
-                        "x": 267.025,
-                        "y": 102.075
-                    },
-                    "uuid": "68b32111-a49f-511d-b98f-0397d60261aa"
-                },
-                {
-                    "description": "SW_R13 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 267.025,
-                        "y": 103.575
-                    },
-                    "uuid": "e15cfce7-82be-5824-a736-626feeccc9aa"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R36 的参考字段",
-                    "pos": {
-                        "x": 233.6875,
-                        "y": 159.225
-                    },
-                    "uuid": "dea98672-09b1-5f40-ac1e-50a994730104"
-                },
-                {
-                    "description": "SW_R36 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 233.6875,
-                        "y": 160.725
-                    },
-                    "uuid": "5867d46e-2a67-5916-8b44-53dce9970b4d"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R29 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 236.2125,
-                        "y": 134.675
-                    },
-                    "uuid": "f572b6dc-c7eb-53bf-8e6d-0826c157a3e4"
-                },
-                {
-                    "description": "SW_R29 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 243.2125,
-                        "y": 147.575
-                    },
-                    "uuid": "764cff46-0f56-50ca-b32e-5672e609e3e1"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R28 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 217.1625,
-                        "y": 134.675
-                    },
-                    "uuid": "2e97287d-4c87-513e-b27a-e2fd080914a6"
-                },
-                {
-                    "description": "SW_R28 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 224.1625,
-                        "y": 147.575
-                    },
-                    "uuid": "6da1bdf8-5c73-5f92-ac01-89766a7cf26f"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R37 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 245.7375,
-                        "y": 153.725
-                    },
-                    "uuid": "b27502c3-19b1-58e0-acb3-0d90b7e14e66"
-                },
-                {
-                    "description": "SW_R37 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 252.7375,
-                        "y": 166.625
-                    },
-                    "uuid": "aa8d9328-075b-52e2-bf50-d0383a69fcd0"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R43 的参考字段",
-                    "pos": {
-                        "x": 231.3063,
-                        "y": 178.275
-                    },
-                    "uuid": "1079b86f-1fd6-5159-8dc2-96b5bf031970"
-                },
-                {
-                    "description": "SW_R43 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 231.3063,
-                        "y": 179.775
-                    },
-                    "uuid": "99cbaf58-4ef1-59a0-b342-6e3ca94e0b4e"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R43 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 224.3063,
-                        "y": 172.775
-                    },
-                    "uuid": "e8102671-4260-5845-afe7-f0e760ca7bdb"
-                },
-                {
-                    "description": "SW_R43 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 231.3063,
-                        "y": 185.675
-                    },
-                    "uuid": "81b24810-b678-5a8b-8aaa-83a2cfd1d060"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R36 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 226.6875,
-                        "y": 153.725
-                    },
-                    "uuid": "d5210417-8951-53d3-bc5f-17712ef3a726"
-                },
-                {
-                    "description": "SW_R36 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 233.6875,
-                        "y": 166.625
-                    },
-                    "uuid": "11dbcbc2-6020-5cb3-9ff7-b14e93a4f9a7"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R44 的参考字段",
-                    "pos": {
-                        "x": 267.025,
-                        "y": 178.275
-                    },
-                    "uuid": "1e39c56b-c3fe-5864-8a45-74331ef8e149"
-                },
-                {
-                    "description": "SW_R44 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 267.025,
-                        "y": 179.775
-                    },
-                    "uuid": "554a2c56-60a4-5846-848a-921d7c866604"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R44 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 260.025,
-                        "y": 172.775
-                    },
-                    "uuid": "3de5701e-c9db-5083-ae3f-35806f588f4a"
-                },
-                {
-                    "description": "SW_R44 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 267.025,
-                        "y": 185.675
-                    },
-                    "uuid": "f9058804-92e1-5224-bd0f-5a78b596f9a1"
+                    "uuid": "4b738b54-7e08-56b3-bbfe-16aac4bfe201"
                 }
             ],
             "severity": "warning",
@@ -5313,20 +4163,43 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "R_M2_TL 的参考字段",
+                    "description": "SW_R1 的参考字段",
                     "pos": {
-                        "x": 206.0,
-                        "y": 34.0
+                        "x": 209.875,
+                        "y": 83.025
                     },
-                    "uuid": "f595c046-6d51-5394-b57b-9515f190a498"
+                    "uuid": "70b9e17e-2bcd-574b-801b-33b8860cd7d0"
                 },
                 {
-                    "description": "R_M2_TL 的 NPTH 焊盘",
+                    "description": "SW_R1 的 NPTH 焊盘",
                     "pos": {
-                        "x": 206.0,
-                        "y": 35.5
+                        "x": 209.875,
+                        "y": 84.525
                     },
-                    "uuid": "49054c0d-ea3e-5b7d-a564-70fbe14cc81f"
+                    "uuid": "bc00ce74-775f-520e-93f3-039a79e96572"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R1 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 202.875,
+                        "y": 77.525
+                    },
+                    "uuid": "37033b09-4fe4-5ae3-b392-9b12e7324bcf"
+                },
+                {
+                    "description": "SW_R1 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 209.875,
+                        "y": 90.425
+                    },
+                    "uuid": "cf9463ee-af42-5dba-9251-cb400c7f8c0b"
                 }
             ],
             "severity": "warning",
@@ -5359,6 +4232,98 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
+                    "description": "SW_R12 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 240.975,
+                        "y": 96.575
+                    },
+                    "uuid": "490e6d9b-7bcd-5a78-ba15-cb83098af369"
+                },
+                {
+                    "description": "SW_R12 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 247.975,
+                        "y": 109.475
+                    },
+                    "uuid": "ea764aa5-a6dc-53cb-877d-7f774f5708b6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R13 的参考字段",
+                    "pos": {
+                        "x": 267.025,
+                        "y": 102.075
+                    },
+                    "uuid": "68b32111-a49f-511d-b98f-0397d60261aa"
+                },
+                {
+                    "description": "SW_R13 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 267.025,
+                        "y": 103.575
+                    },
+                    "uuid": "e15cfce7-82be-5824-a736-626feeccc9aa"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "R_M2_TL 的参考字段",
+                    "pos": {
+                        "x": 206.0,
+                        "y": 34.0
+                    },
+                    "uuid": "f595c046-6d51-5394-b57b-9515f190a498"
+                },
+                {
+                    "description": "R_M2_TL 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 206.0,
+                        "y": 35.5
+                    },
+                    "uuid": "49054c0d-ea3e-5b7d-a564-70fbe14cc81f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "R_HOOD_FL 的参考字段",
+                    "pos": {
+                        "x": 207.0,
+                        "y": 67.5
+                    },
+                    "uuid": "7fd73c1f-7771-5808-814b-50c1aff3fe57"
+                },
+                {
+                    "description": "R_HOOD_FL 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 207.0,
+                        "y": 69.0
+                    },
+                    "uuid": "ecc7968d-8796-529a-bb7d-88cf56cd29d5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
                     "description": "SW_R2 的参考字段",
                     "pos": {
                         "x": 228.925,
@@ -5382,20 +4347,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_R2 的 矩形, 位于 F.Silkscreen",
+                    "description": "SW_R21 的参考字段",
                     "pos": {
-                        "x": 221.925,
-                        "y": 77.525
+                        "x": 257.5,
+                        "y": 121.125
                     },
-                    "uuid": "bfffdbd6-5216-540a-b00e-769ecbb048be"
+                    "uuid": "88b11143-f9a9-5ff7-b761-a67f01d80d99"
                 },
                 {
-                    "description": "SW_R2 的 NPTH 焊盘",
+                    "description": "SW_R21 的 NPTH 焊盘",
                     "pos": {
-                        "x": 228.925,
-                        "y": 90.425
+                        "x": 257.5,
+                        "y": 122.625
                     },
-                    "uuid": "4b738b54-7e08-56b3-bbfe-16aac4bfe201"
+                    "uuid": "739afb8c-08e1-5e57-bbff-376fc73d11f6"
                 }
             ],
             "severity": "warning",
@@ -5405,20 +4370,66 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_R38 的 矩形, 位于 F.Silkscreen",
+                    "description": "SW_R22 的参考字段",
                     "pos": {
-                        "x": 264.7875,
-                        "y": 153.725
+                        "x": 276.55,
+                        "y": 121.125
                     },
-                    "uuid": "4ff2e000-f90e-5bba-8c50-02c7c9576a75"
+                    "uuid": "e11d0b12-a6ba-593c-86a9-9aa0a1d6c21d"
                 },
                 {
-                    "description": "SW_R38 的 NPTH 焊盘",
+                    "description": "SW_R22 的 NPTH 焊盘",
                     "pos": {
-                        "x": 271.7875,
-                        "y": 166.625
+                        "x": 276.55,
+                        "y": 122.625
                     },
-                    "uuid": "035bd532-5950-53b7-a9c7-c3142d609c7c"
+                    "uuid": "6421ae4a-a802-5b18-bada-bc1493fb8855"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R13 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 260.025,
+                        "y": 96.575
+                    },
+                    "uuid": "f263197b-bf93-5d91-86d5-7369f5ab34c4"
+                },
+                {
+                    "description": "SW_R13 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 267.025,
+                        "y": 109.475
+                    },
+                    "uuid": "5bcf9081-723d-5082-be80-48ada19cf057"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R22 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 269.55,
+                        "y": 115.625
+                    },
+                    "uuid": "ab75fa57-e921-5cbe-bca9-657e7ce50959"
+                },
+                {
+                    "description": "SW_R22 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 276.55,
+                        "y": 128.525
+                    },
+                    "uuid": "623e8a5e-fc45-5aa4-a012-54a7d02d6ad4"
                 }
             ],
             "severity": "warning",
@@ -5451,20 +4462,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_L17 的参考字段",
+                    "description": "SW_L31 的参考字段",
                     "pos": {
-                        "x": 107.15,
-                        "y": 121.125
+                        "x": 159.5375,
+                        "y": 159.225
                     },
-                    "uuid": "5ff271a5-d7a1-5182-9f50-e30cc3af50bf"
+                    "uuid": "5ad06dc1-3eae-5e56-8c70-40fa3349be1d"
                 },
                 {
-                    "description": "SW_L17 的 NPTH 焊盘",
+                    "description": "SW_L31 的 NPTH 焊盘",
                     "pos": {
-                        "x": 107.15,
-                        "y": 122.625
+                        "x": 159.5375,
+                        "y": 160.725
                     },
-                    "uuid": "e697dce7-c4d2-5cac-8d7d-d99328bf2c2d"
+                    "uuid": "0838531d-d123-5f85-b722-ba74bf80876c"
                 }
             ],
             "severity": "warning",
@@ -5474,20 +4485,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_L17 的 矩形, 位于 F.Silkscreen",
+                    "description": "SW_L32 的参考字段",
                     "pos": {
-                        "x": 100.15,
-                        "y": 115.625
+                        "x": 178.5875,
+                        "y": 159.225
                     },
-                    "uuid": "ba337462-e9d8-5974-b5d8-1235784ecf9a"
+                    "uuid": "32a795f2-a4ca-5105-ae10-5afa57c2132e"
                 },
                 {
-                    "description": "SW_L17 的 NPTH 焊盘",
+                    "description": "SW_L32 的 NPTH 焊盘",
                     "pos": {
-                        "x": 107.15,
-                        "y": 128.525
+                        "x": 178.5875,
+                        "y": 160.725
                     },
-                    "uuid": "210a6fe0-a107-54cc-902d-b662f333ec04"
+                    "uuid": "48741a49-f9d1-5ef5-b970-5ed7c882dc15"
                 }
             ],
             "severity": "warning",
@@ -5497,20 +4508,43 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_L23 的参考字段",
+                    "description": "SW_L32 的 矩形, 位于 F.Silkscreen",
                     "pos": {
-                        "x": 111.9125,
+                        "x": 171.5875,
+                        "y": 153.725
+                    },
+                    "uuid": "47580a54-3581-50e3-aa1e-7422946fdfb7"
+                },
+                {
+                    "description": "SW_L32 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 178.5875,
+                        "y": 166.625
+                    },
+                    "uuid": "9120a2a5-c54c-5e66-8f6f-c49949a9f6f2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L26 的参考字段",
+                    "pos": {
+                        "x": 169.0625,
                         "y": 140.175
                     },
-                    "uuid": "94dba97c-d642-5b3d-b2a2-4d029a676316"
+                    "uuid": "43e317b3-3002-5a41-8819-2740a5fbd4d2"
                 },
                 {
-                    "description": "SW_L23 的 NPTH 焊盘",
+                    "description": "SW_L26 的 NPTH 焊盘",
                     "pos": {
-                        "x": 111.9125,
+                        "x": 169.0625,
                         "y": 141.675
                     },
-                    "uuid": "b3ea9c15-b234-5cce-a0d8-13f09156f996"
+                    "uuid": "662e5874-cbbd-5450-9d05-a8f4dd908e93"
                 }
             ],
             "severity": "warning",
@@ -5520,20 +4554,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_L23 的 矩形, 位于 F.Silkscreen",
+                    "description": "SW_L26 的 矩形, 位于 F.Silkscreen",
                     "pos": {
-                        "x": 104.9125,
+                        "x": 162.0625,
                         "y": 134.675
                     },
-                    "uuid": "b25d55e2-2904-54b3-82b5-a85502499692"
+                    "uuid": "fa31435c-83d8-520d-8d83-c8e4c0c21d2c"
                 },
                 {
-                    "description": "SW_L23 的 NPTH 焊盘",
+                    "description": "SW_L26 的 NPTH 焊盘",
                     "pos": {
-                        "x": 111.9125,
+                        "x": 169.0625,
                         "y": 147.575
                     },
-                    "uuid": "e85e1f7c-0d78-5ae0-be58-98b7cdcd3a5f"
+                    "uuid": "3f9b1bd2-9dfe-5fdf-a633-c0f0c70b6815"
                 }
             ],
             "severity": "warning",
@@ -5543,20 +4577,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_L22 的参考字段",
+                    "description": "SW_L14 的参考字段",
                     "pos": {
-                        "x": 92.8625,
-                        "y": 140.175
+                        "x": 173.825,
+                        "y": 102.075
                     },
-                    "uuid": "31ea29b6-c261-59e0-81cf-f90062a1e1ab"
+                    "uuid": "4e4fcd25-a573-516b-b36c-c0c405ebcab8"
                 },
                 {
-                    "description": "SW_L22 的 NPTH 焊盘",
+                    "description": "SW_L14 的 NPTH 焊盘",
                     "pos": {
-                        "x": 92.8625,
-                        "y": 141.675
+                        "x": 173.825,
+                        "y": 103.575
                     },
-                    "uuid": "2e78bed0-398d-5f73-9cfe-796ce56dd576"
+                    "uuid": "44ae8d37-ff26-51a9-be54-f58bb4bddf3e"
                 }
             ],
             "severity": "warning",
@@ -5566,20 +4600,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_L22 的 矩形, 位于 F.Silkscreen",
+                    "description": "SW_L14 的 矩形, 位于 F.Silkscreen",
                     "pos": {
-                        "x": 85.8625,
-                        "y": 134.675
+                        "x": 166.825,
+                        "y": 96.575
                     },
-                    "uuid": "167aa2ae-2dee-5f6c-bd59-9b5025570df8"
+                    "uuid": "ae680069-f564-5463-bfda-d6f5716086a3"
                 },
                 {
-                    "description": "SW_L22 的 NPTH 焊盘",
+                    "description": "SW_L14 的 NPTH 焊盘",
                     "pos": {
-                        "x": 92.8625,
-                        "y": 147.575
+                        "x": 173.825,
+                        "y": 109.475
                     },
-                    "uuid": "5d7a5ae7-4ac8-554f-b0b0-6cb6845a03fc"
+                    "uuid": "c014ff11-3923-5fe8-8297-f536f657f049"
                 }
             ],
             "severity": "warning",
@@ -5589,43 +4623,503 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_L16 的参考字段",
+                    "description": "SW_R18 的 矩形, 位于 F.Silkscreen",
                     "pos": {
-                        "x": 88.1,
-                        "y": 121.125
-                    },
-                    "uuid": "877327ee-7074-5cdd-a223-f3984514a0da"
-                },
-                {
-                    "description": "SW_L16 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 88.1,
-                        "y": 122.625
-                    },
-                    "uuid": "da068feb-ed15-565a-9709-ee5882a0299e"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L16 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 81.1,
+                        "x": 193.35,
                         "y": 115.625
                     },
-                    "uuid": "52e90c07-34b4-5af2-9be8-c5c7b40ef59b"
+                    "uuid": "c9d97cb4-e039-5272-a7c1-2a2b645658cd"
                 },
                 {
-                    "description": "SW_L16 的 NPTH 焊盘",
+                    "description": "SW_R18 的 NPTH 焊盘",
                     "pos": {
-                        "x": 88.1,
+                        "x": 200.35,
                         "y": 128.525
                     },
-                    "uuid": "57fafdbe-7733-5bab-8961-7941339988f0"
+                    "uuid": "31bc2dc3-0430-566c-8b04-2fdb4c188ac3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "L_HOOD_FR 的参考字段",
+                    "pos": {
+                        "x": 177.0,
+                        "y": 67.5
+                    },
+                    "uuid": "7832bba9-7c06-5d11-90f0-be2e0a8e8b35"
+                },
+                {
+                    "description": "L_HOOD_FR 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 177.0,
+                        "y": 69.0
+                    },
+                    "uuid": "0b74a0ef-61b5-590f-a81d-ac554d1dd292"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L7 的参考字段",
+                    "pos": {
+                        "x": 173.825,
+                        "y": 83.025
+                    },
+                    "uuid": "77dbd95b-7ddd-5e69-9d1e-294be1673167"
+                },
+                {
+                    "description": "SW_L7 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 173.825,
+                        "y": 84.525
+                    },
+                    "uuid": "bf1a1a9a-e9ce-53be-980f-2a76b724c158"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L7 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 166.825,
+                        "y": 77.525
+                    },
+                    "uuid": "14cf9ba7-b7ba-5642-8971-0244b35ac254"
+                },
+                {
+                    "description": "SW_L7 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 173.825,
+                        "y": 90.425
+                    },
+                    "uuid": "e3e7f5c9-63fd-5712-8386-b204c0fc850b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L31 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 152.5375,
+                        "y": 153.725
+                    },
+                    "uuid": "f664ce6a-4b65-59f7-885d-3ae666462069"
+                },
+                {
+                    "description": "SW_L31 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 159.5375,
+                        "y": 166.625
+                    },
+                    "uuid": "fb92319e-e76f-5bbe-a561-c448bb05d2e5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L30 的参考字段",
+                    "pos": {
+                        "x": 140.4875,
+                        "y": 159.225
+                    },
+                    "uuid": "ce9bd646-3378-5236-ab8e-d899d0ed55f6"
+                },
+                {
+                    "description": "SW_L30 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 140.4875,
+                        "y": 160.725
+                    },
+                    "uuid": "f4ce8194-b3e1-5a14-b291-83b683f7a7a2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L30 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 133.4875,
+                        "y": 153.725
+                    },
+                    "uuid": "aaf275aa-dddf-5b60-a896-b8b0b331ba44"
+                },
+                {
+                    "description": "SW_L30 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 140.4875,
+                        "y": 166.625
+                    },
+                    "uuid": "87eb0d8c-48e2-5c40-80e0-21302adb6226"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L37 的参考字段",
+                    "pos": {
+                        "x": 166.6813,
+                        "y": 178.275
+                    },
+                    "uuid": "b68c17c0-c9b5-588a-955d-62a0b411ddb4"
+                },
+                {
+                    "description": "SW_L37 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 166.6813,
+                        "y": 179.775
+                    },
+                    "uuid": "2e6607a6-1c21-57c0-8f47-0e49c1077a2d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L37 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 159.6813,
+                        "y": 172.775
+                    },
+                    "uuid": "ddbf0194-1b75-516c-a017-100a96270a01"
+                },
+                {
+                    "description": "SW_L37 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 166.6813,
+                        "y": 185.675
+                    },
+                    "uuid": "27f356ab-1c8b-5972-84f0-8a747aafb6cc"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L24 的参考字段",
+                    "pos": {
+                        "x": 130.9625,
+                        "y": 140.175
+                    },
+                    "uuid": "62a41d37-0ad6-5074-b8b1-5cb95118e709"
+                },
+                {
+                    "description": "SW_L24 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 130.9625,
+                        "y": 141.675
+                    },
+                    "uuid": "3ee85041-9320-55f7-96ac-3128f9f3d578"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L20 的参考字段",
+                    "pos": {
+                        "x": 164.3,
+                        "y": 121.125
+                    },
+                    "uuid": "ee956890-0287-5789-b092-2eb59bffd654"
+                },
+                {
+                    "description": "SW_L20 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 164.3,
+                        "y": 122.625
+                    },
+                    "uuid": "c44bebd5-6645-5813-8506-6ffaf9b6f276"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L20 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 157.3,
+                        "y": 115.625
+                    },
+                    "uuid": "28070197-03fe-5b6e-b50d-fc5a6a747d84"
+                },
+                {
+                    "description": "SW_L20 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 164.3,
+                        "y": 128.525
+                    },
+                    "uuid": "560d5680-325a-5b4c-ab24-36ae5911e327"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L25 的参考字段",
+                    "pos": {
+                        "x": 150.0125,
+                        "y": 140.175
+                    },
+                    "uuid": "9a087f6b-8b49-5909-b1e9-4709cc961651"
+                },
+                {
+                    "description": "SW_L25 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 150.0125,
+                        "y": 141.675
+                    },
+                    "uuid": "65817294-d265-53d1-9f3f-a65104b3ba5c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L25 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 143.0125,
+                        "y": 134.675
+                    },
+                    "uuid": "da5e3b03-de62-5d9c-9097-c52512640df6"
+                },
+                {
+                    "description": "SW_L25 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 150.0125,
+                        "y": 147.575
+                    },
+                    "uuid": "3965d64f-8f47-5f31-8adf-5a6fa4111641"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L19 的参考字段",
+                    "pos": {
+                        "x": 145.25,
+                        "y": 121.125
+                    },
+                    "uuid": "a0dc558f-426f-55f8-93fb-97d3cf194a17"
+                },
+                {
+                    "description": "SW_L19 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 145.25,
+                        "y": 122.625
+                    },
+                    "uuid": "b8952b14-143a-55fb-adc9-70964106a18a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L19 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 138.25,
+                        "y": 115.625
+                    },
+                    "uuid": "d7342911-7e47-55db-8777-609038e5a862"
+                },
+                {
+                    "description": "SW_L19 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 145.25,
+                        "y": 128.525
+                    },
+                    "uuid": "60d07ccf-96a1-5826-8066-7c78ae01728e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L5 的参考字段",
+                    "pos": {
+                        "x": 135.725,
+                        "y": 83.025
+                    },
+                    "uuid": "33e1d2ec-744d-526d-ae5a-5caa5cd5eafd"
+                },
+                {
+                    "description": "SW_L5 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 135.725,
+                        "y": 84.525
+                    },
+                    "uuid": "b7252f4e-eb64-54ed-a000-db1929f97d68"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L5 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 128.725,
+                        "y": 77.525
+                    },
+                    "uuid": "cbb6c970-3dd9-5619-888b-f6c50f94bb78"
+                },
+                {
+                    "description": "SW_L5 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 135.725,
+                        "y": 90.425
+                    },
+                    "uuid": "6c0b01ba-5f00-5f11-a8d3-073166886bb8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L12 的参考字段",
+                    "pos": {
+                        "x": 135.725,
+                        "y": 102.075
+                    },
+                    "uuid": "b412e926-e987-5aa7-a6fb-4d99e919f138"
+                },
+                {
+                    "description": "SW_L12 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 135.725,
+                        "y": 103.575
+                    },
+                    "uuid": "f5d33a74-9e4f-58e0-b88c-ba0ae0ea0f8d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L12 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 128.725,
+                        "y": 96.575
+                    },
+                    "uuid": "484bad43-2a15-5f42-8374-d31287313f47"
+                },
+                {
+                    "description": "SW_L12 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 135.725,
+                        "y": 109.475
+                    },
+                    "uuid": "9d6d8905-0ec6-5ff2-8588-1833757fae49"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L13 的参考字段",
+                    "pos": {
+                        "x": 154.775,
+                        "y": 102.075
+                    },
+                    "uuid": "a0348e26-7025-5c59-a267-15f780edbae1"
+                },
+                {
+                    "description": "SW_L13 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 154.775,
+                        "y": 103.575
+                    },
+                    "uuid": "52dace86-1121-51c4-8754-302e0c85d900"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L13 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 147.775,
+                        "y": 96.575
+                    },
+                    "uuid": "48f44b2e-7726-5a88-88ae-3e969c03b1b4"
+                },
+                {
+                    "description": "SW_L13 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 154.775,
+                        "y": 109.475
+                    },
+                    "uuid": "82f11f8c-5b15-5abb-b8d5-99abd6843918"
                 }
             ],
             "severity": "warning",
@@ -5865,75 +5359,6 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_L12 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 128.725,
-                        "y": 96.575
-                    },
-                    "uuid": "484bad43-2a15-5f42-8374-d31287313f47"
-                },
-                {
-                    "description": "SW_L12 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 135.725,
-                        "y": 109.475
-                    },
-                    "uuid": "9d6d8905-0ec6-5ff2-8588-1833757fae49"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L13 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 147.775,
-                        "y": 96.575
-                    },
-                    "uuid": "48f44b2e-7726-5a88-88ae-3e969c03b1b4"
-                },
-                {
-                    "description": "SW_L13 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 154.775,
-                        "y": 109.475
-                    },
-                    "uuid": "82f11f8c-5b15-5abb-b8d5-99abd6843918"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L24 的参考字段",
-                    "pos": {
-                        "x": 130.9625,
-                        "y": 140.175
-                    },
-                    "uuid": "62a41d37-0ad6-5074-b8b1-5cb95118e709"
-                },
-                {
-                    "description": "SW_L24 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 130.9625,
-                        "y": 141.675
-                    },
-                    "uuid": "3ee85041-9320-55f7-96ac-3128f9f3d578"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
                     "description": "SW_L24 的 矩形, 位于 F.Silkscreen",
                     "pos": {
                         "x": 123.9625,
@@ -5948,6 +5373,52 @@
                         "y": 147.575
                     },
                     "uuid": "7d9d9e79-2528-5d17-843b-74ff4afe94e9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L21 的参考字段",
+                    "pos": {
+                        "x": 66.6688,
+                        "y": 140.175
+                    },
+                    "uuid": "dbc41cfe-7009-535a-af74-169ad888a2b3"
+                },
+                {
+                    "description": "SW_L21 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 66.6688,
+                        "y": 141.675
+                    },
+                    "uuid": "491f6350-507f-545c-a36b-8597871e8978"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L21 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 59.6688,
+                        "y": 134.675
+                    },
+                    "uuid": "ebfd96a7-2e8a-5974-87ee-03f3055e6034"
+                },
+                {
+                    "description": "SW_L21 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 66.6688,
+                        "y": 147.575
+                    },
+                    "uuid": "26b72e27-6707-580b-a92c-8c4cc266314a"
                 }
             ],
             "severity": "warning",
@@ -6095,20 +5566,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_L31 的 矩形, 位于 F.Silkscreen",
+                    "description": "SW_L9 的参考字段",
                     "pos": {
-                        "x": 152.5375,
-                        "y": 153.725
+                        "x": 78.575,
+                        "y": 102.075
                     },
-                    "uuid": "f664ce6a-4b65-59f7-885d-3ae666462069"
+                    "uuid": "12815e5f-fcdd-53c1-8795-297c36d15901"
                 },
                 {
-                    "description": "SW_L31 的 NPTH 焊盘",
+                    "description": "SW_L9 的 NPTH 焊盘",
                     "pos": {
-                        "x": 159.5375,
-                        "y": 166.625
+                        "x": 78.575,
+                        "y": 103.575
                     },
-                    "uuid": "fb92319e-e76f-5bbe-a561-c448bb05d2e5"
+                    "uuid": "795ed81e-f182-5fc1-86b6-213a0a42cd69"
                 }
             ],
             "severity": "warning",
@@ -6118,20 +5589,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_L30 的 矩形, 位于 F.Silkscreen",
+                    "description": "SW_L9 的 矩形, 位于 F.Silkscreen",
                     "pos": {
-                        "x": 133.4875,
-                        "y": 153.725
+                        "x": 71.575,
+                        "y": 96.575
                     },
-                    "uuid": "aaf275aa-dddf-5b60-a896-b8b0b331ba44"
+                    "uuid": "1356b7ad-2084-5235-8b84-e326c6c8c3b4"
                 },
                 {
-                    "description": "SW_L30 的 NPTH 焊盘",
+                    "description": "SW_L9 的 NPTH 焊盘",
                     "pos": {
-                        "x": 140.4875,
-                        "y": 166.625
+                        "x": 78.575,
+                        "y": 109.475
                     },
-                    "uuid": "87eb0d8c-48e2-5c40-80e0-21302adb6226"
+                    "uuid": "6c211829-5d8d-5f2b-836b-a465b135cd33"
                 }
             ],
             "severity": "warning",
@@ -6141,89 +5612,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_L37 的参考字段",
+                    "description": "L_HOOD_FL 的参考字段",
                     "pos": {
-                        "x": 166.6813,
-                        "y": 178.275
+                        "x": 57.0,
+                        "y": 67.5
                     },
-                    "uuid": "b68c17c0-c9b5-588a-955d-62a0b411ddb4"
+                    "uuid": "f754f01c-d460-5438-b3de-a12c9e650ce8"
                 },
                 {
-                    "description": "SW_L37 的 NPTH 焊盘",
+                    "description": "L_HOOD_FL 的 NPTH 焊盘",
                     "pos": {
-                        "x": 166.6813,
-                        "y": 179.775
+                        "x": 57.0,
+                        "y": 69.0
                     },
-                    "uuid": "2e6607a6-1c21-57c0-8f47-0e49c1077a2d"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L37 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 159.6813,
-                        "y": 172.775
-                    },
-                    "uuid": "ddbf0194-1b75-516c-a017-100a96270a01"
-                },
-                {
-                    "description": "SW_L37 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 166.6813,
-                        "y": 185.675
-                    },
-                    "uuid": "27f356ab-1c8b-5972-84f0-8a747aafb6cc"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L21 的参考字段",
-                    "pos": {
-                        "x": 66.6688,
-                        "y": 140.175
-                    },
-                    "uuid": "dbc41cfe-7009-535a-af74-169ad888a2b3"
-                },
-                {
-                    "description": "SW_L21 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 66.6688,
-                        "y": 141.675
-                    },
-                    "uuid": "491f6350-507f-545c-a36b-8597871e8978"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_L21 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 59.6688,
-                        "y": 134.675
-                    },
-                    "uuid": "ebfd96a7-2e8a-5974-87ee-03f3055e6034"
-                },
-                {
-                    "description": "SW_L21 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 66.6688,
-                        "y": 147.575
-                    },
-                    "uuid": "26b72e27-6707-580b-a92c-8c4cc266314a"
+                    "uuid": "2493f262-88f9-5c5b-8425-b5ea1c3d86a4"
                 }
             ],
             "severity": "warning",
@@ -6279,6 +5681,627 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
+                    "description": "SW_L8 的参考字段",
+                    "pos": {
+                        "x": 59.525,
+                        "y": 102.075
+                    },
+                    "uuid": "6f69c3ba-fbe6-58f6-89e7-5fad579d480a"
+                },
+                {
+                    "description": "SW_L8 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 59.525,
+                        "y": 103.575
+                    },
+                    "uuid": "c1629d25-9139-55a7-8c2a-7798ef7fe71b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L3 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 90.625,
+                        "y": 77.525
+                    },
+                    "uuid": "5377c510-f93d-53dc-950e-7229296aad70"
+                },
+                {
+                    "description": "SW_L3 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 97.625,
+                        "y": 90.425
+                    },
+                    "uuid": "5c0e698d-45ee-525e-b8f2-c1580c5afabb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L4 的参考字段",
+                    "pos": {
+                        "x": 116.675,
+                        "y": 83.025
+                    },
+                    "uuid": "149b8d51-06c5-57a5-b6fb-728c354625ba"
+                },
+                {
+                    "description": "SW_L4 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 116.675,
+                        "y": 84.525
+                    },
+                    "uuid": "116a96aa-aec8-5cd4-a230-3d1024866d0a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L4 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 109.675,
+                        "y": 77.525
+                    },
+                    "uuid": "dab5ee93-e372-5f5b-b16f-aabb793da5cf"
+                },
+                {
+                    "description": "SW_L4 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 116.675,
+                        "y": 90.425
+                    },
+                    "uuid": "540709ee-b2ec-5039-920a-67e86fb40728"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L10 的参考字段",
+                    "pos": {
+                        "x": 97.625,
+                        "y": 102.075
+                    },
+                    "uuid": "7d92f2cc-5bb4-5b74-a843-2b6dce99ec6c"
+                },
+                {
+                    "description": "SW_L10 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 97.625,
+                        "y": 103.575
+                    },
+                    "uuid": "0255d29c-d615-58bb-a3bd-ff8e6eb46f78"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L10 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 90.625,
+                        "y": 96.575
+                    },
+                    "uuid": "f6e1a42b-0eac-5312-a866-893a876ce434"
+                },
+                {
+                    "description": "SW_L10 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 97.625,
+                        "y": 109.475
+                    },
+                    "uuid": "3e818dcd-f80e-5081-a3ff-2c94ad1d5e2a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L11 的参考字段",
+                    "pos": {
+                        "x": 116.675,
+                        "y": 102.075
+                    },
+                    "uuid": "2057fb0e-b34c-5efa-a7e2-892ad5c85bbd"
+                },
+                {
+                    "description": "SW_L11 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 116.675,
+                        "y": 103.575
+                    },
+                    "uuid": "035dde8e-9ffe-5625-ab93-a0bc3345f86b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_L11 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 109.675,
+                        "y": 96.575
+                    },
+                    "uuid": "6d8caa61-7813-56cc-af42-23106bdf656b"
+                },
+                {
+                    "description": "SW_L11 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 116.675,
+                        "y": 109.475
+                    },
+                    "uuid": "42997203-11b7-51b0-8a14-6a6af1ee4158"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R31 的参考字段",
+                    "pos": {
+                        "x": 281.3125,
+                        "y": 140.175
+                    },
+                    "uuid": "92f8fe70-7cc9-5f42-b412-bb3a9f85ff2a"
+                },
+                {
+                    "description": "SW_R31 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 281.3125,
+                        "y": 141.675
+                    },
+                    "uuid": "aafa7718-a2c7-5b5f-aec7-1fbbf5a2e70b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R30 的参考字段",
+                    "pos": {
+                        "x": 262.2625,
+                        "y": 140.175
+                    },
+                    "uuid": "60a4446b-e92f-5640-896a-5d1dce77d9b6"
+                },
+                {
+                    "description": "SW_R30 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 262.2625,
+                        "y": 141.675
+                    },
+                    "uuid": "be82d92f-ca0e-5530-bb4f-d8cfa98bbb66"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R38 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 264.7875,
+                        "y": 153.725
+                    },
+                    "uuid": "4ff2e000-f90e-5bba-8c50-02c7c9576a75"
+                },
+                {
+                    "description": "SW_R38 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 271.7875,
+                        "y": 166.625
+                    },
+                    "uuid": "035bd532-5950-53b7-a9c7-c3142d609c7c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R37 的参考字段",
+                    "pos": {
+                        "x": 252.7375,
+                        "y": 159.225
+                    },
+                    "uuid": "ebecc60e-2196-590e-8a0f-db8e4f09f429"
+                },
+                {
+                    "description": "SW_R37 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 252.7375,
+                        "y": 160.725
+                    },
+                    "uuid": "95514367-abf8-573e-a687-83bf1fcc862a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R29 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 236.2125,
+                        "y": 134.675
+                    },
+                    "uuid": "f572b6dc-c7eb-53bf-8e6d-0826c157a3e4"
+                },
+                {
+                    "description": "SW_R29 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 243.2125,
+                        "y": 147.575
+                    },
+                    "uuid": "764cff46-0f56-50ca-b32e-5672e609e3e1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R37 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 245.7375,
+                        "y": 153.725
+                    },
+                    "uuid": "b27502c3-19b1-58e0-acb3-0d90b7e14e66"
+                },
+                {
+                    "description": "SW_R37 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 252.7375,
+                        "y": 166.625
+                    },
+                    "uuid": "aa8d9328-075b-52e2-bf50-d0383a69fcd0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R30 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 255.2625,
+                        "y": 134.675
+                    },
+                    "uuid": "c4a73672-c170-5d6d-aa7d-bafde4fedba2"
+                },
+                {
+                    "description": "SW_R30 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 262.2625,
+                        "y": 147.575
+                    },
+                    "uuid": "696314a5-a201-54af-abe3-478934ea01ab"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R21 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 250.5,
+                        "y": 115.625
+                    },
+                    "uuid": "62cb14e0-d856-575d-8873-c2408d56d142"
+                },
+                {
+                    "description": "SW_R21 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 257.5,
+                        "y": 128.525
+                    },
+                    "uuid": "cac0a15a-d478-59fb-9749-c6c8c2fd011e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R20 的参考字段",
+                    "pos": {
+                        "x": 238.45,
+                        "y": 121.125
+                    },
+                    "uuid": "6c9d65ee-45e6-50a3-9f0f-2e74581423d4"
+                },
+                {
+                    "description": "SW_R20 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 238.45,
+                        "y": 122.625
+                    },
+                    "uuid": "741b48b6-3614-5f3a-93ea-6846876b35fb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R19 的参考字段",
+                    "pos": {
+                        "x": 219.4,
+                        "y": 121.125
+                    },
+                    "uuid": "e84d76b6-9a49-50df-99b5-96e3573b2a14"
+                },
+                {
+                    "description": "SW_R19 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 219.4,
+                        "y": 122.625
+                    },
+                    "uuid": "00572dfa-be84-55a6-8ef1-05d51ce67b3f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R19 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 212.4,
+                        "y": 115.625
+                    },
+                    "uuid": "64b501d0-8c6e-5ca8-b050-bb34d8ddaaaa"
+                },
+                {
+                    "description": "SW_R19 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 219.4,
+                        "y": 128.525
+                    },
+                    "uuid": "8528cc2e-1ff0-514c-91df-617a2f7c5aef"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R35 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 207.6375,
+                        "y": 153.725
+                    },
+                    "uuid": "2331fc16-b964-53df-8238-785326f40133"
+                },
+                {
+                    "description": "SW_R35 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 214.6375,
+                        "y": 166.625
+                    },
+                    "uuid": "ae3901cc-1659-5300-99a9-c9b96e885462"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R43 的参考字段",
+                    "pos": {
+                        "x": 231.3063,
+                        "y": 178.275
+                    },
+                    "uuid": "1079b86f-1fd6-5159-8dc2-96b5bf031970"
+                },
+                {
+                    "description": "SW_R43 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 231.3063,
+                        "y": 179.775
+                    },
+                    "uuid": "99cbaf58-4ef1-59a0-b342-6e3ca94e0b4e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R43 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 224.3063,
+                        "y": 172.775
+                    },
+                    "uuid": "e8102671-4260-5845-afe7-f0e760ca7bdb"
+                },
+                {
+                    "description": "SW_R43 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 231.3063,
+                        "y": 185.675
+                    },
+                    "uuid": "81b24810-b678-5a8b-8aaa-83a2cfd1d060"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R36 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 226.6875,
+                        "y": 153.725
+                    },
+                    "uuid": "d5210417-8951-53d3-bc5f-17712ef3a726"
+                },
+                {
+                    "description": "SW_R36 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 233.6875,
+                        "y": 166.625
+                    },
+                    "uuid": "11dbcbc2-6020-5cb3-9ff7-b14e93a4f9a7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R44 的参考字段",
+                    "pos": {
+                        "x": 267.025,
+                        "y": 178.275
+                    },
+                    "uuid": "1e39c56b-c3fe-5864-8a45-74331ef8e149"
+                },
+                {
+                    "description": "SW_R44 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 267.025,
+                        "y": 179.775
+                    },
+                    "uuid": "554a2c56-60a4-5846-848a-921d7c866604"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R38 的参考字段",
+                    "pos": {
+                        "x": 271.7875,
+                        "y": 159.225
+                    },
+                    "uuid": "f1a11f21-5bc5-5606-9aa0-a0c969ca5f8d"
+                },
+                {
+                    "description": "SW_R38 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 271.7875,
+                        "y": 160.725
+                    },
+                    "uuid": "9810baaa-c159-546b-8a5a-e21328fc4200"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R44 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 260.025,
+                        "y": 172.775
+                    },
+                    "uuid": "3de5701e-c9db-5083-ae3f-35806f588f4a"
+                },
+                {
+                    "description": "SW_R44 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 267.025,
+                        "y": 185.675
+                    },
+                    "uuid": "f9058804-92e1-5224-bd0f-5a78b596f9a1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R31 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 274.3125,
+                        "y": 134.675
+                    },
+                    "uuid": "8dcb079e-ed27-589f-9b6c-96ed4be1ace6"
+                },
+                {
+                    "description": "SW_R31 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 281.3125,
+                        "y": 147.575
+                    },
+                    "uuid": "0c93c671-101d-5837-8ded-a6cf9178b0be"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
                     "description": "SW_R45 的参考字段",
                     "pos": {
                         "x": 286.075,
@@ -6325,43 +6348,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_R40 的参考字段",
+                    "description": "SW_R32 的参考字段",
                     "pos": {
-                        "x": 317.0312,
-                        "y": 159.225
+                        "x": 300.3625,
+                        "y": 140.175
                     },
-                    "uuid": "6695eecf-196a-59b7-a9af-3cf656300c2e"
+                    "uuid": "3b7f687a-1d95-5af7-949a-3dd2974f8f54"
                 },
                 {
-                    "description": "SW_R40 的 NPTH 焊盘",
+                    "description": "SW_R32 的 NPTH 焊盘",
                     "pos": {
-                        "x": 317.0312,
-                        "y": 160.725
+                        "x": 300.3625,
+                        "y": 141.675
                     },
-                    "uuid": "142d8a59-9f14-5606-9480-9a5cacd02a5b"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R40 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 310.0312,
-                        "y": 153.725
-                    },
-                    "uuid": "d0f5c868-ebd2-5c13-a16b-1113f5a3a106"
-                },
-                {
-                    "description": "SW_R40 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 317.0312,
-                        "y": 166.625
-                    },
-                    "uuid": "75f32fbd-62da-561c-974e-14735e1f6add"
+                    "uuid": "a971b6a6-f0a9-54c7-941c-b25fd8150a28"
                 }
             ],
             "severity": "warning",
@@ -6385,6 +6385,75 @@
                         "y": 122.625
                     },
                     "uuid": "15884c81-a197-5f8b-b130-ee68225ac1be"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R24 的参考字段",
+                    "pos": {
+                        "x": 314.65,
+                        "y": 121.125
+                    },
+                    "uuid": "bd5f37d1-ea70-56b6-97db-460a69b93215"
+                },
+                {
+                    "description": "SW_R24 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 314.65,
+                        "y": 122.625
+                    },
+                    "uuid": "1473ed91-c724-599f-8989-c3d8917ba889"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R24 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 307.65,
+                        "y": 115.625
+                    },
+                    "uuid": "6229c795-a300-5f4a-9dfe-3f3353b03488"
+                },
+                {
+                    "description": "SW_R24 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 314.65,
+                        "y": 128.525
+                    },
+                    "uuid": "80bb9553-2a8e-59fa-ba89-5c168208d7fc"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_R32 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 293.3625,
+                        "y": 134.675
+                    },
+                    "uuid": "a0ce9b7e-95ac-578e-99d7-4d3a89028787"
+                },
+                {
+                    "description": "SW_R32 的 NPTH 焊盘",
+                    "pos": {
+                        "x": 300.3625,
+                        "y": 147.575
+                    },
+                    "uuid": "5a002ce4-f522-50ce-a96e-dbaa25e87bd7"
                 }
             ],
             "severity": "warning",
@@ -6946,29 +7015,6 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_R24 的参考字段",
-                    "pos": {
-                        "x": 314.65,
-                        "y": 121.125
-                    },
-                    "uuid": "bd5f37d1-ea70-56b6-97db-460a69b93215"
-                },
-                {
-                    "description": "SW_R24 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 314.65,
-                        "y": 122.625
-                    },
-                    "uuid": "1473ed91-c724-599f-8989-c3d8917ba889"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
                     "description": "SW_R25 的参考字段",
                     "pos": {
                         "x": 338.4625,
@@ -7015,20 +7061,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_R31 的 矩形, 位于 F.Silkscreen",
+                    "description": "SW_R40 的参考字段",
                     "pos": {
-                        "x": 274.3125,
-                        "y": 134.675
+                        "x": 317.0312,
+                        "y": 159.225
                     },
-                    "uuid": "8dcb079e-ed27-589f-9b6c-96ed4be1ace6"
+                    "uuid": "6695eecf-196a-59b7-a9af-3cf656300c2e"
                 },
                 {
-                    "description": "SW_R31 的 NPTH 焊盘",
+                    "description": "SW_R40 的 NPTH 焊盘",
                     "pos": {
-                        "x": 281.3125,
-                        "y": 147.575
+                        "x": 317.0312,
+                        "y": 160.725
                     },
-                    "uuid": "0c93c671-101d-5837-8ded-a6cf9178b0be"
+                    "uuid": "142d8a59-9f14-5606-9480-9a5cacd02a5b"
                 }
             ],
             "severity": "warning",
@@ -7038,66 +7084,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_R32 的参考字段",
+                    "description": "SW_R40 的 矩形, 位于 F.Silkscreen",
                     "pos": {
-                        "x": 300.3625,
-                        "y": 140.175
+                        "x": 310.0312,
+                        "y": 153.725
                     },
-                    "uuid": "3b7f687a-1d95-5af7-949a-3dd2974f8f54"
+                    "uuid": "d0f5c868-ebd2-5c13-a16b-1113f5a3a106"
                 },
                 {
-                    "description": "SW_R32 的 NPTH 焊盘",
+                    "description": "SW_R40 的 NPTH 焊盘",
                     "pos": {
-                        "x": 300.3625,
-                        "y": 141.675
+                        "x": 317.0312,
+                        "y": 166.625
                     },
-                    "uuid": "a971b6a6-f0a9-54c7-941c-b25fd8150a28"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R24 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 307.65,
-                        "y": 115.625
-                    },
-                    "uuid": "6229c795-a300-5f4a-9dfe-3f3353b03488"
-                },
-                {
-                    "description": "SW_R24 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 314.65,
-                        "y": 128.525
-                    },
-                    "uuid": "80bb9553-2a8e-59fa-ba89-5c168208d7fc"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_R32 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 293.3625,
-                        "y": 134.675
-                    },
-                    "uuid": "a0ce9b7e-95ac-578e-99d7-4d3a89028787"
-                },
-                {
-                    "description": "SW_R32 的 NPTH 焊盘",
-                    "pos": {
-                        "x": 300.3625,
-                        "y": 147.575
-                    },
-                    "uuid": "5a002ce4-f522-50ce-a96e-dbaa25e87bd7"
+                    "uuid": "75f32fbd-62da-561c-974e-14735e1f6add"
                 }
             ],
             "severity": "warning",

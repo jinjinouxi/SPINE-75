@@ -1,5 +1,5 @@
 """
-FORGE-75 (Split75-ChocV2) Full 2-Layer PCB Router (KiCad 10 native pcbnew).
+SPINE-75 (Split75-ChocV2) Full 2-Layer PCB Router (KiCad 10 native pcbnew).
 Runs under KiCad 10's bundled Python:
   "C:/Users/admin/AppData/Local/Programs/KiCad/10.0/bin/python.exe" scripts/route_pcb.py
 

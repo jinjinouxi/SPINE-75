@@ -1,7 +1,7 @@
 if SHIELD_SPLIT75_LEFT
 
 config ZMK_KEYBOARD_NAME
-    default "FORGE-75"
+    default "SPINE-75"
 
 config ZMK_SPLIT_ROLE_CENTRAL
     default y

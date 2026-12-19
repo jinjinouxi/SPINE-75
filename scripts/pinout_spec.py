@@ -1,5 +1,5 @@
 """
-Single Source of Truth for Split75-ChocV2 (FORGE-75) Electrical Pinout & Netlist.
+Single Source of Truth for Split75-ChocV2 (SPINE-75) Electrical Pinout & Netlist.
 Shared verbatim by KiCad 10 schematic/PCB generator (Step 3) and ZMK firmware (Step 4).
 
 MCU: SuperMini nRF52840 (nice!nano v2 compatible) × 2

@@ -1,6 +1,6 @@
 """
-Step 3 Upgraded Mechanical Enclosure Generator for Split75-ChocV2 (FORGE-75):
-  - All outer keyboard corners feature C3.0 x 45 deg mecha chamfers matching FORGE-75 brass nameplate!
+Step 3 Upgraded Mechanical Enclosure Generator for Split75-ChocV2 (SPINE-75):
+  - All outer keyboard corners feature C3.0 x 45 deg mecha chamfers matching SPINE-75 nameplate!
   - Unified 3.0mm acrylic stackup (eliminates fragile 2mm sheets & guarantees 4.15mm puncture-proof battery bay!):
       * L1 Bottom Plate (3mm x 1):     z = 0.0..3.0mm   (solid floor + Ø3mm reset pinholes + engraved 304065 battery guide)
       * L2 Battery/Magnet Mid (3mmx2): z = 3.0..9.0mm   (6.0mm deep closed O-ring: 1.85mm hotswap sockets + 4.15mm net bay
@@ -274,7 +274,7 @@ def render_acrylic_preview_svg(dxf_paths: List[Path]):
     )
     dwg.add(dwg.rect((0, 0), (1100, 645), fill="#0f172a"))
     dwg.add(dwg.text(
-        "FORGE-75 升级版全 3mm 亚克力堆叠总览（C3.0 机甲外斜切 + R2 内防裂圆角 + 0.8mm 快递防断微连筋）",
+        "SPINE-75 升级版全 3mm 亚克力堆叠总览（C3.0 机甲外斜切 + R2 内防裂圆角 + 0.8mm 快递防断微连筋）",
         insert=(30, 32), fill="#f8fafc", font_size="15.5px", font_weight="bold", font_family="Segoe UI, Microsoft YaHei, sans-serif"
     ))
     titles = [
@@ -498,7 +498,7 @@ def generate_forehead_stls():
             return build_watertight_heightfield_stl(
                 xs - x_min, ys, solid, z_bot, z_top,
                 DIR_3D / "forehead_left_30deg.stl",
-                "FORGE-75 Left 30deg SLA Forehead Hood C3.0 Chamfer"
+                "SPINE-75 Left 30deg SLA Forehead Hood C3.0 Chamfer"
             )
         else:
             ec11 = mods["R_EC11"]
@@ -520,7 +520,7 @@ def generate_forehead_stls():
             return build_watertight_heightfield_stl(
                 xs - x_min, ys, solid, z_bot, z_top,
                 DIR_3D / "forehead_right_30deg.stl",
-                "FORGE-75 Right 30deg SLA Forehead Hood C3.0 Chamfer"
+                "SPINE-75 Right 30deg SLA Forehead Hood C3.0 Chamfer"
             )
 
     return build_hood("L"), build_hood("R")

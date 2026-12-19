@@ -1,4 +1,4 @@
-# FORGE-75 (Split75-ChocV2) ZMK 固件使用与刷机指南
+# SPINE-75 (Split75-ChocV2) ZMK 固件使用与刷机指南
 
 本仓库根目录已内置完整的 ZMK 配置（`.github/workflows/build.yml`、`build.yaml`、`config/`），推送至 GitHub 即可自动触发 GitHub Actions 云编译，无需在本地配置 Zephyr 编译环境。
 
@@ -17,27 +17,25 @@
 ---
 
 ## 2. GitHub Actions 一键云编译步骤
-1. 在 GitHub 新建一个仓库（例如 `zmk-config-forge75`），将本 `zmk-config/` 文件夹内的**所有内容**（含 `.github/`、`build.yaml`、`config/`）推送到 `main` 分支：
+1. 将本仓库推送至 GitHub（如 `SPINE-75`），或直接 Fork 本仓库：
    ```bash
-   cd zmk-config
-   git init -b main
    git add .
-   git commit -m "feat: initial FORGE-75 ZMK firmware"
-   git remote add origin https://github.com/<你的用户名>/zmk-config-forge75.git
+   git commit -m "feat: SPINE-75 ZMK firmware"
+   git remote set-url origin https://github.com/<你的用户名>/SPINE-75.git
    git push -u origin main
    ```
 2. 打开仓库的 **Actions** 页面，等待约 2~3 分钟绿勾通过，下载产物 `firmware.zip`，解压后得到 3 个 `.uf2` 文件：
-   - `forge75_left_central.uf2`（刷入**左半边** SuperMini nRF52840）
-   - `forge75_right_peripheral.uf2`（刷入**右半边** SuperMini nRF52840）
-   - `forge75_settings_reset.uf2`（首次配对或换主控异常时用于清空配对记录）
+   - `spine75_left_central.uf2`（刷入**左半边** SuperMini nRF52840）
+   - `spine75_right_peripheral.uf2`（刷入**右半边** SuperMini nRF52840）
+   - `spine75_settings_reset.uf2`（首次配对或换主控异常时用于清空配对记录）
 
 ---
 
 ## 3. 首次刷机与左右分体配对步骤
-1. 用 USB-C 连左半边 → 用卡针**双击背面复位孔** → 电脑弹出 `NICENANO` U 盘 → 拖入 `forge75_left_central.uf2`（自动重启即完成）。
-2. 用 USB-C 连右半边 → **双击背面复位孔** → 拖入 `forge75_right_peripheral.uf2`。
-3. 拔线、同时打开左右两半的物理电源开关，约 2~3 秒后左右半边自动完成无线配对；电脑/手机搜索蓝牙设备 **`FORGE-75`** 连接即可。
-4. *(若日后左右连不上：先给左右两边都刷一遍 `forge75_settings_reset.uf2`，再重新分别刷入左/右正式固件即可秒恢复。)*
+1. 用 USB-C 连左半边 → 用卡针**双击背面复位孔** → 电脑弹出 `NICENANO` U 盘 → 拖入 `spine75_left_central.uf2`（自动重启即完成）。
+2. 用 USB-C 连右半边 → **双击背面复位孔** → 拖入 `spine75_right_peripheral.uf2`。
+3. 拔线、同时打开左右两半的物理电源开关，约 2~3 秒后左右半边自动完成无线配对；电脑/手机搜索蓝牙设备 **`SPINE-75`** 连接即可。
+4. *(若日后左右连不上：先给左右两边都刷一遍 `spine75_settings_reset.uf2`，再重新分别刷入左/右正式固件即可秒恢复。)*
 
 ---
 

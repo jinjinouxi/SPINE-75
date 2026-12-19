@@ -3,8 +3,7 @@ Generate Production-Ready Laser Engraving Vectors (DXF + 1:1 mm SVG),
 3D CNC/Reference STL, and Standalone Brand Vector Logos for:
 
   SPINE-75 American Cherry Wood Magnetic Nameplate (V4-C Final)
-  - Dimensions: 60.0 x 16.0 x 3.0 mm (100% drop-in interchangeable with FORGE-75 brass nameplate)
-  - Corners: C2.5 x 45 deg mecha chamfer; top rim micro-bevel C0.4 x 45 deg
+  - Dimensions: 60.0 x 16.0 x 3.0 mm (C2.5 x 45 deg mecha chamfer; top rim micro-bevel C0.4 x 45 deg)
   - Rear mounting: Recessed Ø6.2 x 2.0 mm magnet pocket at (X=46.0, Y=8.0 mm)
   - Laser Layers (CO2 laser dual-power workflow on 3.0 mm American Cherry Wood):
       * CUT_OUTER          : 60.0 x 16.0 mm C2.5 chamfered cut contour (100% cut power)
@@ -775,7 +774,7 @@ def export_spine75_stl() -> Path:
       - C2.5 x 45 deg mecha corners
       - C0.4 x 45 deg top edge micro-chamfer
       - Watertight Ø6.2 x 2.0 mm rear cylindrical magnet counterbore at (X=46.0, Y=8.0, Z=0..2.0mm)
-    100% mechanically interchangeable with FORGE75_brass_60x16x3mm.stl & forehead_right_30deg.stl!
+    100% drop-in compatible with forehead_right_30deg.stl magnetic seesaw pocket!
     """
     pts_bot = chamfer_rect_pts(0.0, 0.0, W, H, CHAMFER)
     b = 0.4

@@ -1,4 +1,4 @@
-# FORGE-75（Split75-ChocV2）全套工程设计总账（v2 审阅加固版）
+# SPINE-75（Split75-ChocV2）全套工程设计总账（v2 审阅加固版）
 
 > 本地项目根目录：`C:\Users\admin\.gemini\antigravity\scratch\split75-chocv2`
 > 当前状态：**全栈打板就绪！全部 5 项审阅硬伤已修复：左右 PCB 100% 满布线（ERC 0 / DRC 0 / 未连接 0）+ 邮票孔拼板 + 嘉立创 Gerber/Drill/BOM/CPL 生产包 + 防穿刺 6mm 电池腔 + 安全分流电源架构 + ZMK v0.3 锁定 Commit 绿标固件！**
@@ -6,7 +6,7 @@
 ---
 
 ## 1. 配列与机械规格（100% 锁定）
-- **命名与定位**：`FORGE-75` — 严格 `16.00U` 标准 ANSI 75% 真分体无线双模矮轴机械键盘（`1U = 19.05 mm`）
+- **命名与定位**：`SPINE-75` — 严格 `16.00U` 标准 ANSI 75% 真分体无线双模矮轴机械键盘（`1U = 19.05 mm`，以弓长棘腹蛛 *Macracantha arcuata* 为品牌图腾）
 - **拼合外尺寸**：`319.80 × 164.30 mm`（键区 `304.80 × 114.30 mm` + 左右等高 `34.0 mm` 统一额头，推拢为完整大矩形）
 - **外轮廓倒角**：全机外围 4 大角统一 **`C3.0 × 45°` 机甲斜切**（覆盖 1.2mm 定位板、全部亚克力层及 3D 打印额头罩外角）
 - **总键数**：**86 键**（左 37 + 右 49）+ **2 颗编码器按压开关**（左滚轮中键 + 右 EC11 按压静音）
@@ -19,7 +19,7 @@
 
 ---
 
-## 2. 外观配色、外壳堆叠与 `FORGE-75` 专属铭牌
+## 2. 外观配色、外壳堆叠与 `SPINE-75` 可换磁吸铭牌
 - **整机配色（方案 3 工业撞色）**：
   - 亚克力叠层：**磨砂黑透**（全套统一 `3.0 mm` 板厚）
   - 3D 打印 30° 额头罩：**钛灰 SLA 光固化树脂**
@@ -32,8 +32,8 @@
   - `L5` 上盖键区边框（`3mm × 1`，`z = 15..18mm`，平接 30° 额头；不装 `L5` 即为 `15.0mm` 极薄悬浮态）
 - **左右 30° 斜面 3D 打印额头罩（水密验证 + 后墙实检通过）**：
   - 左额头（`142.0 × 40.0 × 25.0 mm`，`27.31 cm³`）：`1.3"` SH1106 倾斜 OLED 屏窗 + `Ø24mm` 滚轮开口 + 加宽 **`14.5×9.5mm` USB-C 门洞** + **`11.0×8.0mm` 电源开关门洞** + 中缝雄定位销
-  - 右额头（`178.7 × 40.0 × 25.0 mm`，`35.18 cm³`）：`Ø22mm` EC11 旋钮孔 + 加宽 **`14.5×9.5mm` USB-C 门洞** + **`11.0×8.0mm` 开关门洞** + 中缝雌定位槽 + **`FORGE-75` 翘翘板磁吸铭牌槽**（`60.4 × 16.4 × 2.5 mm`，C2.5 切角）
-- **`FORGE-75` 专属黄铜铭牌**：`60.0 × 16.0 × 3.0 mm`，`C2.5` 切角 + `C0.4` 亮边，H59/H62 石洗/喷砂黄铜 + 哑光黑烤漆填底，背面 `(46.0, 8.0)` 处带 `Ø6.2 × 2.0 mm` 磁铁沉孔（`0` 破边）。
+  - 右额头（`178.7 × 40.0 × 25.0 mm`，`35.18 cm³`）：`Ø22mm` EC11 旋钮孔 + 加宽 **`14.5×9.5mm` USB-C 门洞** + **`11.0×8.0mm` 开关门洞** + 中缝雌定位槽 + **`SPINE-75` 翘翘板磁吸铭牌槽**（`60.4 × 16.4 × 2.5 mm`，C2.5 切角）
+- **`SPINE-75` 美国樱桃木激光雕刻铭牌（V4-C 定档）**：`60.0 × 16.0 × 3.0 mm`，`C2.5` 切角 + `C0.4` 微倒角，美国樱桃木双功率 CO2 激光雕刻（浅雕 15% 棘角蛛足直连闭合蛛网 + 深雕 75% 弓长棘腹蛛 V2-B / `SPINE-75 MK.I` / `1/1`），背面 `(46.0, 8.0)` 处带 `Ø6.2 × 2.0 mm` 磁铁沉孔（`0` 破边），按左起右翘翘板磁吸快拆。
 - **分体帐篷倾角方案**：外贴**耐尔金隐形迷你折叠垫脚**（收平便携，展开 10~15° 护腕倾角）。
 
 ---
@@ -46,15 +46,15 @@
   - **主控/充电支路（`≤ 0.5A`）**：`BATT_FUSED` → `SS-12D00G3` → `SuperMini B+`（彻底杜绝大电流烤开关）
   - **RGB 支路（`4A` 额定）**：`BATT_FUSED` 直连 `AO3401A`（由 `P0.08 → 2N7002` 控制），关灯或拨断开关时漏电 `< 1 μA`；ZMK 固件限制 `BRT_MAX=50%`（峰值电流 `< 0.9A`）
 - **统一总预算**（与 `bom/BOM_Summary.md` / `bom/taobao_shopping_list.csv` 100% 一致）：
-  - **首把全包实付**：**¥955**（含 2 套贴片拼板 PCB、6 层亚克力、Poron 棉、黄铜铭牌、耐尔金支架与一拖二主动 Hub 键盘线）
+  - **首把全包实付**：**¥955**（含 2 套贴片拼板 PCB、6 层亚克力、Poron 棉、樱桃木激光铭牌、耐尔金支架与一拖二主动 Hub 键盘线）
   - **单把净成本**（扣除多出 1 套备用贴片 PCB ¥95）：**¥860**（纯键盘本体不含外挂支架/线材 ≈ **¥795**）
 
 ---
 
 ## 4. 全套已验证工程文件索引
 
-### 4.1 规格文档、渲染参考与 BOM
-- `docs/images/forge75_merged_render.jpg` & `forge75_split_render.jpg` — 1:1 CAD 同步外观渲染参考（AI 生成）
+### 4.1 规格文档、品牌矢量与 BOM
+- `docs/brand/` — 弓长棘腹蛛 V2-A / V2-B 高清底稿与独立矢量 SVG、`SPINE75_cherry_v4C_final.png` 定档预览
 - `docs/coordinates_summary.md` & `docs/coordinates.json` — Step 1 精准坐标与 19/19 碰撞审计（0 碰撞）
 - `docs/pinout_and_circuit.md` — 左右引脚表与安全分流防漏电电路说明
 - `bom/BOM_Summary.md`、`bom/jlcpcb_smt_bom.csv`、`bom/jlcpcb_smt_cpl_final.csv`、`bom/taobao_shopping_list.csv`
@@ -72,7 +72,7 @@
 - **2.0mm Poron 夹心消音棉**：`hardware/case/foam_poron_2mm.dxf`
 - **全 3mm 亚克力 6 层堆叠 DXF**：`acrylic_L1_bottom_3mm.dxf`（×1）、`acrylic_L2_lower_mid_3mm_x2.dxf`（×2）、`acrylic_L3_L4_upper_mid_3mm_x2.dxf`（×2）、`acrylic_L5_top_bezel_3mm.dxf`（×1）
 - **30° SLA 额头罩水密 STL**：`hardware/case/3d_print/forehead_left_30deg.stl`、`forehead_right_30deg.stl`
-- **`FORGE-75` 黄铜铭牌**：`hardware/case/nameplate/FORGE75_brass_60x16x3mm.{dxf,svg,stl}`
+- **`SPINE-75` 美国樱桃木铭牌（V4-C）**：`hardware/case/nameplate/SPINE75_cherry_60x16x3mm.{dxf,svg,stl}`
 
 ### 4.4 ZMK v0.3 固件仓库（仓库根目录直接触发 GitHub Actions）
 - `.github/workflows/build.yml`、`build.yaml`、`config/west.yml`（已锁定 `ZMK v0.3` + `zmk-nice-oled` 具体 commit `84a98807`）

@@ -1,18 +1,16 @@
-# FORGE-75
+# SPINE-75
 
-> 一把从零设计的 **75% 标准 16U、真无线分体、双模热插拔矮轴机械键盘**（凯华 Choc V2 / 1353），集成 **1.3" 30° 倾斜 Bongo Cat OLED**、**左额头真鼠标滚轮**、**右额头 EC11 旋钮**、**翘翘板磁吸黄铜铭牌** 与 **上灯位 RGB 物理防漏电电路**。
+> 一把从零设计的 **75% 标准 16U、真无线分体、双模热插拔矮轴机械键盘**（凯华 Choc V2 / 1353），以**弓长棘腹蛛（*Macracantha arcuata*）**为视觉图腾，集成 **1.3" 30° 倾斜 Bongo Cat OLED**、**左额头真鼠标滚轮**、**右额头 EC11 旋钮**、**翘翘板磁吸美国樱桃木激光铭牌** 与 **上灯位 RGB 物理防漏电电路**。
 
-### 外观效果预览（AI 渲染参考）
+### 品牌铭牌与图腾（V4-C 定档）
 
-| 合体态（16U 完整矩形无缝拼合） | 分体态（纯无线人体工学摆位 & 磁吸接口） |
+| `SPINE-75` 美国樱桃木双功率激光铭牌（60×16×3mm） | 弓长棘腹蛛重装刃甲图腾（V2-B） |
 | :---: | :---: |
-| ![FORGE-75 合体态外观渲染（AI 生成）](docs/images/forge75_merged_render.jpg) | ![FORGE-75 无线分体细节渲染（AI 生成）](docs/images/forge75_split_render.jpg) |
-
-> 注：以上两张效果图由 AI 依据本项目真实 1:1 CAD 结构与铭牌矢量图生成，仅供配色与外观效果参考，实际机械尺寸与开孔以仓库内 DXF / STL / KiCad 工程文件为准。
+| ![SPINE-75 樱桃木激光铭牌 V4-C](docs/brand/SPINE75_cherry_v4C_final.png) | <img src="docs/brand/macracantha_v2b_heavy_armor.svg" width="160" alt="Macracantha V2-B Crest" /> |
 
 ### 1:1 工程布局图纸
 
-![FORGE-75 Step 1 Engineering Blueprint](hardware/case/step1_layout_preview.svg)
+![SPINE-75 Step 1 Engineering Blueprint](hardware/case/step1_layout_preview.svg)
 
 ---
 
@@ -24,7 +22,7 @@
   - 右底行：`RSpace(2.75) · Alt · Fn · Ctrl · ← ↓ →`（拼合后左右空格无缝连成 `5.0U`）
 - **额头 30° 倾斜控制台（SLA 3D 打印 + 磨砂黑透全 3mm 亚克力堆叠）**：
   - **左额头**：`1.3"` SH1106 128×64 I2C OLED（Bongo Cat 互动 + 电量/蓝牙/层状态）+ 真鼠标滚轮模组（`11mm` 鼠标编码器 + `Ø24mm` 滚轮 + 中键微动）
-  - **右额头**：`EC11` 矮轴编码器（阳极橙铝旋钮）+ **`FORGE-75` 专属黄铜铭牌**（`60 × 16 × 3.0 mm`，`C2.5 × 45°` 机甲切角，钢铁勇士 45° 警戒斜纹 + 得意黑 + `1/1`，按左起右翘翘板磁吸快拆）
+  - **右额头**：`EC11` 矮轴编码器（阳极橙铝旋钮）+ **`SPINE-75` 翘翘板磁吸美国樱桃木激光铭牌**（`60 × 16 × 3.0 mm`，`C2.5 × 45°` 机甲切角，弓长棘腹蛛 V2-B 重装刃甲 + 棘角蛛足直连牵丝闭合蛛网 + `SPINE-75 MK.I` + `1/1` 孤品章，按左起右磁吸快拆）
 - **高性价比硬件与安全防漏电供电架构**：
   - 双 `SuperMini nRF52840` 主控（左右对称各占 `19/21` GPIO，预留 `P1.02/P1.07` 4P 扩展口）
   - 凯华 1353（Choc V2）热插拔（按 `perigoso` 实测封装校正：中心孔 **`Ø5.05 mm`** + 单侧定位柱孔 **`Ø1.75 mm`**）+ 86 颗反贴 `SK6812MINI-E` 上灯位轴灯
@@ -34,14 +32,14 @@
   - 原生开启 **ZMK Studio**（网页/桌面端实时改键，`Fn + Esc` 解锁），`zmk-nice-oled` 已锁定验证通过的 commit SHA
   - 支持 USB-C 有线 + 5 通道蓝牙，蓝牙无操作 2.5 分钟自动灭灯并物理切断 MOS 供电（最大亮度限幅 50% 兼顾续航与电流安全）
 
-![FORGE-75 Brass Nameplate Vector](hardware/case/nameplate/FORGE75_brass_60x16x3mm.svg)
+![SPINE-75 Cherry Nameplate Laser Vector](hardware/case/nameplate/SPINE75_cherry_60x16x3mm.svg)
 
 ---
 
 ## 仓库目录结构
 
 ```text
-FORGE-75/
+SPINE-75/
 ├── .github/workflows/build.yml        # GitHub Actions ZMK v0.3 自动云编译流水线
 ├── build.yaml                         # 编译矩阵：左主机(+nice_oled+Studio)、右从机、settings_reset
 ├── config/                            # ZMK 固件配置、88 位键位表与自定义 split75 Shield 定义
@@ -49,16 +47,16 @@ FORGE-75/
 │   ├── kicad/
 │   │   ├── split75_{left,right}/      # KiCad 10 满布线原理图/PCB（ERC 0 / DRC 0 / 未连接 0）
 │   │   ├── split75_panel/             # 带 5mm SMT 工艺边与邮票孔的左右合并拼板工程
-│   │   ├── production/                # 嘉立创直接下单包：Gerber ZIP + Excellon 钻孔 + SMT BOM/CPL
+│   │   ├── production/                # 嘉立创直接下单包：SPINE75_* Gerber ZIP + 钻孔 + SMT BOM/CPL
 │   │   └── Split75.pretty/            # 17 个自包含独立封装库（含校正后的 Choc V2 单定位柱封装）
 │   └── case/
 │       ├── plate_{left,right}_1.2mm.dxf       # 1.2mm FR4 定位板（14.0mm 带逃刀轴孔 + 南走线 2U 卫星轴）
 │       ├── foam_poron_2mm.dxf                 # 2.0mm Poron 夹心消音棉激光切割 DXF
 │       ├── acrylic/                           # 全 3mm 磨砂黑透 6 层亚克力 DXF（6mm 防穿刺电池腔 + 0.8mm 防断连筋）
 │       ├── 3d_print/                          # 左右 30° SLA 额头罩水密 STL（防错位定位销 + 14.5×9.5mm USB-C 门洞）
-│       └── nameplate/                         # FORGE-75 黄铜铭牌加工 DXF / SVG / 3D STL（含背面 Ø6.2 磁铁槽）
+│       └── nameplate/                         # SPINE-75 樱桃木激光铭牌 DXF / 1:1 mm SVG / 3D STL（含背面 Ø6.2 磁铁槽）
 ├── bom/                               # 嘉立创 SMT BOM/最终 CPL、淘宝手焊/五金采购清单与统一预算
-├── docs/                              # 全套设计总账、坐标审计报告、引脚说明、ZMK 手册与外观渲染图（images/）
+├── docs/                              # 全套设计总账、坐标审计、引脚说明、ZMK 手册与品牌矢量(brand/)
 ├── ergogen/                           # Ergogen v4.3 声明式键位配置
 └── scripts/                           # 全套单一数据源 Python 参数化生成与校验脚本
 ```
@@ -67,18 +65,18 @@ FORGE-75/
 
 ## 快速开始：云编译固件
 
-1. 推送或 Fork 本仓库后，打开 GitHub 顶部的 **Actions** 页面，运行 **`Build FORGE-75 ZMK Firmware`**。
+1. 推送或 Fork 本仓库后，打开 GitHub 顶部的 **Actions** 页面，运行 **`Build SPINE-75 ZMK Firmware`**。
 2. 等待 2~3 分钟编译变绿，下载底部 Artifacts 里的 `firmware`，解压得到：
-   - `forge75_left_central.uf2`（左半边主机）
-   - `forge75_right_peripheral.uf2`（右半边从机）
-   - `forge75_settings_reset.uf2`（配对重置工具）
+   - `spine75_left_central.uf2`（左半边主机，蓝牙广播名 `SPINE-75`）
+   - `spine75_right_peripheral.uf2`（右半边从机）
+   - `spine75_settings_reset.uf2`（配对重置工具）
 3. 详细刷机、分体配对、滚轮/旋钮逻辑与排错见 [docs/ZMK_Firmware_Guide.md](docs/ZMK_Firmware_Guide.md)。
 
 ---
 
 ## 详细工程文档
 
-- 项目完整总账：[docs/FORGE75_Master_Summary.md](docs/FORGE75_Master_Summary.md)
+- 项目完整总账：[docs/SPINE75_Master_Summary.md](docs/SPINE75_Master_Summary.md)
 - 引脚分配与防漏电电路：[docs/pinout_and_circuit.md](docs/pinout_and_circuit.md)
 - 坐标与碰撞审计：[docs/coordinates_summary.md](docs/coordinates_summary.md)
 - 完整 BOM 与嘉立创省钱策略：[bom/BOM_Summary.md](bom/BOM_Summary.md)

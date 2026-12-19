@@ -263,11 +263,11 @@ def build_forehead_modules() -> List[ModuleBox]:
         ),
 
         # --- RIGHT FOREHEAD (x: 133.60 .. 304.80 mm, y: -36.50 .. -2.50 mm) ---
-        # FORGE-75 Stonewashed Brass Magnetic Nameplate (60.0 x 16.0 x 3.0mm, C2.5 chamfers)
+        # SPINE-75 Cherry Wood / Brass Interchangeable Magnetic Nameplate (60.0 x 16.0 x 3.0mm, C2.5 chamfers)
         ModuleBox(
-            "R_NAMEPLATE", "FORGE-75 黄铜铭牌 (60×16)", "R", "nameplate",
+            "R_NAMEPLATE", "SPINE-75 磁吸铭牌 (60×16)", "R", "nameplate",
             cx=180.0, cy=fh_cy, w=60.0, h=16.0,
-            note="60x16x3mm stonewashed brass magnetic seesaw nameplate (C2.5 chamfers, rear Ø6.2 magnet)"
+            note="60x16x3mm cherry wood / brass interchangeable magnetic seesaw nameplate (C2.5 chamfers, rear Ø6.2 magnet)"
         ),
         # Right SuperMini nRF52840 (18.0 x 33.3mm, USB-C flush at top outer edge)
         ModuleBox(
@@ -402,7 +402,7 @@ def get_seam_polyline(dx: float) -> List[Tuple[float, float]]:
 def get_case_outline(side: str, outer_chamfer: float = 3.0) -> List[Tuple[float, float]]:
     """
     Outer acrylic case contour (closed polygon vertices, in layout mm).
-    Outer keyboard corners carry a C3.0 x 45 deg mecha chamfer matching the FORGE-75 nameplate!
+    Outer keyboard corners carry a C3.0 x 45 deg mecha chamfer matching the SPINE-75 nameplate!
     """
     c = outer_chamfer
     if side == "L":

@@ -1,10 +1,10 @@
 (kicad_sch
   (version 20231120)
-  (generator "forge75_kicad_gen")
+  (generator "spine75_kicad_gen")
   (uuid "2ebfed9a-7034-59c4-9f4b-925c7e488fe9")
   (paper "A2")
   (title_block
-    (title "FORGE-75 Split75-ChocV2 — Left (Central)")
+    (title "SPINE-75 Split75-ChocV2 — Left (Central)")
     (rev "1.0")
     (comment 1 "SuperMini nRF52840 | Kailh Choc V2 PG1353 | SK6812MINI-E North RGB | 2N7002+AO3401A")
   )

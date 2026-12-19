@@ -1,5 +1,5 @@
 """
-Step 3 KiCad 10 Complete Hardware Generator for Split75-ChocV2 (FORGE-75):
+Step 3 KiCad 10 Complete Hardware Generator for Split75-ChocV2 (SPINE-75):
   1. Generates self-contained custom footprint library: hardware/kicad/Split75.pretty/
        - SW_ChocV2_PG1353_Hotswap (Ø5.05mm center hole + symmetric Ø2.0mm PG1353 pegs + CPG135001S30 pads tuned to clear -9.275mm seam!)
        - LED_SK6812MINI-E_3228 (Bottom reverse-mount + 3.4x3.0mm Edge.Cuts light window)
@@ -41,7 +41,7 @@ _uuid_counter = 0
 def uid(seed: str = "") -> str:
     global _uuid_counter
     _uuid_counter += 1
-    return str(uuid.uuid5(uuid.NAMESPACE_DNS, f"forge75.split75.{_uuid_counter}.{seed}"))
+    return str(uuid.uuid5(uuid.NAMESPACE_DNS, f"spine75.split75.{_uuid_counter}.{seed}"))
 
 
 def esc(s: str) -> str:
@@ -55,7 +55,7 @@ def fp_header(name: str, layer: str = "F.Cu", attr: str = "smd", descr: str = ""
     return [
         f'(footprint "{name}"',
         '  (version 20240108)',
-        '  (generator "forge75_kicad_gen")',
+        '  (generator "spine75_kicad_gen")',
         f'  (layer "{layer}")',
         f'  (descr "{descr}")',
         f'  (attr {attr})',
@@ -354,7 +354,7 @@ def write_kicad_pro(proj_dir: Path, name: str):
     fp_lib = (
         '(fp_lib_table\n'
         '  (version 7)\n'
-        '  (lib (name "Split75")(type "KiCad")(uri "${KIPRJMOD}/../Split75.pretty")(options "")(descr "FORGE-75 Custom Footprints"))\n'
+        '  (lib (name "Split75")(type "KiCad")(uri "${KIPRJMOD}/../Split75.pretty")(options "")(descr "SPINE-75 Custom Footprints"))\n'
         ')\n'
     )
     (proj_dir / "fp-lib-table").write_text(fp_lib, encoding="utf-8")
@@ -479,11 +479,11 @@ def generate_schematic(side: str, keys: List[KeyDef], proj_dir: Path, proj_name:
     lines = [
         '(kicad_sch',
         '  (version 20231120)',
-        '  (generator "forge75_kicad_gen")',
+        '  (generator "spine75_kicad_gen")',
         f'  (uuid "{uid(proj_name + "_sch")}")',
         '  (paper "A2")',
         '  (title_block',
-        f'    (title "FORGE-75 Split75-ChocV2 — {"Left (Central)" if is_left else "Right (Peripheral)"}")',
+        f'    (title "SPINE-75 Split75-ChocV2 — {"Left (Central)" if is_left else "Right (Peripheral)"}")',
         '    (rev "1.0")',
         '    (comment 1 "SuperMini nRF52840 | Kailh Choc V2 PG1353 | SK6812MINI-E North RGB | 2N7002+AO3401A")',
         '  )',
@@ -731,7 +731,7 @@ def generate_pcb(
     pcb_lines = [
         '(kicad_pcb',
         '  (version 20240108)',
-        '  (generator "forge75_kicad_gen")',
+        '  (generator "spine75_kicad_gen")',
         '  (general (thickness 1.6))',
         '  (paper "A3")',
         '  (layers',
