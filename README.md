@@ -1,0 +1,69 @@
+# FORGE-75
+
+> 一把从零设计的 **75% 标准 16U、真无线分体、双模热插拔矮轴机械键盘**（凯华 Choc V2 / 1353），集成 **1.3" 30° 倾斜 Bongo Cat OLED**、**左额头真鼠标滚轮**、**右额头 EC11 旋钮**、**翘翘板磁吸黄铜铭牌** 与 **上灯位 RGB 物理防漏电电路**。
+
+![FORGE-75 Step 1 Engineering Blueprint](hardware/case/step1_layout_preview.svg)
+
+---
+
+## 核心特性
+
+- **严格 16U 无缝拼合真分体**：标准 `19.05 mm` 轴距，沿 `F6/F7`、`6/7`、`T/Y`、`G/H`、`B/N`、`2.25U/2.75U` 凹凸咬合，下中框内嵌 **3 对 `10 × 3 × 2 mm` 钕磁铁**自动吸合对位，推拢即为 `319.8 × 164.3 mm` 完整矩形，拉开即纯无线人体工学分体。
+- **底行分裂空格优化（86 键 + 2 编码器按压）**：
+  - 左底行：`Ctrl(1.25) · Win(1.25) · Alt(1.25) · Fn(1.25) · LSpace(2.25)`（`Ctrl/Win/Alt` 100% 原位，左拇指自然悬停 `Fn`）
+  - 右底行：`RSpace(2.75) · Alt · Fn · Ctrl · ← ↓ →`（拼合后左右空格无缝连成 `5.0U`）
+- **额头 30° 倾斜控制台（SLA 3D 打印 + 磨砂黑透全 3mm 亚克力堆叠）**：
+  - **左额头**：`1.3"` SH1106 128×64 I2C OLED（Bongo Cat 互动 + 电量/蓝牙/层状态）+ 真鼠标滚轮模组（`11mm` 鼠标编码器 + `Ø24mm` 滚轮 + 中键微动）
+  - **右额头**：`EC11` 矮轴编码器（阳极橙铝旋钮）+ **`FORGE-75` 专属黄铜铭牌**（`60 × 16 × 3.0 mm`，`C2.5 × 45°` 机甲切角，钢铁勇士 45° 警戒斜纹 + 得意黑 + `1/1`，按左起右翘翘板磁吸快拆）
+- **高性价比硬件与防漏电电路**：
+  - 双 `SuperMini nRF52840` 主控（左右对称各占 `19/21` GPIO，保留 2 脚富余）
+  - 凯华 1353（Choc V2）热插拔（PCB 中心孔 **`Ø5.05 mm`** + 双侧定位孔）+ 86 颗反贴 `SK6812MINI-E` 上灯位轴灯
+  - `2N7002 + AO3401A` 高边双 MOS 物理断电开关（关灯静态漏电 `< 1 μA`）
+  - 嘉立创单面底贴 SMT 优化（9 种基础库 + 仅 `SK6812MINI-E` 1 种扩展库）
+- **ZMK v0.3 固件 + GitHub Actions 自动云编译**：
+  - 原生开启 **ZMK Studio**（网页/桌面端实时改键，`Fn + Esc` 解锁）
+  - 支持 USB-C 有线 + 5 通道蓝牙，蓝牙无操作 2.5 分钟自动灭灯并物理切断 MOS 供电
+
+![FORGE-75 Brass Nameplate Vector](hardware/case/nameplate/FORGE75_brass_60x16x3mm.svg)
+
+---
+
+## 仓库目录结构
+
+```text
+FORGE-75/
+├── .github/workflows/build.yml        # GitHub Actions ZMK v0.3 自动云编译流水线
+├── build.yaml                         # 编译矩阵：左主机(+nice_oled+Studio)、右从机、settings_reset
+├── config/                            # ZMK 固件配置、88 位键位表与自定义 split75 Shield 定义
+├── hardware/
+│   ├── kicad/                         # KiCad 10 原理图/PCB 工程（ERC 0 违规 / DRC 0 违规）与 16 独立封装库
+│   └── case/
+│       ├── plate_{left,right}_1.2mm.dxf       # 1.2mm FR4 定位板（13.9mm 轴孔 + 南走线 2U 卫星轴）
+│       ├── acrylic/                           # 全 3mm 磨砂黑透亚克力堆叠 DXF（自带 C3.0 斜切与防断微连筋）
+│       ├── 3d_print/                          # 左右 30° SLA 3D 打印额头罩水密 STL
+│       └── nameplate/                         # FORGE-75 黄铜铭牌加工 DXF / SVG / 3D STL（含背面 Ø6.2 磁铁槽）
+├── bom/                               # 嘉立创 SMT BOM/CPL 预表、淘宝手焊/五金采购清单与总预算
+├── docs/                              # 全套设计总账、坐标审计报告、引脚说明与 ZMK 刷机手册
+├── ergogen/                           # Ergogen v4.3 声明式键位配置
+└── scripts/                           # 全套单一数据源 Python 参数化生成与校验脚本
+```
+
+---
+
+## 快速开始：云编译固件
+
+1. 推送或 Fork 本仓库后，打开 GitHub 顶部的 **Actions** 页面，运行 **`Build FORGE-75 ZMK Firmware`**。
+2. 等待 2~3 分钟编译变绿，下载底部 Artifacts 里的 `firmware`，解压得到：
+   - `forge75_left_central.uf2`（左半边主机）
+   - `forge75_right_peripheral.uf2`（右半边从机）
+   - `forge75_settings_reset.uf2`（配对重置工具）
+3. 详细刷机、分体配对、滚轮/旋钮逻辑与排错见 [docs/ZMK_Firmware_Guide.md](docs/ZMK_Firmware_Guide.md)。
+
+---
+
+## 详细工程文档
+
+- 项目完整总账：[docs/FORGE75_Master_Summary.md](docs/FORGE75_Master_Summary.md)
+- 引脚分配与防漏电电路：[docs/pinout_and_circuit.md](docs/pinout_and_circuit.md)
+- 坐标与碰撞审计：[docs/coordinates_summary.md](docs/coordinates_summary.md)
+- 完整 BOM 与嘉立创省钱策略：[bom/BOM_Summary.md](bom/BOM_Summary.md)

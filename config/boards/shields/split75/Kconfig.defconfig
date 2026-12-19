@@ -1,0 +1,22 @@
+if SHIELD_SPLIT75_LEFT
+
+config ZMK_KEYBOARD_NAME
+    default "FORGE-75"
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+
+endif
+
+if SHIELD_SPLIT75_LEFT || SHIELD_SPLIT75_RIGHT
+
+config ZMK_SPLIT
+    default y
+
+config ZMK_USB
+    default y
+
+config ZMK_BLE
+    default y
+
+endif

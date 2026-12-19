@@ -1,0 +1,13 @@
+(footprint "SOT-23"
+  (version 20240108)
+  (generator "forge75_kicad_gen")
+  (layer "B.Cu")
+  (descr "SOT-23-3 MOSFET (AO3401A C15127 / 2N7002 C8545)")
+  (attr smd)
+  (fp_text reference "REF**" (at 0 -2 0) (layer "F.SilkS") (effects (font (size 0.9 0.9) (thickness 0.14))) (uuid "3bbc6bc3-1610-567b-8d3b-544adf938fc7"))
+  (fp_text value "SOT-23" (at 0 2 0) (layer "F.Fab") (effects (font (size 0.9 0.9) (thickness 0.14))) (uuid "499e2aa2-8c14-5565-a6b6-1a365bffad2f"))
+  (fp_rect (start -1.500 -0.700) (end 1.500 0.700) (stroke (width 0.12) (type solid)) (fill none) (layer "B.SilkS") (uuid "ea2e9cea-9c32-5597-8ccd-8499ddd1eefe"))
+  (pad "1" smd roundrect (at -0.950 1.050) (size 0.700 0.950) (layers "B.Cu" "B.Paste" "B.Mask") (roundrect_rratio 0.15) (uuid "02d6a106-8cd6-5b85-98e8-e3774bcfc872"))
+  (pad "2" smd roundrect (at 0.950 1.050) (size 0.700 0.950) (layers "B.Cu" "B.Paste" "B.Mask") (roundrect_rratio 0.15) (uuid "286aff1c-85c2-5cb8-b5d7-b8ce06ad70cd"))
+  (pad "3" smd roundrect (at 0.000 -1.050) (size 0.700 0.950) (layers "B.Cu" "B.Paste" "B.Mask") (roundrect_rratio 0.15) (uuid "69db026a-71fd-5026-a32e-1c008eca5c72"))
+)

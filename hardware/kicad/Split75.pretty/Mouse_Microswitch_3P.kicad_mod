@@ -1,0 +1,13 @@
+(footprint "Mouse_Microswitch_3P"
+  (version 20240108)
+  (generator "forge75_kicad_gen")
+  (layer "F.Cu")
+  (descr "Standard 3-pin Mouse Microswitch (Omron D2FC / Kailh GM4.0)")
+  (attr through_hole)
+  (fp_text reference "REF**" (at 0 -2 0) (layer "F.SilkS") (effects (font (size 0.9 0.9) (thickness 0.14))) (uuid "d0795768-03b7-5a2d-8c84-a4c380284b97"))
+  (fp_text value "Mouse_Microswitch_3P" (at 0 2 0) (layer "F.Fab") (effects (font (size 0.9 0.9) (thickness 0.14))) (uuid "e5bb0a47-e861-56ac-8d6b-3d5b623e1a7a"))
+  (fp_rect (start -2.900 -6.400) (end 2.900 6.400) (stroke (width 0.15) (type solid)) (fill none) (layer "F.SilkS") (uuid "dad85866-76a2-5e1b-8570-20525aa813c6"))
+  (pad "1" thru_hole rect (at 0.000 -5.080) (size 1.900 1.900) (drill 1.100) (layers "*.Cu" "*.Mask") (uuid "12b45696-0b50-5561-8a35-d78eed8277dd"))
+  (pad "2" thru_hole circle (at 0.000 0.000) (size 1.900 1.900) (drill 1.100) (layers "*.Cu" "*.Mask") (uuid "0b6e32ab-dd62-516e-836f-d5b3c157b367"))
+  (pad "3" thru_hole circle (at 0.000 5.080) (size 1.900 1.900) (drill 1.100) (layers "*.Cu" "*.Mask") (uuid "41241ef9-deb2-52bd-84d0-0ce1dc58ae4d"))
+)

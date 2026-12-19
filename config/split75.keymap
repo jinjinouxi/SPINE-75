@@ -1,0 +1,108 @@
+/*
+ * FORGE-75 (Split75-ChocV2) Default Keymap
+ * 88 Logical Bindings per Layer:
+ *   - 86 Physical Keys (Left 37 + Right 49)
+ *   -  2 Forehead Encoder Push Switches:
+ *        * Left  Mouse Scroll Wheel Click -> Row 5 Col 5 (Default: Middle Click, Fn: RGB Toggle)
+ *        * Right EC11 Rotary Knob Click   -> Row 5 Col 15 (Default: Mute, Fn: Toggle USB/BLE Output)
+ *
+ * Sensors:
+ *   - Sensor 0 (Left  Mouse Scroll Wheel): Default = Mouse Scroll Up/Down | Fn = RGB Brightness Up/Down
+ *   - Sensor 1 (Right EC11 Rotary Knob):   Default = Volume Up/Down       | Fn = RGB Effect Next/Prev
+ */
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/outputs.h>
+#include <dt-bindings/zmk/rgb.h>
+#include <dt-bindings/zmk/ext_power.h>
+#include <dt-bindings/zmk/pointing.h>
+
+#define BASE 0
+#define FN   1
+
+/ {
+    behaviors {
+        /* Left Forehead Mouse Scroll Wheel -> True OS Mouse Scroll Up / Down */
+        enc_scroll: enc_scroll {
+            compatible = "zmk,behavior-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            bindings = <&msc SCRL_UP>, <&msc SCRL_DOWN>;
+            tap-ms = <20>;
+        };
+
+        /* Left Forehead Wheel (Fn Layer) -> RGB Brightness Up / Down */
+        enc_rgb_bri: enc_rgb_bri {
+            compatible = "zmk,behavior-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            bindings = <&rgb_ug RGB_BRI>, <&rgb_ug RGB_BRD>;
+        };
+
+        /* Right Forehead EC11 (Fn Layer) -> Cycle RGB Effects (Swirl / Breathe / Solid / Spectrum) */
+        enc_rgb_eff: enc_rgb_eff {
+            compatible = "zmk,behavior-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            bindings = <&rgb_ug RGB_EFF>, <&rgb_ug RGB_EFR>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        /* ==================================================================
+         * Layer 0: Standard 16U ANSI 75% (Option 2 Bottom Row Locked!)
+         * ================================================================== */
+        default_layer {
+            display-name = "BASE";
+            bindings = <
+/* Row 0 (16): Esc F1..F6 | F7..F12 PrtSc Ins Del */
+&kp ESC   &kp F1    &kp F2    &kp F3    &kp F4    &kp F5    &kp F6       &kp F7    &kp F8    &kp F9    &kp F10   &kp F11   &kp F12   &kp PSCRN &kp INS   &kp DEL
+/* Row 1 (15): ` 1..6 | 7..0 - = Backspace Home */
+&kp GRAVE &kp N1    &kp N2    &kp N3    &kp N4    &kp N5    &kp N6       &kp N7    &kp N8    &kp N9    &kp N0    &kp MINUS &kp EQUAL &kp BSPC  &kp HOME
+/* Row 2 (15): Tab Q..T | Y..P [ ] \ PgUp */
+&kp TAB   &kp Q     &kp W     &kp E     &kp R     &kp T                  &kp Y     &kp U     &kp I     &kp O     &kp P     &kp LBKT  &kp RBKT  &kp BSLH  &kp PG_UP
+/* Row 3 (14): Caps A..G | H..' Enter PgDn */
+&kp CAPS  &kp A     &kp S     &kp D     &kp F     &kp G                  &kp H     &kp J     &kp K     &kp L     &kp SEMI  &kp SQT   &kp RET   &kp PG_DN
+/* Row 4 (14): LShift Z..B | N../ RShift Up End */
+&kp LSHFT &kp Z     &kp X     &kp C     &kp V     &kp B                  &kp N     &kp M     &kp COMMA &kp DOT   &kp FSLH  &kp RSHFT &kp UP    &kp END
+/* Row 5 (14): Ctrl Win Alt Fn LSpace [LWheelClick] | RSpace RAlt RFn RCtrl Left Down Right [EC11Click] */
+&kp LCTRL &kp LGUI  &kp LALT  &mo FN    &kp SPACE &mkp MCLK              &kp SPACE &kp RALT  &mo FN    &kp RCTRL &kp LEFT  &kp DOWN  &kp RIGHT &kp C_MUTE
+            >;
+            sensor-bindings = <&enc_scroll &inc_dec_kp C_VOL_UP C_VOL_DN>;
+        };
+
+        /* ==================================================================
+         * Layer 1: Fn Layer (BT 1-5, RGB Effects, One-Hand WASD Arrows, ZMK Studio Unlock)
+         * ================================================================== */
+        fn_layer {
+            display-name = "FN";
+            bindings = <
+/* Row 0 (16): Fn+Esc=ZMK Studio Unlock | Fn+F1..F12=Media/Screen | Fn+Del=Bootloader */
+&studio_unlock &kp C_BRI_DN &kp C_BRI_UP &trans    &trans    &trans    &trans       &kp C_PREV &kp C_PP  &kp C_NEXT &kp C_MUTE &kp C_VOL_DN &kp C_VOL_UP &out OUT_TOG &ext_power EP_TOG &bootloader
+/* Row 1 (15): Fn+1..5=BLE Channels 1..5 | Fn+Bspc=Clear Current BLE Bond */
+&bt BT_CLR_ALL &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4 &trans   &trans    &trans    &trans    &trans    &rgb_ug RGB_SPD &rgb_ug RGB_SPI &bt BT_CLR &trans
+/* Row 2 (15): Fn+Q/E=BT Prev/Next | Fn+W=Up (One-hand left thumb Fn+WASD arrows!) */
+&trans         &bt BT_PRV   &kp UP       &bt BT_NXT   &rgb_ug RGB_TOG &trans             &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans
+/* Row 3 (14): Fn+A/S/D=Left/Down/Right | Fn+F/G=RGB Effect Prev/Next */
+&trans         &kp LEFT     &kp DOWN     &kp RIGHT    &rgb_ug RGB_EFR &rgb_ug RGB_EFF    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans
+/* Row 4 (14): Fn+Z/X/C/V=RGB Hue/Sat Controls */
+&trans         &rgb_ug RGB_HUD &rgb_ug RGB_HUI &rgb_ug RGB_SAD &rgb_ug RGB_SAI &trans    &trans    &trans    &trans    &trans    &trans    &trans    &rgb_ug RGB_BRI &trans
+/* Row 5 (14): LWheelClick=RGB Toggle | EC11Click=USB/BLE Output Toggle */
+&trans         &trans       &trans       &trans       &trans    &rgb_ug RGB_TOG          &trans    &trans    &trans    &trans    &rgb_ug RGB_EFR &rgb_ug RGB_BRD &rgb_ug RGB_EFF &out OUT_TOG
+            >;
+            sensor-bindings = <&enc_rgb_bri &enc_rgb_eff>;
+        };
+
+        /* ==================================================================
+         * Reserved Layers 2 & 3: Available for live creation inside ZMK Studio!
+         * ================================================================== */
+        extra_layer_1 {
+            status = "reserved";
+        };
+
+        extra_layer_2 {
+            status = "reserved";
+        };
+    };
+};

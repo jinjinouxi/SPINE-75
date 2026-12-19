@@ -1,0 +1,12 @@
+(footprint "JST_PH2_2P_Batt"
+  (version 20240108)
+  (generator "forge75_kicad_gen")
+  (layer "F.Cu")
+  (descr "JST PH 2.0mm 2-Pin LiPo Battery Connector (Check +/-!)")
+  (attr through_hole)
+  (fp_text reference "REF**" (at 0 -2 0) (layer "F.SilkS") (effects (font (size 0.9 0.9) (thickness 0.14))) (uuid "8606c460-b25d-58ef-b875-2c4e0409d869"))
+  (fp_text value "JST_PH2_2P_Batt" (at 0 2 0) (layer "F.Fab") (effects (font (size 0.9 0.9) (thickness 0.14))) (uuid "7298c62d-80cf-5e9c-8bb7-1a97bff1f518"))
+  (fp_rect (start -3.000 -2.200) (end 3.000 2.200) (stroke (width 0.15) (type solid)) (fill none) (layer "F.SilkS") (uuid "9daf6f85-3413-57d7-959c-bce76741a0fa"))
+  (pad "1" thru_hole rect (at -1.000 0.000) (size 1.550 1.550) (drill 0.850) (layers "*.Cu" "*.Mask") (uuid "dcc2913f-7873-582b-a09f-6ebf726465af"))
+  (pad "2" thru_hole circle (at 1.000 0.000) (size 1.550 1.550) (drill 0.850) (layers "*.Cu" "*.Mask") (uuid "83efb681-1cab-53b7-b516-97f3c1f3d826"))
+)

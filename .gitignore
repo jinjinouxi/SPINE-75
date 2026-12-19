@@ -1,0 +1,17 @@
+# Dependencies & Build Caches
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+
+# KiCad local workspace state & auto-backups
+*.kicad_prl
+*-backups/
+*.lck
+fp-info-cache
+
+# Temporary build outputs
+ergogen/output/
+build/

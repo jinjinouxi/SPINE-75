@@ -1,0 +1,13 @@
+(footprint "D_SOD-123"
+  (version 20240108)
+  (generator "forge75_kicad_gen")
+  (layer "B.Cu")
+  (descr "1N4148W SOD-123 Diode (LCSC C81598)")
+  (attr smd)
+  (fp_text reference "REF**" (at 0 -2 0) (layer "F.SilkS") (effects (font (size 0.9 0.9) (thickness 0.14))) (uuid "4f83b22a-9d9b-52c6-916d-97eab18d751b"))
+  (fp_text value "D_SOD-123" (at 0 2 0) (layer "F.Fab") (effects (font (size 0.9 0.9) (thickness 0.14))) (uuid "fb8177e2-bcc0-5585-8bd8-060edcd8aa6e"))
+  (fp_rect (start -1.400 -0.850) (end 1.400 0.850) (stroke (width 0.12) (type solid)) (fill none) (layer "B.SilkS") (uuid "4c638161-0a67-5437-a9cd-36026e10b351"))
+  (fp_line (start -2.350 -0.850) (end -2.350 0.850) (stroke (width 0.25) (type solid)) (fill none) (layer "B.SilkS") (uuid "cce0d03f-b604-51ec-a87e-6ef71f186f12"))
+  (pad "1" smd roundrect (at -1.650 0.000) (size 0.950 1.200) (layers "B.Cu" "B.Paste" "B.Mask") (roundrect_rratio 0.15) (uuid "46564897-753a-5b3e-8f73-cf9daa8ab8d0"))
+  (pad "2" smd roundrect (at 1.650 0.000) (size 0.950 1.200) (layers "B.Cu" "B.Paste" "B.Mask") (roundrect_rratio 0.15) (uuid "4712a59e-f264-5196-be9a-50de797f6b4f"))
+)

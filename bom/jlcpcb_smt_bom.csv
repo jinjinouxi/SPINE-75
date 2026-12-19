@@ -1,0 +1,11 @@
+Comment,Designator,Footprint,LCSC Part #,Library Tier,Qty Left,Qty Right,Qty Total (1 Keyboard),Side,Purpose
+1N4148W,"D_L1..D_L38, D_R1..D_R50",SOD-123,C81598,Basic (免换料费),38,50,88,Bottom,防鬼键矩阵二极管 (86轴+2编码器按压)
+SK6812MINI-E,"LED_L1..LED_L37, LED_R1..LED_R49",LED_SK6812MINI-E_3228,C5149201,Extended (唯一扩展库),37,49,86,Bottom (反贴透光),纯上灯位RGB轴灯 (左37+右49=86键；右额头已改为黄铜磁吸铭牌)
+AO3401A,"Q_L1, Q_R1",SOT-23,C15127,Basic (免换料费),1,1,2,Bottom,RGB总线高边P-MOS物理断电主开关 (-30V/-4A)
+2N7002,"Q_L2, Q_R2",SOT-23,C8545,Basic (免换料费),1,1,2,Bottom,3.3V IO驱动P-MOS电平转换N-MOS (彻底防4.2V电池微漏电)
+100nF 50V X7R,"C_L1..C_L20, C_R1..C_R26",C_0603,C14663,Basic (免换料费),20,26,46,Bottom,RGB灯珠局部退耦(约每2颗1只) + 主控/OLED退耦
+10uF 25V X5R,"C_L21..C_L22, C_R27..C_R28",C_0805,C15850,Basic (免换料费),2,2,4,Bottom,RGB供电总线与电池输入端大容量储能电容
+10k 1%,"R_L1..R_L2, R_R1..R_R2",R_0603,C25804,Basic (免换料费),2,2,4,Bottom,P-MOS栅极上拉(10k至B+) + N-MOS栅极下拉(10k至GND)
+4.7k 1%,"R_L3..R_L4",R_0603,C23162,Basic (免换料费),2,0,2,Bottom,左半边1.3寸OLED I2C总线(SDA/SCL)上拉电阻
+330R 1%,"R_L5, R_R3",R_0603,C23138,Basic (免换料费),1,1,2,Bottom,RGB数据线DIN串联限流保护电阻 (防止断电倒灌与信号振铃)
+TS-1187A-B-A-B,"SW_RST_L, SW_RST_R",SW_SPST_TS-1187A,C318884,Basic (免换料费),1,1,2,Bottom,背面复位微动开关 (底壳留针孔双击进UF2刷机防误触)

@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Split75")(type "KiCad")(uri "${KIPRJMOD}/../Split75.pretty")(options "")(descr "FORGE-75 Custom Footprints"))
+)
