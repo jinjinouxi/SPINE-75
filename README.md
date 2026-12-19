@@ -2,6 +2,16 @@
 
 > 一把从零设计的 **75% 标准 16U、真无线分体、双模热插拔矮轴机械键盘**（凯华 Choc V2 / 1353），集成 **1.3" 30° 倾斜 Bongo Cat OLED**、**左额头真鼠标滚轮**、**右额头 EC11 旋钮**、**翘翘板磁吸黄铜铭牌** 与 **上灯位 RGB 物理防漏电电路**。
 
+### 外观效果预览（AI 渲染参考）
+
+| 合体态（16U 完整矩形无缝拼合） | 分体态（纯无线人体工学摆位 & 磁吸接口） |
+| :---: | :---: |
+| ![FORGE-75 合体态外观渲染（AI 生成）](docs/images/forge75_merged_render.jpg) | ![FORGE-75 无线分体细节渲染（AI 生成）](docs/images/forge75_split_render.jpg) |
+
+> 注：以上两张效果图由 AI 依据本项目真实 1:1 CAD 结构与铭牌矢量图生成，仅供配色与外观效果参考，实际机械尺寸与开孔以仓库内 DXF / STL / KiCad 工程文件为准。
+
+### 1:1 工程布局图纸
+
 ![FORGE-75 Step 1 Engineering Blueprint](hardware/case/step1_layout_preview.svg)
 
 ---
@@ -39,11 +49,12 @@ FORGE-75/
 │   ├── kicad/                         # KiCad 10 原理图/PCB 工程（ERC 0 违规 / DRC 0 违规）与 16 独立封装库
 │   └── case/
 │       ├── plate_{left,right}_1.2mm.dxf       # 1.2mm FR4 定位板（13.9mm 轴孔 + 南走线 2U 卫星轴）
+│       ├── foam_poron_2mm.dxf                 # 2.0mm Poron 夹心消音棉激光切割 DXF
 │       ├── acrylic/                           # 全 3mm 磨砂黑透亚克力堆叠 DXF（自带 C3.0 斜切与防断微连筋）
-│       ├── 3d_print/                          # 左右 30° SLA 3D 打印额头罩水密 STL
+│       ├── 3d_print/                          # 左右 30° SLA 3D 打印额头罩水密 STL（含中缝防错位定位销）
 │       └── nameplate/                         # FORGE-75 黄铜铭牌加工 DXF / SVG / 3D STL（含背面 Ø6.2 磁铁槽）
 ├── bom/                               # 嘉立创 SMT BOM/CPL 预表、淘宝手焊/五金采购清单与总预算
-├── docs/                              # 全套设计总账、坐标审计报告、引脚说明与 ZMK 刷机手册
+├── docs/                              # 全套设计总账、坐标审计报告、引脚说明、ZMK 手册与外观渲染图（images/）
 ├── ergogen/                           # Ergogen v4.3 声明式键位配置
 └── scripts/                           # 全套单一数据源 Python 参数化生成与校验脚本
 ```
