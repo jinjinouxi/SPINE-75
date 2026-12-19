@@ -26,9 +26,10 @@ from layout_spec import (
     CASE_X_MIN, CASE_X_MAX, CASE_Y_MIN, CASE_Y_MAX,
     FOREHEAD_Y_TOP, FOREHEAD_Y_BOT, FOREHEAD_H,
     SEAM_HALF_GAP, M2_HOLE_DIA,
-    build_forehead_modules, build_mounting_holes, build_magnets,
-    get_case_outline, get_seam_polyline,
+    build_keys, build_forehead_modules, build_mounting_holes, build_magnets,
+    get_case_outline, get_pcb_outline, get_seam_polyline,
 )
+from generate_step1 import switch_rect_pts, stabilized_2u_plate_cutout_polys
 
 ROOT = Path(__file__).resolve().parent.parent
 DIR_ACRYLIC = ROOT / "hardware" / "case" / "acrylic"
@@ -228,6 +229,39 @@ def generate_acrylic_layers():
     return [p1, p2, p3, p5]
 
 
+def generate_poron_foam_dxf() -> Path:
+    """
+    Generate 2.0mm Poron / IXPE Switch Plate Foam DXF (sits cleanly between 1.2mm FR4 Plate
+    and 1.6mm PCB inside the exact 2.20mm Choc V2 gap, eliminating acrylic hollow sound!).
+    Outer boundary matches PCB key-area footprint (inset inside acrylic L3/L4 frame, clear of M2 standoffs).
+    """
+    keys = build_keys()
+    doc = ezdxf.new("R2010")
+    doc.units = ezdxf.units.MM
+    msp = doc.modelspace()
+    doc.layers.add("FOAM_OUTLINE", color=7)
+    doc.layers.add("SWITCH_CUTOUTS", color=1)
+    doc.layers.add("STAB_CUTOUTS", color=6)
+
+    for side in ("L", "R"):
+        # Trim PCB outline vertically to key area only (y from -1.0mm to 115.0mm)
+        pcb_pts = get_pcb_outline(side)
+        foam_pts = [(x, max(-1.0, min(115.0, y))) for (x, y) in pcb_pts]
+        add_poly(msp, foam_pts, "FOAM_OUTLINE")
+
+    for k in keys:
+        if k.stab:
+            for poly in stabilized_2u_plate_cutout_polys(k.cx, k.cy):
+                add_poly(msp, poly, "STAB_CUTOUTS")
+        else:
+            # 14.0 x 14.0 mm easy drop-in switch clearance for 2.0mm Poron foam
+            add_poly(msp, switch_rect_pts(k.cx, k.cy, size=14.0), "SWITCH_CUTOUTS")
+
+    out_path = ROOT / "hardware" / "case" / "foam_poron_2mm.dxf"
+    doc.saveas(out_path)
+    return out_path
+
+
 def render_acrylic_preview_svg(dxf_paths: List[Path]):
     dwg = svgwrite.Drawing(
         str(DIR_ACRYLIC / "acrylic_stackup_preview.svg"),
@@ -379,10 +413,16 @@ def generate_forehead_stls():
     holes = build_mounting_holes()
 
     def build_hood(side: str) -> dict:
+        # Left hood extends +1.4mm at the 2 interlocking registration lugs into Right hood's matching recessed pockets!
+        # Pin #1 (y_stl=11mm): Left lug z=4.0..8.0 locks under Right overhang roof (prevents upward slip + Y lock)
+        # Pin #2 (y_stl=28mm): Left lug z=12.0..16.0 rests atop Right floor shelf (prevents downward slip + Y lock)
+        lug_ext = 1.4
         if side == "L":
-            x_min, x_max = CASE_X_MIN, 7.00 * U - SEAM_HALF_GAP
+            x_body_min, x_body_max = CASE_X_MIN, 7.00 * U - SEAM_HALF_GAP
+            x_min, x_max = x_body_min, x_body_max + lug_ext
         else:
-            x_min, x_max = 7.00 * U + SEAM_HALF_GAP, CASE_X_MAX
+            x_body_min, x_body_max = 7.00 * U + SEAM_HALF_GAP, CASE_X_MAX
+            x_min, x_max = x_body_min, x_body_max
 
         nx = int(round((x_max - x_min) / step))
         ny = int(round(fh_depth / step))
@@ -393,18 +433,40 @@ def generate_forehead_stls():
         Y_LAY = FOREHEAD_Y_BOT - YY
 
         solid = np.ones_like(XX, dtype=bool)
-        # Apply matching C3.0 x 45 deg outer corner chamfer at rear-outer corner!
         if side == "L":
-            solid &= ((XX - x_min) + (fh_depth - YY) >= OUTER_CHAMFER)
+            # Mask out the +1.4mm seam extension strip everywhere EXCEPT the 2 male alignment lugs!
+            in_ext = XX > x_body_max
+            lug1 = in_ext & (np.abs(YY - 11.0) <= 1.5)
+            lug2 = in_ext & (np.abs(YY - 28.0) <= 1.5)
+            solid &= (~in_ext) | lug1 | lug2
+            solid &= ((XX - x_body_min) + (fh_depth - YY) >= OUTER_CHAMFER)
         else:
-            solid &= ((x_max - XX) + (fh_depth - YY) >= OUTER_CHAMFER)
+            solid &= ((x_body_max - XX) + (fh_depth - YY) >= OUTER_CHAMFER)
 
         z_top = np.clip(6.5 + (YY - 2.0) * tan30, 6.5, 25.0)
         in_cavity = (
-            (XX > x_min + wall_t) & (XX < x_max - wall_t) &
+            (XX > x_body_min + wall_t) & (XX < x_body_max - wall_t) &
             (YY > wall_t) & (YY < fh_depth - wall_t)
         )
         z_bot = np.where(in_cavity, np.maximum(0.0, z_top - 3.2), 0.0)
+
+        # Apply exact Z heights for the 2 interlocking registration lugs (Left) & matching pockets (Right)
+        if side == "L":
+            in_ext = XX > x_body_max
+            lug1 = in_ext & (np.abs(YY - 11.0) <= 1.5)
+            lug2 = in_ext & (np.abs(YY - 28.0) <= 1.5)
+            z_bot = np.where(lug1, 4.0, z_bot)
+            z_top = np.where(lug1, 8.0, z_top)
+            z_bot = np.where(lug2, 12.0, z_bot)
+            z_top = np.where(lug2, 16.0, z_top)
+        else:
+            in_sock = XX < (x_body_min + 1.7)
+            sock1 = in_sock & (np.abs(YY - 11.0) <= 1.8)
+            sock2 = in_sock & (np.abs(YY - 28.0) <= 1.8)
+            # Socket 1: open below z=8.3 so Left Lug 1 (4.0..8.0) slides neatly underneath!
+            z_bot = np.where(sock1, np.maximum(z_bot, 8.3), z_bot)
+            # Socket 2: open above z=11.7 so Left Lug 2 (12.0..16.0) rests squarely on top!
+            z_top = np.where(sock2, np.minimum(z_top, 11.7), z_top)
 
         for h in holes:
             if h.side == side and h.cy < FOREHEAD_Y_BOT:
@@ -462,6 +524,9 @@ def main():
     for p in acrylic_files:
         doc = ezdxf.readfile(p)
         print(f"  - {p.relative_to(ROOT)} ({len(doc.modelspace())} entities)")
+
+    foam_p = generate_poron_foam_dxf()
+    print(f"\nGenerated 2.0mm Poron Plate Foam DXF:\n  - {foam_p.relative_to(ROOT)} ({len(ezdxf.readfile(foam_p).modelspace())} entities)")
 
     res_l, res_r = generate_forehead_stls()
     print("\nRegenerated Matching C3.0-Chamfered 30-deg SLA Forehead STLs:")

@@ -512,6 +512,9 @@ def generate_schematic(side: str, keys: List[KeyDef], proj_dir: Path, proj_name:
         if nm == "GND":
             wire(px, py, px - 5.08, py)
             net_lbl("GND", px - 5.08, py, 180)
+        elif nm in ("P1.02", "P1.07"):
+            wire(px, py, px - 5.08, py)
+            net_lbl("SPARE_P102" if nm == "P1.02" else "SPARE_P107", px - 5.08, py, 180)
         elif nm in inv_pin:
             wire(px, py, px - 5.08, py)
             net_lbl(inv_pin[nm], px - 5.08, py, 180)
@@ -626,7 +629,10 @@ def generate_schematic(side: str, keys: List[KeyDef], proj_dir: Path, proj_name:
         wire(ex + 7.62, ey + 2.54, ex + 17.78 - 5.08, ey + 2.54)
         wire(ex + 17.78 + 5.08, ey + 2.54, ex + 27.94, ey + 2.54); net_lbl(f"ROW{enc_r}", ex + 27.94, ey + 2.54)
 
-    # --- 4. Key Matrix (Switches + 1N4148W Diodes) ---
+    # --- 3.5 Reserve 4-pin Expansion Header (VCC, GND, P1.02, P1.07) for future joystick/mod! ---
+    place_sym("OLED_4Pin", f"J_{side}EXT", "EXP_4P_SPARE", "OLED_1.3_I2C_4Pin", 353.06, 83.82)
+    for dy, nm in [(-3.81, "GND"), (-1.27, "VCC"), (1.27, "SPARE_P102"), (3.81, "SPARE_P107")]:
+        wire(353.06 - 7.62, 83.82 + dy, 353.06 - 12.7, 83.82 + dy); net_lbl(nm, 353.06 - 12.7, 83.82 + dy, 180)
     for idx, k in enumerate(side_keys, start=1):
         kx = 43.18 + k.col_idx * 43.18
         ky = 114.30 + k.row * 22.86
@@ -688,7 +694,7 @@ def generate_pcb(
     ky = lambda y: round(y + OY, 4)
 
     # Build net table
-    net_names = ["", "GND", "VCC", "RST", "BATT_RAW", "BATT_SW", "LED_VDD", "PMOS_G"]
+    net_names = ["", "GND", "VCC", "RST", "BATT_RAW", "BATT_SW", "LED_VDD", "PMOS_G", "SPARE_P102", "SPARE_P107"]
     for net in pinout.keys():
         if net not in net_names:
             net_names.append(net)
@@ -861,6 +867,10 @@ def generate_pcb(
             mcu_nets[str(pnum)] = "RST"
         elif pname == "B+":
             mcu_nets[str(pnum)] = "BATT_SW"
+        elif pname == "P1.02":
+            mcu_nets[str(pnum)] = "SPARE_P102"
+        elif pname == "P1.07":
+            mcu_nets[str(pnum)] = "SPARE_P107"
         elif pname in inv_pin:
             mcu_nets[str(pnum)] = inv_pin[pname]
     add_fp("SuperMini_nRF52840", f"U_{side}1", "SuperMini_nRF52840", mcu.cx, mcu.cy, 0, "F.Cu", mcu_nets)
@@ -921,6 +931,12 @@ def generate_pcb(
                {"A": "ENC_A", "C": "GND", "B": "ENC_B", "S1": f"COL{enc_c}", "S2": "SW_D_50"})
         add_fp("D_SOD-123", "D_R50", "1N4148W", ec11.cx + 6.5, ec11.cy - 7.0, 0, "B.Cu",
                {"1": f"ROW{enc_r}", "2": "SW_D_50"}, smt_lcsc="C81598")
+
+    # --- 4.5 Reserved 4-pin Expansion Pads (GND / VCC / P1.02 / P1.07) for future joystick/mod ---
+    ext_x = 118.0 if is_left else 258.0
+    ext_y = FOREHEAD_Y_BOT - 6.0
+    add_fp("OLED_1.3_I2C_4Pin", f"J_{side}EXT", "EXP_4P_SPARE", ext_x, ext_y, 0, "F.Cu",
+           {"1": "GND", "2": "VCC", "3": "SPARE_P102", "4": "SPARE_P107"})
 
     # --- 5. PCB-Intersecting M2 Mounting Holes ---
     pxs = [p[0] for p in outline]
