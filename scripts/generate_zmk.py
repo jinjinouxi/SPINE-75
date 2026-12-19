@@ -53,12 +53,6 @@ if SHIELD_SPLIT75_LEFT || SHIELD_SPLIT75_RIGHT
 config ZMK_SPLIT
     default y
 
-config ZMK_USB
-    default y
-
-config ZMK_BLE
-    default y
-
 endif
 """)
 
@@ -355,8 +349,18 @@ def generate_overlays():
 
 
 def generate_configs():
-    # Shield-level Left conf (1.3" SH1106 OLED + zmk-nice-oled Bongo Cat + WPM + Battery + BT + Caps/Layer)
+    # Shield-level Left conf (Central-only features: 1.3" SH1106 OLED + Bongo Cat + ZMK Studio + Pointing + 5ch BLE)
     write(SHIELD_DIR / "split75_left.conf", """
+# === Central-Only: 5-Channel BLE + Mouse Scroll Pointing + ZMK Studio ===
+CONFIG_BT_MAX_CONN=6
+CONFIG_BT_MAX_PAIRED=6
+CONFIG_ZMK_POINTING=y
+CONFIG_ZMK_STUDIO_LOCKING=y
+
+# Rollover Mode (Default: Mode B 6KRO for 100% BIOS/UEFI compatibility)
+# 如需打 7K+ 音游开启 86 键全无冲 (Mode A NKRO)，取消下面这行注释重新编译并重连蓝牙：
+# CONFIG_ZMK_HID_REPORT_TYPE_NKRO=y
+
 # === 1.3" SH1106 I2C OLED & Bongo Cat Widgets (Left Central Half Only) ===
 CONFIG_ZMK_DISPLAY=y
 CONFIG_ZMK_DISPLAY_STATUS_SCREEN_CUSTOM=y
@@ -377,28 +381,25 @@ CONFIG_ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING=y
 CONFIG_ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_PROXY=y
 """)
 
-    # Shield-level Right conf (No OLED -> maximum battery life!)
+    # Shield-level Right conf (Peripheral: No OLED, ultra-lean for max battery life!)
     write(SHIELD_DIR / "split75_right.conf", """
 # === Right Peripheral Half ===
 CONFIG_ZMK_DISPLAY=n
 """)
 
-    # User-level shared config (config/split75.conf)
+    # User-level shared config (config/split75.conf — strictly valid on BOTH Central & Peripheral!)
     write(CFG_DIR / "split75.conf", """
 # ==============================================================================
-# FORGE-75 (Split75-ChocV2) Shared ZMK User Configuration
+# FORGE-75 (Split75-ChocV2) Shared ZMK User Configuration (Left + Right)
 # ==============================================================================
 
-# --- 1. Wireless Dual-Mode (USB-C + 5-Channel BLE) & Strong RF ---
-CONFIG_BT_MAX_CONN=6
-CONFIG_BT_MAX_PAIRED=6
+# --- 1. Strong Wireless RF & Battery Reporting ---
 CONFIG_BT_CTLR_TX_PWR_PLUS_8=y
 CONFIG_ZMK_BATTERY_REPORTING=y
 
-# --- 2. Encoders (Left Mouse Scroll Wheel + Right EC11 Knob) & Mouse Emulation ---
+# --- 2. Encoders (Left Mouse Scroll Wheel + Right EC11 Knob) ---
 CONFIG_EC11=y
 CONFIG_EC11_TRIGGER_GLOBAL_THREAD=y
-CONFIG_ZMK_POINTING=y
 
 # --- 3. Per-Key North-Facing RGB (SK6812MINI-E) + Hardware MOSFET Zero-Leakage ---
 CONFIG_ZMK_RGB_UNDERGLOW=y
@@ -419,17 +420,8 @@ CONFIG_ZMK_IDLE_TIMEOUT=150000
 CONFIG_ZMK_SLEEP=y
 CONFIG_ZMK_IDLE_SLEEP_TIMEOUT=900000
 
-# --- 5. Rollover Mode (Default: Mode B 6KRO for 100% BIOS/UEFI compatibility) ---
-# 硬件每轴独立二极管支持物理86键全无冲；默认使用 6KRO + 全修饰键(最多14键)兼容主板BIOS/KVM。
-# 如需打 7K+ 音游开启真全键无冲 (Mode A NKRO)，取消下面这行注释重新编译并重连蓝牙即可：
-# CONFIG_ZMK_HID_REPORT_TYPE_NKRO=y
-
-# --- 6. NFC Pins (P0.09 / P0.10) Enabled as Normal GPIOs ---
+# --- 5. NFC Pins (P0.09 / P0.10) Enabled as Normal GPIOs ---
 CONFIG_NFCT_PINS_AS_GPIOS=y
-
-# --- 7. ZMK Studio (Live Web/Desktop Keymap Remapping over USB & BLE) ---
-CONFIG_ZMK_STUDIO=y
-CONFIG_ZMK_STUDIO_LOCKING=y
 """)
 
 
