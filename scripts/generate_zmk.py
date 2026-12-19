@@ -564,7 +564,8 @@ manifest:
       import: app/west.yml
     - name: zmk-nice-oled
       remote: mctechnology17
-      revision: main
+      # Pinned to verified green-build commit (2026-11-19) so upstream changes cannot break CI
+      revision: 84a98807fd97f8930859d1eb633966aaec17b72a
   self:
     path: config
 """)

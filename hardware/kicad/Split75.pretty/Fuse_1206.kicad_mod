@@ -1,0 +1,12 @@
+(footprint "Fuse_1206"
+  (version 20240108)
+  (generator "forge75_kicad_gen")
+  (layer "B.Cu")
+  (descr "1206 2.0A 6V PPTC Resettable Polyfuse (ASMD1206-200 / LCSC C135342, hand-solderable)")
+  (attr smd)
+  (fp_text reference "REF**" (at 0 -2 0) (layer "F.SilkS") (effects (font (size 0.9 0.9) (thickness 0.14))) (uuid "43c9e428-c239-50fc-a513-95ef0674b7df"))
+  (fp_text value "Fuse_1206" (at 0 2 0) (layer "F.Fab") (effects (font (size 0.9 0.9) (thickness 0.14))) (uuid "721810a3-4192-57af-bfb3-4a9c7cff3a7c"))
+  (fp_rect (start -1.650 -0.900) (end 1.650 0.900) (stroke (width 0.12) (type solid)) (fill none) (layer "B.SilkS") (uuid "f5017d52-1ae9-5ba6-a943-a37f92c2dfce"))
+  (pad "1" smd roundrect (at -1.550 0.000) (size 1.250 1.750) (layers "B.Cu" "B.Paste" "B.Mask") (roundrect_rratio 0.15) (uuid "9178149a-39a2-55ed-beab-a876f9065175"))
+  (pad "2" smd roundrect (at 1.550 0.000) (size 1.250 1.750) (layers "B.Cu" "B.Paste" "B.Mask") (roundrect_rratio 0.15) (uuid "ecc16f66-8812-5b9d-8a1c-5c2ddfc950b3"))
+)

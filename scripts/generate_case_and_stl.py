@@ -1,14 +1,15 @@
 """
 Step 3 Upgraded Mechanical Enclosure Generator for Split75-ChocV2 (FORGE-75):
   - All outer keyboard corners feature C3.0 x 45 deg mecha chamfers matching FORGE-75 brass nameplate!
-  - Unified 3.0mm acrylic stackup (eliminates fragile 2mm sheets & fills PCB-to-plate Z gap cleanly!):
-      * L1 Bottom Plate (3mm):       z = 0.0..3.0mm  (solid floor + Ø3mm reset pinholes)
-      * L2 Battery/Magnet Mid (3mm): z = 3.0..6.0mm  (closed O-ring + 3.0mm battery bay + 6x 10.2x3.2 magnet pockets)
-      * L3/L4 Upper Mid (3mm x 2):   z = 6.0..12.0mm (clears 1.85mm sockets + 1.6mm PCB + 2.2mm Choc V2 gap;
-                                                       supports 1.2mm FR4 plate flush at z=12.0mm w/ 0.35mm air gap above battery!)
-                                     Includes R2.0 anti-crack inner corner fillet + 0.8mm breakaway shipping protection frame!
-      * L5 Top Key Bezel (3mm):      z = 13.2..16.2mm (frames 6-row keycaps, flush-butting 30deg 3D forehead hoods;
-                                                       also includes R2.0 inner fillet + breakaway shipping frame!)
+  - Unified 3.0mm acrylic stackup (eliminates fragile 2mm sheets & guarantees 4.15mm puncture-proof battery bay!):
+      * L1 Bottom Plate (3mm x 1):     z = 0.0..3.0mm   (solid floor + Ø3mm reset pinholes + engraved 304065 battery guide)
+      * L2 Battery/Magnet Mid (3mmx2): z = 3.0..9.0mm   (6.0mm deep closed O-ring: 1.85mm hotswap sockets + 4.15mm net bay
+                                                          for 3.0-3.3mm 304065/305065 LiPo + 0.5mm Poron anti-puncture pad
+                                                          + 6x 10.2x3.2mm magnet pockets!)
+      * L3/L4 Upper Mid (3mm x 2):     z = 9.0..15.0mm  (encloses 1.6mm PCB + 2.2mm Choc V2 gap + 1.2mm FR4 plate;
+                                                          R2.0 anti-crack inner fillet + 0.8mm breakaway shipping tabs!)
+      * L5 Top Key Bezel (3mm x 1):    z = 15.0..18.0mm (frames 6-row keycaps, flush-butting 30deg 3D forehead hoods;
+                                                          leave off for sleek 15.0mm floating low-profile look!)
   - Watertight Manifold 3D-Printed 30-deg SLA Forehead Hoods (hardware/case/3d_print/) with matching C3.0 outer chamfers!
 """
 
@@ -113,23 +114,25 @@ def generate_acrylic_layers():
     holes = build_mounting_holes()
     mags = build_magnets()
 
-    # Remove deprecated 2mm file if it still exists
-    old_2mm = DIR_ACRYLIC / "acrylic_L3_upper_mid_2mm.dxf"
-    if old_2mm.exists():
-        old_2mm.unlink()
-    old_l4 = DIR_ACRYLIC / "acrylic_L4_top_bezel_3mm.dxf"
-    if old_l4.exists():
-        old_l4.unlink()
+    # Remove deprecated files if they still exist
+    for old_name in ("acrylic_L3_upper_mid_2mm.dxf", "acrylic_L4_top_bezel_3mm.dxf", "acrylic_L2_lower_mid_3mm.dxf"):
+        old_f = DIR_ACRYLIC / old_name
+        if old_f.exists():
+            old_f.unlink()
 
-    # --- Layer 1: 3mm Solid Bottom Plate (C3.0 outer mecha chamfers!) ---
+    # --- Layer 1: 3mm Solid Bottom Plate (C3.0 outer mecha chamfers + engraved battery pad guide!) ---
     doc1 = ezdxf.new("R2010"); doc1.units = ezdxf.units.MM; msp1 = doc1.modelspace()
     doc1.layers.add("CUT_OUTLINE", color=7)
     doc1.layers.add("CUT_HOLES", color=1)
     doc1.layers.add("ENGRAVE_FEET", color=3)
+    doc1.layers.add("ENGRAVE_BATT", color=2)
     for side in ("L", "R"):
         add_poly(msp1, get_case_outline(side, OUTER_CHAMFER), "CUT_OUTLINE")
         rst = mods[f"{side}_RST_SW"]
         msp1.add_circle((round(rst.cx, 4), round(-rst.cy, 4)), radius=1.50, dxfattribs={"layer": "CUT_HOLES"})
+        batt = mods[f"{side}_BATT"]
+        add_poly(msp1, rect_pts(batt.cx - batt.w / 2.0, batt.cy - batt.h / 2.0,
+                                batt.cx + batt.w / 2.0, batt.cy + batt.h / 2.0), "ENGRAVE_BATT")
     for h in holes:
         msp1.add_circle((round(h.cx, 4), round(-h.cy, 4)), radius=M2_HOLE_DIA / 2.0, dxfattribs={"layer": "CUT_HOLES"})
     feet = [
@@ -140,7 +143,9 @@ def generate_acrylic_layers():
         msp1.add_circle((fx, -fy), radius=4.0, dxfattribs={"layer": "ENGRAVE_FEET"})
     p1 = DIR_ACRYLIC / "acrylic_L1_bottom_3mm.dxf"; doc1.saveas(p1)
 
-    # --- Layer 2: 3mm Lower Middle Frame (Closed O-ring: Battery Bay + 6x 10.2x3.2mm Magnet Pockets) ---
+    # --- Layer 2 (CUT 2 SETS OF 3mm -> 6.0mm Deep!): Battery Bay + 6x 10.2x3.2mm Magnet Pockets ---
+    #     6.0mm total cavity - 1.85mm CPG135001S30 hotswap socket protrusion = 4.15mm net clearance!
+    #     Fits 0.5mm anti-puncture Poron/barley pad + 3.0-3.3mm 304065 (780mAh) or 305065 (1000mAh) safely!
     doc2 = ezdxf.new("R2010"); doc2.units = ezdxf.units.MM; msp2 = doc2.modelspace()
     doc2.layers.add("CUT_OUTLINE", color=7)
     doc2.layers.add("CUT_CAVITY", color=5)
@@ -156,7 +161,7 @@ def generate_acrylic_layers():
     for h in holes:
         if h.purpose == "case_m2":
             msp2.add_circle((round(h.cx, 4), round(-h.cy, 4)), radius=M2_HOLE_DIA / 2.0, dxfattribs={"layer": "CUT_HOLES"})
-    p2 = DIR_ACRYLIC / "acrylic_L2_lower_mid_3mm.dxf"; doc2.saveas(p2)
+    p2 = DIR_ACRYLIC / "acrylic_L2_lower_mid_3mm_x2.dxf"; doc2.saveas(p2)
 
     # --- Layer 3 & 4 (CUT 2 SETS OF 3mm!): Upper Mid Frame + Switch Spacer ---
     #     Features:
@@ -254,8 +259,8 @@ def generate_poron_foam_dxf() -> Path:
             for poly in stabilized_2u_plate_cutout_polys(k.cx, k.cy):
                 add_poly(msp, poly, "STAB_CUTOUTS")
         else:
-            # 14.0 x 14.0 mm easy drop-in switch clearance for 2.0mm Poron foam
-            add_poly(msp, switch_rect_pts(k.cx, k.cy, size=14.0), "SWITCH_CUTOUTS")
+            # 14.0 x 14.0 mm easy drop-in switch clearance for 2.0mm Poron foam (clean square, no dogbones needed in foam)
+            add_poly(msp, switch_rect_pts(k.cx, k.cy, size=14.0, corner_relief=0.0), "SWITCH_CUTOUTS")
 
     out_path = ROOT / "hardware" / "case" / "foam_poron_2mm.dxf"
     doc.saveas(out_path)
@@ -273,14 +278,15 @@ def render_acrylic_preview_svg(dxf_paths: List[Path]):
         insert=(30, 32), fill="#f8fafc", font_size="15.5px", font_weight="bold", font_family="Segoe UI, Microsoft YaHei, sans-serif"
     ))
     titles = [
-        "L1 底板 (3mm × 1) — C3.0斜切 + Ø3mm复位针孔",
-        "L2 电池/磁铁中框 (3mm × 1) — 封闭口字框 + 6处钕磁铁槽",
-        "L3/L4 上中框 (3mm × 2层!) — 带0.8mm防断微连筋(到货手掰去芯)",
+        "L1 底板 (3mm × 1) — C3.0斜切 + 复位针孔 + 304065电池贴位框",
+        "L2 电池/磁铁下中框 (3mm × 2层=6mm!) — 4.15mm防穿刺净空 + 6磁铁槽",
+        "L3/L4 上中框 (3mm × 2层) — 带0.8mm防断微连筋(到货手掰去芯)",
         "L5 上盖键区边框 (3mm × 1) — 带0.8mm防断微连筋(平接30°额头)",
     ]
     colors = {
         "CUT_OUTLINE": "#38bdf8", "CUT_CAVITY": "#a78bfa", "CUT_INNER_TABS": "#f472b6",
-        "CUT_MAGNET_POCKETS": "#ef4444", "CUT_HOLES": "#facc15", "ENGRAVE_FEET": "#22c55e"
+        "CUT_MAGNET_POCKETS": "#ef4444", "CUT_HOLES": "#facc15", "ENGRAVE_FEET": "#22c55e",
+        "ENGRAVE_BATT": "#fb923c",
     }
     positions = [(30, 65), (565, 65), (30, 358), (565, 358)]
     sc = 1.48
@@ -476,8 +482,10 @@ def generate_forehead_stls():
 
         mcu = mods[f"{side}_MCU"]
         pwr = mods[f"{side}_PWR_SW"]
-        z_bot = np.where((np.abs(XX - mcu.cx) <= 6.2) & (YY >= fh_depth - 4.0), np.maximum(z_bot, 8.5), z_bot)
-        z_bot = np.where((np.abs(XX - pwr.cx) <= 5.2) & (YY >= fh_depth - 4.0), np.maximum(z_bot, 7.5), z_bot)
+        # Rear wall access arches: widened to 14.5x9.5mm for chunky aluminum USB-C plug boots
+        # and 11.0x8.0mm for slide power switch finger clearance!
+        z_bot = np.where((np.abs(XX - mcu.cx) <= 7.25) & (YY >= fh_depth - 4.0), np.maximum(z_bot, 9.5), z_bot)
+        z_bot = np.where((np.abs(XX - pwr.cx) <= 5.50) & (YY >= fh_depth - 4.0), np.maximum(z_bot, 8.0), z_bot)
 
         if side == "L":
             rs = mods["L_ROLLER_SLOT"]
@@ -495,7 +503,7 @@ def generate_forehead_stls():
         else:
             ec11 = mods["R_EC11"]
             solid &= (np.hypot(XX - ec11.cx, Y_LAY - ec11.cy) >= 11.0)
-            win = mods["R_WINDOW"]
+            win = mods["R_NAMEPLATE"]
             dx_np = XX - win.cx
             dy_np = (Y_LAY - win.cy) / math.cos(math.radians(30.0))
             hw, hh, c = 30.2, 8.2, 2.5

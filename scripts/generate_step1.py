@@ -44,13 +44,34 @@ DIR_DOCS = ROOT / "docs"
 # ==============================================================================
 # 1. Unified 2U Switch + MX Plate-Mount Stabilizer Cutout (South-wire)
 # ==============================================================================
-def switch_rect_pts(cx: float, cy: float, size: float = SWITCH_CUTOUT) -> List[Tuple[float, float]]:
+def switch_rect_pts(cx: float, cy: float, size: float = SWITCH_CUTOUT, corner_relief: float = 0.35) -> List[Tuple[float, float]]:
+    """
+    14.00 x 14.00 mm Choc V2 switch cutout with tiny 0.35mm CNC corner dogbone reliefs
+    so JLCPCB's Ø1.0mm FR4 router bit leaves zero rounded corner interference on 13.95mm switch housings.
+    """
     h = size / 2.0
+    if corner_relief <= 0.0:
+        return [
+            (cx - h, cy - h),
+            (cx + h, cy - h),
+            (cx + h, cy + h),
+            (cx - h, cy + h),
+        ]
+    r = corner_relief
+    # Subtle outward micro-dogbone notches along X at the 4 corners (leaves full snap-fit ledges on N/S clips!)
     return [
-        (cx - h, cy - h),
-        (cx + h, cy - h),
-        (cx + h, cy + h),
-        (cx - h, cy + h),
+        (cx - h - r, cy - h),
+        (cx + h + r, cy - h),
+        (cx + h + r, cy - h + r),
+        (cx + h,     cy - h + r),
+        (cx + h,     cy + h - r),
+        (cx + h + r, cy + h - r),
+        (cx + h + r, cy + h),
+        (cx - h - r, cy + h),
+        (cx - h - r, cy + h - r),
+        (cx - h,     cy + h - r),
+        (cx - h,     cy - h + r),
+        (cx - h - r, cy - h + r),
     ]
 
 
@@ -476,7 +497,7 @@ def export_blueprint_svg(
             "mcu": ("#22c55e", "#14532d"),
             "switch": ("#f59e0b", "#78350f"),
             "reset": ("#eab308", "#713f12"),
-            "window": ("#94a3b8", "#1e293b"),
+            "nameplate": ("#eab308", "#422006"),
         }
         for m in mods:
             if m.kind == "battery":
@@ -541,10 +562,15 @@ def export_blueprint_svg(
                     text_anchor="middle", fill="#e9d5ff", font_size="8.5px",
                     font_family="Segoe UI, Microsoft YaHei, sans-serif"
                 ))
-            elif m.kind == "window":
+            elif m.kind == "nameplate":
                 dwg.add(dwg.text(
-                    m.label, insert=(tx(m.cx, m.side), ty(m.cy) + 3),
-                    text_anchor="middle", fill="#cbd5e1", font_size="10px", font_weight="600",
+                    "FORGE-75", insert=(tx(m.cx, m.side), ty(m.cy) - 1),
+                    text_anchor="middle", fill="#fde047", font_size="10.5px", font_weight="bold",
+                    font_family="Segoe UI, Microsoft YaHei, sans-serif"
+                ))
+                dwg.add(dwg.text(
+                    "60×16 黄铜铭牌", insert=(tx(m.cx, m.side), ty(m.cy) + 10),
+                    text_anchor="middle", fill="#fcd34d", font_size="8px",
                     font_family="Segoe UI, Microsoft YaHei, sans-serif"
                 ))
             elif m.kind == "roller_slot":
@@ -609,7 +635,7 @@ def export_blueprint_svg(
     # Legend footer
     leg_y = svg_h - 32
     dwg.add(dwg.text(
-        "图例：蓝框=左壳体  青绿框=右壳体  黄绿虚线=PCB轮廓  粉框=2U钢板卫星轴(南走钢丝)  青点=上灯位SK6812  红/蓝条=钕磁铁(N/S)  黄圈=M2螺丝孔(Ø2.2/Ø3.5)  橙虚线=下腔1000mAh电池",
+        "图例：蓝框=左壳体  青绿框=右壳体  黄绿虚线=PCB轮廓  粉框=2U钢板卫星轴(南走钢丝)  青点=上灯位SK6812  红/蓝条=钕磁铁(N/S)  黄圈=M2螺丝孔(Ø2.2/Ø3.5)  橙虚线=下腔304065电池(65×40)",
         insert=(margin_x, leg_y), fill="#94a3b8", font_size="11.5px", font_family="Segoe UI, Microsoft YaHei, sans-serif"
     ))
 

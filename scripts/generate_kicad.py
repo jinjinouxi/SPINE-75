@@ -97,25 +97,26 @@ def build_footprint_library() -> Dict[str, str]:
     fps: Dict[str, List[str]] = {}
 
     # 1. Kailh Choc V2 (PG1353) North-facing + CPG135001S30 Hotswap Socket
+    #    Calibrated strictly against perigoso/keyswitch-kicad-library SW_Hotswap_Kailh_Choc_V2 (rotated 180 deg for North LED):
     #    - Center boss: Ø5.05mm NPTH at (0, 0) [CRITICAL for Choc V2!]
-    #    - Alignment pegs: symmetric Ø2.0mm NPTH at (±5.00, -5.15) [0.85mm clear of North LED!]
-    #    - CPG135001S30 NPTH holes: (-5.00, +3.75) & (0.00, +5.95) Ø3.0mm
+    #    - Single Choc V2 plastic locating peg: Ø1.75mm NPTH at (+5.08, -5.08)
+    #      (Covers both perigoso (+5.00, -5.15) & Kailh spec (+5.15, -5.00) w/ zero wobble & 1.05mm clear of North LED!)
+    #    - CPG135001S30 NPTH bosses: (-5.00, +3.80) & (0.00, +5.90) Ø3.05mm
     #    - CPG135001S30 Bottom SMD pads:
-    #        Pin 1 at (-7.95, +3.75) size 2.10x2.60 -> left edge -9.00mm (clears -9.275mm split seam!)
-    #        Pin 2 at (+3.275, +5.95) size 2.60x2.60
+    #        Pin 1 at (-7.95, +3.80) size 2.10x2.50 -> left edge -9.00mm (clears -9.275mm split seam!)
+    #        Pin 2 at (+3.50, +6.00) size 2.55x2.50
     f = fp_header("SW_ChocV2_PG1353_Hotswap", "F.Cu", "smd",
-                  "Kailh Choc V2 PG1353 North-facing with CPG135001S30 hotswap socket and 5.05mm center hole")
+                  "Kailh Choc V2 PG1353 North-facing (perigoso-calibrated) + CPG135001S30 hotswap socket")
     f += [
         fp_rect(-7.5, -7.5, 7.5, 7.5, "F.Fab", 0.12),
         fp_rect(-7.0, -7.0, 7.0, 7.0, "F.SilkS", 0.12),
         fp_rect(-9.2, -7.5, 7.5, 7.5, "B.CrtYd", 0.05),
         pad_npth(0.0, 0.0, 5.05),          # Choc V2 5mm center guide stem!
-        pad_npth(-5.00, -5.15, 2.00),      # Symmetric PG1353 locating peg (left)
-        pad_npth(+5.00, -5.15, 2.00),      # Symmetric PG1353 locating peg (right)
-        pad_npth(-5.00, +3.75, 3.00),      # CPG135001S30 socket boss 1
-        pad_npth(0.00, +5.95, 3.00),       # CPG135001S30 socket boss 2
-        pad_smd("1", -7.95, +3.75, 2.10, 2.60, "B"),   # Switch Pin 1 (COL)
-        pad_smd("2", +3.275, +5.95, 2.60, 2.60, "B"),  # Switch Pin 2 (DIODE_A)
+        pad_npth(+5.08, -5.08, 1.75),      # Single PG1353 plastic locating peg (North-facing!)
+        pad_npth(-5.00, +3.80, 3.05),      # CPG135001S30 socket boss 1
+        pad_npth(0.00, +5.90, 3.05),       # CPG135001S30 socket boss 2
+        pad_smd("1", -7.95, +3.80, 2.10, 2.50, "B"),   # Switch Pin 1 (COL)
+        pad_smd("2", +3.50, +6.00, 2.55, 2.50, "B"),   # Switch Pin 2 (DIODE_A)
         ')',
     ]
     fps["SW_ChocV2_PG1353_Hotswap"] = f
@@ -197,7 +198,7 @@ def build_footprint_library() -> Dict[str, str]:
         ]
         fps[cname] = f
 
-    # 7. C_0805 (10uF 25V C15850)
+    # 7. C_0805 (10uF 25V C15850) & Fuse_1206 (2A PPTC Resettable Polyfuse ASMD1206-200 / C135342)
     f = fp_header("C_0805", "B.Cu", "smd", "0805 10uF 25V Capacitor (C15850)")
     f += [
         fp_rect(-1.10, -0.65, 1.10, 0.65, "B.SilkS", 0.12),
@@ -206,6 +207,15 @@ def build_footprint_library() -> Dict[str, str]:
         ')',
     ]
     fps["C_0805"] = f
+
+    f = fp_header("Fuse_1206", "B.Cu", "smd", "1206 2.0A 6V PPTC Resettable Polyfuse (ASMD1206-200 / LCSC C135342, hand-solderable)")
+    f += [
+        fp_rect(-1.65, -0.90, 1.65, 0.90, "B.SilkS", 0.12),
+        pad_smd("1", -1.55, 0.0, 1.25, 1.75, "B"),
+        pad_smd("2", +1.55, 0.0, 1.25, 1.75, "B"),
+        ')',
+    ]
+    fps["Fuse_1206"] = f
 
     # 8. SW_TS-1187A (C318884 Bottom Reset Tactile Switch)
     f = fp_header("SW_TS-1187A", "B.Cu", "smd", "TS-1187A-B-A-B SMD Tactile Reset Switch (C318884)")
@@ -404,6 +414,9 @@ def build_embedded_lib_symbols() -> str:
     wrap_sym("C", "C", (-2.54, -1.27, 2.54, 1.27), [
         sym_pin("passive", -5.08, 0, 0, "1", "1"), sym_pin("passive", 5.08, 0, 180, "2", "2")
     ])
+    wrap_sym("Fuse", "F", (-2.54, -1.27, 2.54, 1.27), [
+        sym_pin("passive", -5.08, 0, 0, "1", "1"), sym_pin("passive", 5.08, 0, 180, "2", "2")
+    ])
     wrap_sym("SW_Reset", "SW", (-2.54, -1.27, 2.54, 1.27), [
         sym_pin("passive", -5.08, 0, 0, "1", "1"), sym_pin("passive", 5.08, 0, 180, "2", "2")
     ])
@@ -537,26 +550,33 @@ def generate_schematic(side: str, keys: List[KeyDef], proj_dir: Path, proj_name:
         else:
             no_conn(px, py)
 
-    # --- 2. Battery + Power Slide Switch + Reset Switch + MOSFET High-Side RGB Power Cutoff ---
-    # Battery JST + Power Switch
-    bx, by = 127.0, 38.1
+    # --- 2. Battery + 2A PPTC Polyfuse + Safe Split Power Path (MCU Switch <= 0.5A; RGB Direct via 4A PMOS!) ---
+    # Battery JST -> F_1 (2A 1206 PPTC) -> BATT_FUSED
+    #   Branch A: BATT_FUSED -> SW_PWR (SS-12D00G3, <=0.5A MCU + charging ONLY!) -> BATT_SW -> SuperMini B+
+    #   Branch B: BATT_FUSED -> Q1 (AO3401A, 4A!) -> LED_VDD (ZERO RGB current through mechanical slide switch!)
+    bx, by = 114.3, 38.1
     place_sym("JST_BATT", f"J_{side}BATT", "JST_PH2_2P", "JST_PH2_2P_Batt", bx, by)
     wire(bx + 5.08, by - 1.27, bx + 10.16, by - 1.27); net_lbl("BATT_RAW", bx + 10.16, by - 1.27)
     wire(bx + 5.08, by + 1.27, bx + 10.16, by + 1.27); net_lbl("GND", bx + 10.16, by + 1.27)
 
-    sx, sy = 157.48, 38.1
+    fx, fy = 139.7, 38.1
+    place_sym("Fuse", f"F_{side}1", "2A_PPTC_1206", "Fuse_1206", fx, fy, "C135342")
+    wire(fx - 5.08, fy, fx - 10.16, fy); net_lbl("BATT_RAW", fx - 10.16, fy, 180)
+    wire(fx + 5.08, fy, fx + 10.16, fy); net_lbl("BATT_FUSED", fx + 10.16, fy)
+
+    sx, sy = 167.64, 38.1
     place_sym("SlideSwitch", f"SW_{side}PWR", "SS-12D00G3", "SlideSwitch_SS12D00G3", sx, sy)
-    wire(sx - 5.08, sy - 2.54, sx - 10.16, sy - 2.54); net_lbl("BATT_RAW", sx - 10.16, sy - 2.54, 180)
+    wire(sx - 5.08, sy - 2.54, sx - 10.16, sy - 2.54); net_lbl("BATT_FUSED", sx - 10.16, sy - 2.54, 180)
     wire(sx + 5.08, sy, sx + 10.16, sy); net_lbl("BATT_SW", sx + 10.16, sy)
     no_conn(sx - 5.08, sy + 2.54)
 
     # Reset Switch
-    rx, ry = 193.04, 38.1
+    rx, ry = 198.12, 38.1
     place_sym("SW_Reset", f"SW_RST_{side}", "TS-1187A", "SW_TS-1187A", rx, ry, "C318884")
     wire(rx - 5.08, ry, rx - 10.16, ry); net_lbl("RST", rx - 10.16, ry, 180)
     wire(rx + 5.08, ry, rx + 10.16, ry); net_lbl("GND", rx + 10.16, ry)
 
-    # Dual-MOSFET High-Side Switch (2N7002 Q2 drives AO3401A Q1; 0 leakage on 4.2V BATT_SW!)
+    # Dual-MOSFET High-Side Switch (2N7002 Q2 drives AO3401A Q1 directly from BATT_FUSED; <1uA leakage when OFF!)
     qx, qy = 142.24, 68.58
     place_sym("MOSFET_N", f"Q_{side}2", "2N7002", "SOT-23", qx, qy, "C8545")
     wire(qx - 6.35, qy, qx - 11.43, qy); net_lbl("RGB_PWR_EN", qx - 11.43, qy, 180)
@@ -566,7 +586,7 @@ def generate_schematic(side: str, keys: List[KeyDef], proj_dir: Path, proj_name:
     p1x, p1y = 182.88, 68.58
     place_sym("MOSFET_P", f"Q_{side}1", "AO3401A", "SOT-23", p1x, p1y, "C15127")
     wire(p1x - 6.35, p1y, p1x - 11.43, p1y); net_lbl("PMOS_G", p1x - 11.43, p1y, 180)
-    wire(p1x + 6.35, p1y - 2.54, p1x + 11.43, p1y - 2.54); net_lbl("BATT_SW", p1x + 11.43, p1y - 2.54)
+    wire(p1x + 6.35, p1y - 2.54, p1x + 11.43, p1y - 2.54); net_lbl("BATT_FUSED", p1x + 11.43, p1y - 2.54)
     wire(p1x + 6.35, p1y + 2.54, p1x + 11.43, p1y + 2.54); net_lbl("LED_VDD", p1x + 11.43, p1y + 2.54)
 
     # Gate Resistors + RGB 330R + Bulk 10uF Caps
@@ -575,7 +595,7 @@ def generate_schematic(side: str, keys: List[KeyDef], proj_dir: Path, proj_name:
     wire(142.24 + 5.08, 83.82, 152.40, 83.82); net_lbl("GND", 152.40, 83.82)
 
     place_sym("R", f"R_{side}2", "10k", "R_0603", 182.88, 83.82, "C25804")
-    wire(182.88 - 5.08, 83.82, 172.72, 83.82); net_lbl("BATT_SW", 172.72, 83.82, 180)
+    wire(182.88 - 5.08, 83.82, 172.72, 83.82); net_lbl("BATT_FUSED", 172.72, 83.82, 180)
     wire(182.88 + 5.08, 83.82, 193.04, 83.82); net_lbl("PMOS_G", 193.04, 83.82)
 
     r_din = f"R_{side}5" if is_left else f"R_{side}3"
@@ -583,10 +603,10 @@ def generate_schematic(side: str, keys: List[KeyDef], proj_dir: Path, proj_name:
     wire(223.52 - 5.08, 68.58, 213.36, 68.58); net_lbl("RGB_DIN", 213.36, 68.58, 180)
     wire(223.52 + 5.08, 68.58, 233.68, 68.58); net_lbl("LED_DATA_0", 233.68, 68.58)
 
-    # Bulk 10uF caps (2 per half)
+    # Bulk 10uF caps (2 per half: BATT_FUSED input bulk + LED_VDD output bulk)
     c_b1, c_b2 = (f"C_{side}21", f"C_{side}22") if is_left else (f"C_{side}27", f"C_{side}28")
     place_sym("C", c_b1, "10uF", "C_0805", 223.52, 83.82, "C15850")
-    wire(223.52 - 5.08, 83.82, 213.36, 83.82); net_lbl("BATT_SW", 213.36, 83.82, 180)
+    wire(223.52 - 5.08, 83.82, 213.36, 83.82); net_lbl("BATT_FUSED", 213.36, 83.82, 180)
     wire(223.52 + 5.08, 83.82, 233.68, 83.82); net_lbl("GND", 233.68, 83.82)
 
     place_sym("C", c_b2, "10uF", "C_0805", 261.62, 83.82, "C15850")
@@ -694,7 +714,7 @@ def generate_pcb(
     ky = lambda y: round(y + OY, 4)
 
     # Build net table
-    net_names = ["", "GND", "VCC", "RST", "BATT_RAW", "BATT_SW", "LED_VDD", "PMOS_G", "SPARE_P102", "SPARE_P107"]
+    net_names = ["", "GND", "VCC", "RST", "BATT_RAW", "BATT_FUSED", "BATT_SW", "LED_VDD", "PMOS_G", "SPARE_P102", "SPARE_P107"]
     for net in pinout.keys():
         if net not in net_names:
             net_names.append(net)
@@ -794,7 +814,8 @@ def generate_pcb(
             # Ensure every embedded graphic/pad gets a globally unique UUID!
             line = re.sub(r'\(uuid "[^"]+"\)', lambda _: f'(uuid "{uid()}")', line)
             if s.startswith('(fp_text reference '):
-                line = f'    (fp_text reference "{esc(ref)}" (at 0 -1.5 0) (layer "{"B" if layer=="B.Cu" else "F"}.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))) (uuid "{uid()}"))'
+                mir = ' (justify mirror)' if layer == "B.Cu" else ''
+                line = f'    (fp_text reference "{esc(ref)}" (at 0 -1.5 0) (layer "{"B" if layer=="B.Cu" else "F"}.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12)){mir}) (uuid "{uid()}"))'
             elif s.startswith('(fp_text value '):
                 line = f'    (fp_text value "{esc(val)}" (at 0 1.5 0) (layer "{"B" if layer=="B.Cu" else "F"}.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))) (uuid "{uid()}"))'
             elif s.startswith('(pad "'):
@@ -827,10 +848,10 @@ def generate_pcb(
         dx, dy = k.cx + 6.60, k.cy + 4.80
         add_fp("D_SOD-123", f"D_{side}{idx}", "1N4148W", dx, dy, 90, "B.Cu",
                {"1": f"ROW{k.row}", "2": sw_d_net}, smt_lcsc="C81598")
-        # Guaranteed DRC-clean local Bottom track from Switch Pin 2 (+3.275, +5.95) -> Diode Anode (+6.60, +3.15)
-        add_track(k.cx + 3.275, k.cy + 5.95, k.cx + 5.20, k.cy + 5.95, 0.25, "B.Cu", sw_d_net)
-        add_track(k.cx + 5.20,  k.cy + 5.95, k.cx + 5.20, k.cy + 3.15, 0.25, "B.Cu", sw_d_net)
-        add_track(k.cx + 5.20,  k.cy + 3.15, dx,          dy - 1.65,   0.25, "B.Cu", sw_d_net)
+        # Guaranteed DRC-clean local Bottom track from Switch Pin 2 (+3.50, +6.00) -> Diode Anode (+6.60, +3.15)
+        add_track(k.cx + 3.50, k.cy + 6.00, k.cx + 5.20, k.cy + 6.00, 0.25, "B.Cu", sw_d_net)
+        add_track(k.cx + 5.20, k.cy + 6.00, k.cx + 5.20, k.cy + 3.15, 0.25, "B.Cu", sw_d_net)
+        add_track(k.cx + 5.20, k.cy + 3.15, dx,          dy - 1.65,   0.25, "B.Cu", sw_d_net)
 
         # North-facing reverse-mount SK6812MINI-E at (0, -4.85) on Bottom
         lx, ly = k.cx, k.cy - 4.85
@@ -875,11 +896,11 @@ def generate_pcb(
             mcu_nets[str(pnum)] = inv_pin[pname]
     add_fp("SuperMini_nRF52840", f"U_{side}1", "SuperMini_nRF52840", mcu.cx, mcu.cy, 0, "F.Cu", mcu_nets)
 
-    # --- 3. Place Power Switch, Reset Switch, Battery Header, MOSFET High-Side Switch & Passives ---
+    # --- 3. Place Power Switch, Reset Switch, Battery Header, 2A PPTC Fuse, MOSFET High-Side Switch & Passives ---
     pwr = side_mods[f"{side}_PWR_SW"]
     rst = side_mods[f"{side}_RST_SW"]
     add_fp("SlideSwitch_SS12D00G3", f"SW_{side}PWR", "SS-12D00G3", pwr.cx, pwr.cy, 0, "F.Cu",
-           {"1": "BATT_RAW", "2": "BATT_SW"})
+           {"1": "BATT_FUSED", "2": "BATT_SW"})
     add_fp("SW_TS-1187A", f"SW_RST_{side}", "TS-1187A", rst.cx, rst.cy, 0, "B.Cu",
            {"1": "RST", "2": "GND"}, smt_lcsc="C318884")
 
@@ -889,23 +910,26 @@ def generate_pcb(
     add_fp("JST_PH2_2P_Batt", f"J_{side}BATT", "JST_PH2_2P", jb_x, jb_y, 0, "B.Cu",
            {"1": "BATT_RAW", "2": "GND"})
 
-    # Dual MOSFET Power Cutoff + Resistors + 10uF Bulk Caps neatly grouped clear of MCU pads (Bottom SMT)
+    # Dual MOSFET Power Cutoff + 2A 1206 PPTC Fuse + Resistors + 10uF Bulk Caps clear of MCU pads (Bottom)
     mx0 = mcu.cx + (18.5 if is_left else -18.5)
     my0 = mcu.cy - 3.0
+    # 2A 1206 PPTC Resettable Fuse (hand-solderable 1206 or optional SMT C135342 — omitted from SMT CPL by default to avoid extra extended fee)
+    add_fp("Fuse_1206", f"F_{side}1", "2A_PPTC_1206", mx0, my0 - 5.0, 0, "B.Cu",
+           {"1": "BATT_RAW", "2": "BATT_FUSED"})
     add_fp("SOT-23", f"Q_{side}1", "AO3401A", mx0, my0, 0, "B.Cu",
-           {"1": "PMOS_G", "2": "BATT_SW", "3": "LED_VDD"}, smt_lcsc="C15127")
+           {"1": "PMOS_G", "2": "BATT_FUSED", "3": "LED_VDD"}, smt_lcsc="C15127")
     add_fp("SOT-23", f"Q_{side}2", "2N7002", mx0, my0 + 5.0, 0, "B.Cu",
            {"1": "RGB_PWR_EN", "2": "GND", "3": "PMOS_G"}, smt_lcsc="C8545")
     add_fp("R_0603", f"R_{side}1", "10k", mx0 - 4.0, my0 + 5.0, 90, "B.Cu",
            {"1": "RGB_PWR_EN", "2": "GND"}, smt_lcsc="C25804")
     add_fp("R_0603", f"R_{side}2", "10k", mx0 - 4.0, my0, 90, "B.Cu",
-           {"1": "BATT_SW", "2": "PMOS_G"}, smt_lcsc="C25804")
+           {"1": "BATT_FUSED", "2": "PMOS_G"}, smt_lcsc="C25804")
     r_din_ref = f"R_{side}5" if is_left else f"R_{side}3"
     add_fp("R_0603", r_din_ref, "330R", mcu.cx - 12.0, mcu.cy - 10.0, 90, "B.Cu",
            {"1": "RGB_DIN", "2": "LED_DATA_0"}, smt_lcsc="C23138")
 
     c_b1, c_b2 = (f"C_{side}21", f"C_{side}22") if is_left else (f"C_{side}27", f"C_{side}28")
-    add_fp("C_0805", c_b1, "10uF", mx0 + 4.5, my0, 90, "B.Cu", {"1": "BATT_SW", "2": "GND"}, smt_lcsc="C15850")
+    add_fp("C_0805", c_b1, "10uF", mx0 + 4.5, my0, 90, "B.Cu", {"1": "BATT_FUSED", "2": "GND"}, smt_lcsc="C15850")
     add_fp("C_0805", c_b2, "10uF", mx0 + 4.5, my0 + 5.0, 90, "B.Cu", {"1": "LED_VDD", "2": "GND"}, smt_lcsc="C15850")
 
     # --- 4. Forehead Peripherals ---
@@ -951,9 +975,9 @@ def generate_pcb(
         pcb_lines.extend([
             f'  (zone (net {net_id["GND"]}) (net_name "GND") (layer "{zlayer}") (uuid "{uid("gnd_" + zlayer)}")',
             '    (hatch edge 0.5)',
-            '    (connect_pads (clearance 0.25))',
+            '    (connect_pads thru_hole_only (clearance 0.22))',
             '    (min_thickness 0.2)',
-            '    (fill (thermal_gap 0.3) (thermal_bridge_width 0.35))',
+            '    (fill yes (thermal_gap 0.22) (thermal_bridge_width 0.25) (island_removal_mode 0))',
             f'    (polygon (pts {poly_pts}))',
             '  )',
         ])

@@ -41,7 +41,7 @@ CASE_Y_MAX = KEY_GRID_H + BEZEL_B       # 121.80 mm  -> Total merged depth = 164
 SEAM_HALF_GAP = 0.25
 
 # Switch & Stabilizer Cutout Specs (1.2mm FR4 plate, Kailh Choc V2 PG1353)
-SWITCH_CUTOUT = 13.90                   # 13.9 x 13.9 mm snug fit for Choc V2 on 1.2mm FR4
+SWITCH_CUTOUT = 14.00                   # 14.0 x 14.0 mm (+ corner relief notches) for Choc V2 (13.95±0.05mm) on 1.2mm FR4
 STAB_2U_OFFSET_X = 11.938               # Standard MX 2U stabilizer stem offset (±11.938 mm)
 # Standard MX plate-mount stabilizer cutout (wire on SOUTH/+Y side to avoid north-facing RGB!)
 STAB_HOUSING_W = 6.75                   # Width of each stabilizer pocket
@@ -118,7 +118,7 @@ class ModuleBox:
     mod_id: str
     label: str
     side: str          # 'L' or 'R'
-    kind: str          # 'oled' | 'roller_slot' | 'roller_enc' | 'roller_sw' | 'ec11' | 'mcu' | 'switch' | 'reset' | 'battery' | 'window'
+    kind: str          # 'oled' | 'roller_slot' | 'roller_enc' | 'roller_sw' | 'ec11' | 'mcu' | 'switch' | 'reset' | 'battery' | 'nameplate'
     cx: float
     cy: float
     w: float
@@ -263,11 +263,11 @@ def build_forehead_modules() -> List[ModuleBox]:
         ),
 
         # --- RIGHT FOREHEAD (x: 133.60 .. 304.80 mm, y: -36.50 .. -2.50 mm) ---
-        # Translucent matte acrylic/resin ambient glow / nameplate window
+        # FORGE-75 Stonewashed Brass Magnetic Nameplate (60.0 x 16.0 x 3.0mm, C2.5 chamfers)
         ModuleBox(
-            "R_WINDOW", "透光铭牌 / 氛围灯窗", "R", "window",
-            cx=180.0, cy=fh_cy, w=60.0, h=20.0,
-            note="Frosted translucent nameplate / subtle RGB status window"
+            "R_NAMEPLATE", "FORGE-75 黄铜铭牌 (60×16)", "R", "nameplate",
+            cx=180.0, cy=fh_cy, w=60.0, h=16.0,
+            note="60x16x3mm stonewashed brass magnetic seesaw nameplate (C2.5 chamfers, rear Ø6.2 magnet)"
         ),
         # Right SuperMini nRF52840 (18.0 x 33.3mm, USB-C flush at top outer edge)
         ModuleBox(
@@ -292,16 +292,17 @@ def build_forehead_modules() -> List[ModuleBox]:
             note="EC11 low-profile encoder + Ø20mm knurled aluminum knob"
         ),
 
-        # --- UNDER-PCB 1000mAh LiPo BATTERY ZONES (304065 / 403565: 65 x 35mm, in lower acrylic cavity) ---
+        # --- UNDER-PCB LiPo BATTERY ZONES (304065: 3x40x65mm ~780mAh, or 305065: 3x50x65mm ~1000mAh) ---
+        # Sits inside 6.0mm deep L2 lower middle cavity (3mm x 2 layers -> 4.15mm net clearance below 1.85mm hotswap sockets!)
         ModuleBox(
-            "L_BATT", "左 1000mAh 锂电池 (下腔)", "L", "battery",
-            cx=62.0, cy=57.0, w=65.0, h=35.0,
-            note="3.7V 1000mAh LiPo (304065 3mm thick) in lower acrylic middle frame cavity"
+            "L_BATT", "左 304065 电池 (780mAh, 65×40×3)", "L", "battery",
+            cx=62.0, cy=57.0, w=66.0, h=42.0,
+            note="3.7V 304065 (3x40x65mm ~780mAh, or 305065 ~1000mAh) in 6.0mm L2 cavity + 0.5mm anti-puncture Poron pad"
         ),
         ModuleBox(
-            "R_BATT", "右 1000mAh 锂电池 (下腔)", "R", "battery",
-            cx=222.0, cy=57.0, w=65.0, h=35.0,
-            note="3.7V 1000mAh LiPo (304065 3mm thick) in lower acrylic middle frame cavity"
+            "R_BATT", "右 304065 电池 (780mAh, 65×40×3)", "R", "battery",
+            cx=222.0, cy=57.0, w=66.0, h=42.0,
+            note="3.7V 304065 (3x40x65mm ~780mAh, or 305065 ~1000mAh) in 6.0mm L2 cavity + 0.5mm anti-puncture Poron pad"
         ),
     ]
 

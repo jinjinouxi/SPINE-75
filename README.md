@@ -25,14 +25,14 @@
 - **额头 30° 倾斜控制台（SLA 3D 打印 + 磨砂黑透全 3mm 亚克力堆叠）**：
   - **左额头**：`1.3"` SH1106 128×64 I2C OLED（Bongo Cat 互动 + 电量/蓝牙/层状态）+ 真鼠标滚轮模组（`11mm` 鼠标编码器 + `Ø24mm` 滚轮 + 中键微动）
   - **右额头**：`EC11` 矮轴编码器（阳极橙铝旋钮）+ **`FORGE-75` 专属黄铜铭牌**（`60 × 16 × 3.0 mm`，`C2.5 × 45°` 机甲切角，钢铁勇士 45° 警戒斜纹 + 得意黑 + `1/1`，按左起右翘翘板磁吸快拆）
-- **高性价比硬件与防漏电电路**：
-  - 双 `SuperMini nRF52840` 主控（左右对称各占 `19/21` GPIO，保留 2 脚富余）
-  - 凯华 1353（Choc V2）热插拔（PCB 中心孔 **`Ø5.05 mm`** + 双侧定位孔）+ 86 颗反贴 `SK6812MINI-E` 上灯位轴灯
-  - `2N7002 + AO3401A` 高边双 MOS 物理断电开关（关灯静态漏电 `< 1 μA`）
-  - 嘉立创单面底贴 SMT 优化（9 种基础库 + 仅 `SK6812MINI-E` 1 种扩展库）
+- **高性价比硬件与安全防漏电供电架构**：
+  - 双 `SuperMini nRF52840` 主控（左右对称各占 `19/21` GPIO，预留 `P1.02/P1.07` 4P 扩展口）
+  - 凯华 1353（Choc V2）热插拔（按 `perigoso` 实测封装校正：中心孔 **`Ø5.05 mm`** + 单侧定位柱孔 **`Ø1.75 mm`**）+ 86 颗反贴 `SK6812MINI-E` 上灯位轴灯
+  - **大电流分流 + 双 MOS 物理断电**：`2.0A 1206` 自恢复保险丝保护电池总口，`SS-12D00G3` 开关只过 `≤ 0.5A` 主控支路，RGB 大电流直走 `AO3401A (4A)` + `2N7002`（关灯/关开关静态漏电 `< 1 μA`）
+  - **全板 2 层已布线并通过 KiCad 10 实测验收**：左右板均 **`ERC 0 错 / DRC 0 错 / 未连接 0`**，已导出独立板 + 5mm 工艺边拼板 Gerber/Drill/SMT BOM/CPL 生产包（9 种基础库 + 仅 `SK6812MINI-E` 1 种扩展库）
 - **ZMK v0.3 固件 + GitHub Actions 自动云编译**：
-  - 原生开启 **ZMK Studio**（网页/桌面端实时改键，`Fn + Esc` 解锁）
-  - 支持 USB-C 有线 + 5 通道蓝牙，蓝牙无操作 2.5 分钟自动灭灯并物理切断 MOS 供电
+  - 原生开启 **ZMK Studio**（网页/桌面端实时改键，`Fn + Esc` 解锁），`zmk-nice-oled` 已锁定验证通过的 commit SHA
+  - 支持 USB-C 有线 + 5 通道蓝牙，蓝牙无操作 2.5 分钟自动灭灯并物理切断 MOS 供电（最大亮度限幅 50% 兼顾续航与电流安全）
 
 ![FORGE-75 Brass Nameplate Vector](hardware/case/nameplate/FORGE75_brass_60x16x3mm.svg)
 
@@ -46,14 +46,18 @@ FORGE-75/
 ├── build.yaml                         # 编译矩阵：左主机(+nice_oled+Studio)、右从机、settings_reset
 ├── config/                            # ZMK 固件配置、88 位键位表与自定义 split75 Shield 定义
 ├── hardware/
-│   ├── kicad/                         # KiCad 10 原理图/PCB 工程（ERC 0 违规 / DRC 0 违规）与 16 独立封装库
+│   ├── kicad/
+│   │   ├── split75_{left,right}/      # KiCad 10 满布线原理图/PCB（ERC 0 / DRC 0 / 未连接 0）
+│   │   ├── split75_panel/             # 带 5mm SMT 工艺边与邮票孔的左右合并拼板工程
+│   │   ├── production/                # 嘉立创直接下单包：Gerber ZIP + Excellon 钻孔 + SMT BOM/CPL
+│   │   └── Split75.pretty/            # 17 个自包含独立封装库（含校正后的 Choc V2 单定位柱封装）
 │   └── case/
-│       ├── plate_{left,right}_1.2mm.dxf       # 1.2mm FR4 定位板（13.9mm 轴孔 + 南走线 2U 卫星轴）
+│       ├── plate_{left,right}_1.2mm.dxf       # 1.2mm FR4 定位板（14.0mm 带逃刀轴孔 + 南走线 2U 卫星轴）
 │       ├── foam_poron_2mm.dxf                 # 2.0mm Poron 夹心消音棉激光切割 DXF
-│       ├── acrylic/                           # 全 3mm 磨砂黑透亚克力堆叠 DXF（自带 C3.0 斜切与防断微连筋）
-│       ├── 3d_print/                          # 左右 30° SLA 3D 打印额头罩水密 STL（含中缝防错位定位销）
+│       ├── acrylic/                           # 全 3mm 磨砂黑透 6 层亚克力 DXF（6mm 防穿刺电池腔 + 0.8mm 防断连筋）
+│       ├── 3d_print/                          # 左右 30° SLA 额头罩水密 STL（防错位定位销 + 14.5×9.5mm USB-C 门洞）
 │       └── nameplate/                         # FORGE-75 黄铜铭牌加工 DXF / SVG / 3D STL（含背面 Ø6.2 磁铁槽）
-├── bom/                               # 嘉立创 SMT BOM/CPL 预表、淘宝手焊/五金采购清单与总预算
+├── bom/                               # 嘉立创 SMT BOM/最终 CPL、淘宝手焊/五金采购清单与统一预算
 ├── docs/                              # 全套设计总账、坐标审计报告、引脚说明、ZMK 手册与外观渲染图（images/）
 ├── ergogen/                           # Ergogen v4.3 声明式键位配置
 └── scripts/                           # 全套单一数据源 Python 参数化生成与校验脚本

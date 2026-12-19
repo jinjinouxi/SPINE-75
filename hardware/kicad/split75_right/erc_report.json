@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-19T22:36:31",
+    "date": "2026-12-20T00:49:10",
     "ignored_checks": [
         {
             "description": "Global label only appears once in the schematic",
@@ -21,14 +21,2836 @@
         }
     ],
     "included_severities": [
-        "error"
+        "error",
+        "warning"
     ],
     "kicad_version": "10.0.9",
     "sheets": [
         {
             "path": "/",
-            "uuid_path": "/8d067d1c-b2a7-5864-bcfe-2b253a8fe722",
-            "violations": []
+            "uuid_path": "/0a42d177-3916-5d5f-9590-be129f7e864a",
+            "violations": [
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R1 [SW_Key]",
+                            "pos": {
+                                "x": 43.18,
+                                "y": 114.3
+                            },
+                            "uuid": "20a6c0f2-1856-544c-88f1-5d7788258e49"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R10 [SW_Key]",
+                            "pos": {
+                                "x": 43.18,
+                                "y": 137.16
+                            },
+                            "uuid": "1cea501c-54ed-5bd0-8eaf-f685688f1562"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R18 [SW_Key]",
+                            "pos": {
+                                "x": 43.18,
+                                "y": 160.02
+                            },
+                            "uuid": "40f7cf61-596b-51ca-9506-cffe658d9ec2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R27 [SW_Key]",
+                            "pos": {
+                                "x": 43.18,
+                                "y": 182.88
+                            },
+                            "uuid": "03019d49-e12b-5fa3-90d3-70fc07b78729"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R35 [SW_Key]",
+                            "pos": {
+                                "x": 43.18,
+                                "y": 205.74
+                            },
+                            "uuid": "66cb64a1-ea9a-5bab-ac1a-3033698bef25"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R43 [SW_Key]",
+                            "pos": {
+                                "x": 43.18,
+                                "y": 228.6
+                            },
+                            "uuid": "1deeef3f-a730-5c13-9dba-272346545d13"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R1 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 43.18,
+                                "y": 264.16
+                            },
+                            "uuid": "0406f9dd-9223-5b75-a18e-0bf84c37800a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R11 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 43.18,
+                                "y": 287.02
+                            },
+                            "uuid": "2bd6f2f5-6141-5adf-bd1e-21ee86368ba8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R21 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 43.18,
+                                "y": 309.88
+                            },
+                            "uuid": "350087e7-16cc-5a24-ab1f-46618f9ac719"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R31 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 43.18,
+                                "y": 332.74
+                            },
+                            "uuid": "db4e637c-9741-55f9-93f4-f72ecbcd4686"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R41 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 43.18,
+                                "y": 355.6
+                            },
+                            "uuid": "18776e6a-8566-5dbb-a601-bd66edd5c738"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 U_R1 [SuperMini_nRF52840]",
+                            "pos": {
+                                "x": 55.88,
+                                "y": 63.5
+                            },
+                            "uuid": "fac35338-24fa-5751-b7e4-5330f2656bb4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R1 [D_1N4148W]",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 114.3
+                            },
+                            "uuid": "f7eb4db7-e146-593c-9779-4d972f0a71b7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R10 [D_1N4148W]",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 137.16
+                            },
+                            "uuid": "3e7680ce-6ca6-53fb-ae24-0893afdb3490"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R18 [D_1N4148W]",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 160.02
+                            },
+                            "uuid": "e648d21b-00e2-54dc-8815-9287935de8c0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R27 [D_1N4148W]",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 182.88
+                            },
+                            "uuid": "2297e588-569c-5076-9d63-ecbc8a01c518"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R35 [D_1N4148W]",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 205.74
+                            },
+                            "uuid": "ff0355c3-163e-5c51-ab45-6028a3df507d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R43 [D_1N4148W]",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 228.6
+                            },
+                            "uuid": "a40f9b4e-30e0-513d-8942-afa0fa2b4886"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R2 [SW_Key]",
+                            "pos": {
+                                "x": 86.36,
+                                "y": 114.3
+                            },
+                            "uuid": "59535944-804a-5aa7-b35c-bd4bd6b18924"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R11 [SW_Key]",
+                            "pos": {
+                                "x": 86.36,
+                                "y": 137.16
+                            },
+                            "uuid": "277dd6a3-e23d-5477-b8aa-d633b2ca14c1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R19 [SW_Key]",
+                            "pos": {
+                                "x": 86.36,
+                                "y": 160.02
+                            },
+                            "uuid": "9bcce44f-81ab-5b7c-82e6-8dbd76160c88"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R28 [SW_Key]",
+                            "pos": {
+                                "x": 86.36,
+                                "y": 182.88
+                            },
+                            "uuid": "685158c7-0f08-54ac-80b6-1d77a60bdd8e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R36 [SW_Key]",
+                            "pos": {
+                                "x": 86.36,
+                                "y": 205.74
+                            },
+                            "uuid": "c2cef910-0abc-5cd0-8771-b402f02d9212"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R44 [SW_Key]",
+                            "pos": {
+                                "x": 86.36,
+                                "y": 228.6
+                            },
+                            "uuid": "faf6fea2-c77b-54c3-a2fd-e5d0162b7da4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R2 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 86.36,
+                                "y": 264.16
+                            },
+                            "uuid": "9775421d-e5a7-5ead-b11b-7e4e01589678"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R12 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 86.36,
+                                "y": 287.02
+                            },
+                            "uuid": "ec5a7478-166d-5fde-a258-38718a2e0032"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R22 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 86.36,
+                                "y": 309.88
+                            },
+                            "uuid": "55c898ca-6cf4-5e44-9d83-ff14811aa1d7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R32 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 86.36,
+                                "y": 332.74
+                            },
+                            "uuid": "12c4ffb1-2953-5ba6-a21f-93abc6b2472b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R42 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 86.36,
+                                "y": 355.6
+                            },
+                            "uuid": "da3c7469-5f2c-5149-a315-9c32a2d47bf9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R2 [D_1N4148W]",
+                            "pos": {
+                                "x": 104.14,
+                                "y": 114.3
+                            },
+                            "uuid": "9914bb67-b479-5b5b-9c27-78fa43137169"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R11 [D_1N4148W]",
+                            "pos": {
+                                "x": 104.14,
+                                "y": 137.16
+                            },
+                            "uuid": "058e1a50-ef07-5fe6-b43e-d6b486632857"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R19 [D_1N4148W]",
+                            "pos": {
+                                "x": 104.14,
+                                "y": 160.02
+                            },
+                            "uuid": "28b8bd9a-bc62-5bbe-852b-2ab0c1fdbe42"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R28 [D_1N4148W]",
+                            "pos": {
+                                "x": 104.14,
+                                "y": 182.88
+                            },
+                            "uuid": "20c61389-e08c-5cf2-bef3-e1bfb86bc548"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R36 [D_1N4148W]",
+                            "pos": {
+                                "x": 104.14,
+                                "y": 205.74
+                            },
+                            "uuid": "779345fc-165b-5720-bcb3-e52312d87496"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R44 [D_1N4148W]",
+                            "pos": {
+                                "x": 104.14,
+                                "y": 228.6
+                            },
+                            "uuid": "33627755-fa9d-52c2-8d02-2b75cdac866a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 J_RBATT [JST_BATT]",
+                            "pos": {
+                                "x": 114.3,
+                                "y": 38.1
+                            },
+                            "uuid": "3cd5ff2b-92e1-5f13-992f-88ad6755e29c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R3 [SW_Key]",
+                            "pos": {
+                                "x": 129.54,
+                                "y": 114.3
+                            },
+                            "uuid": "69f24243-ab5c-577d-b7d0-d552eff76da8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R12 [SW_Key]",
+                            "pos": {
+                                "x": 129.54,
+                                "y": 137.16
+                            },
+                            "uuid": "4a1b473b-00ca-5fe7-b36f-625a124ad398"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R20 [SW_Key]",
+                            "pos": {
+                                "x": 129.54,
+                                "y": 160.02
+                            },
+                            "uuid": "98722534-e468-58c8-921a-69a8fcbf2039"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R29 [SW_Key]",
+                            "pos": {
+                                "x": 129.54,
+                                "y": 182.88
+                            },
+                            "uuid": "4e8dd8a3-4d70-5bd2-8d6b-d1632a8b5076"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R37 [SW_Key]",
+                            "pos": {
+                                "x": 129.54,
+                                "y": 205.74
+                            },
+                            "uuid": "f9c306fe-18ac-581c-9534-6b287fe59aca"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R45 [SW_Key]",
+                            "pos": {
+                                "x": 129.54,
+                                "y": 228.6
+                            },
+                            "uuid": "50bfa4e6-26df-50de-ac8f-0ec1136106bf"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R3 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 129.54,
+                                "y": 264.16
+                            },
+                            "uuid": "d7e47626-aa21-51cd-a541-5a909c04ed4c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R13 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 129.54,
+                                "y": 287.02
+                            },
+                            "uuid": "fa217cf9-7f30-5d55-9d36-4697911816c1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R23 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 129.54,
+                                "y": 309.88
+                            },
+                            "uuid": "f3e31b82-c559-5aea-bf0e-b5120655d501"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R33 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 129.54,
+                                "y": 332.74
+                            },
+                            "uuid": "36c73d87-daa3-586d-aef4-1452a5790d9c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R43 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 129.54,
+                                "y": 355.6
+                            },
+                            "uuid": "5a128959-0f1e-50bf-ac5a-829a667b304f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 F_R1 [Fuse]",
+                            "pos": {
+                                "x": 139.7,
+                                "y": 38.1
+                            },
+                            "uuid": "eaaeb2b6-c4dd-581b-a645-58568b7ab45c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 Q_R2 [MOSFET_N]",
+                            "pos": {
+                                "x": 142.24,
+                                "y": 68.58
+                            },
+                            "uuid": "2dd9f81a-ea1a-56d5-94c5-1ee315046b2d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 R_R1 [R]",
+                            "pos": {
+                                "x": 142.24,
+                                "y": 83.82
+                            },
+                            "uuid": "b4663234-4c0c-54e0-ae95-9b0c590a797b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R3 [D_1N4148W]",
+                            "pos": {
+                                "x": 147.32,
+                                "y": 114.3
+                            },
+                            "uuid": "7bb9763d-20b6-5d1c-a025-a7fa612f98ca"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R12 [D_1N4148W]",
+                            "pos": {
+                                "x": 147.32,
+                                "y": 137.16
+                            },
+                            "uuid": "f929fba7-e150-5a4a-b9db-ea389bf9ee33"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R20 [D_1N4148W]",
+                            "pos": {
+                                "x": 147.32,
+                                "y": 160.02
+                            },
+                            "uuid": "f7639547-9a17-5583-9c41-97b8b1ec6f05"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R29 [D_1N4148W]",
+                            "pos": {
+                                "x": 147.32,
+                                "y": 182.88
+                            },
+                            "uuid": "5c975926-d4d2-5f00-8621-a13015ebd6c5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R37 [D_1N4148W]",
+                            "pos": {
+                                "x": 147.32,
+                                "y": 205.74
+                            },
+                            "uuid": "2b84c2af-539a-5bd5-a275-5a90cefec7e8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R45 [D_1N4148W]",
+                            "pos": {
+                                "x": 147.32,
+                                "y": 228.6
+                            },
+                            "uuid": "158c7ca0-14e0-52b9-a26e-a39512eaf8d0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_RPWR [SlideSwitch]",
+                            "pos": {
+                                "x": 167.64,
+                                "y": 38.1
+                            },
+                            "uuid": "31e94061-6fb5-5a04-8d85-53197b9198f7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R4 [SW_Key]",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 114.3
+                            },
+                            "uuid": "3905790b-894f-5d54-a4d9-e1dd3b48cc65"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R13 [SW_Key]",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 137.16
+                            },
+                            "uuid": "277fe7a2-5956-56bf-a960-f0b4cc3b2332"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R21 [SW_Key]",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 160.02
+                            },
+                            "uuid": "1ce11e9e-03d4-5197-bacd-ca89c52f2065"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R30 [SW_Key]",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 182.88
+                            },
+                            "uuid": "09505d04-cd88-5a81-aab3-79dc765f60b4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R38 [SW_Key]",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 205.74
+                            },
+                            "uuid": "c470fffa-46ce-5b04-86f1-d1a64451c427"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R46 [SW_Key]",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 228.6
+                            },
+                            "uuid": "e47e5b26-7121-51f2-bb1d-1fb3c71ffe80"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R4 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 264.16
+                            },
+                            "uuid": "9d0ef15b-179e-52c5-9d9d-ecfdc8a6216d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R14 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 287.02
+                            },
+                            "uuid": "f6545c78-38c7-5100-924f-5e82cceafa32"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R24 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 309.88
+                            },
+                            "uuid": "f2196351-719c-574a-b800-7c16322c2a5b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R34 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 332.74
+                            },
+                            "uuid": "120b4845-038c-5648-97cc-bcb3d029b065"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R44 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 355.6
+                            },
+                            "uuid": "b2f52f65-2254-5813-baf1-b3091c478899"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 Q_R1 [MOSFET_P]",
+                            "pos": {
+                                "x": 182.88,
+                                "y": 68.58
+                            },
+                            "uuid": "fd1cb4f0-cee1-5111-8e4d-39e7879a4d2c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 R_R2 [R]",
+                            "pos": {
+                                "x": 182.88,
+                                "y": 83.82
+                            },
+                            "uuid": "88a7dbbf-3ee3-5dbf-9041-6412254c1eab"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R4 [D_1N4148W]",
+                            "pos": {
+                                "x": 190.5,
+                                "y": 114.3
+                            },
+                            "uuid": "d401cc63-169b-57e7-a59d-d9fe04477a85"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R13 [D_1N4148W]",
+                            "pos": {
+                                "x": 190.5,
+                                "y": 137.16
+                            },
+                            "uuid": "de5e906e-80cc-523a-b7d9-03c4d1eddb69"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R21 [D_1N4148W]",
+                            "pos": {
+                                "x": 190.5,
+                                "y": 160.02
+                            },
+                            "uuid": "9253feff-f140-5f19-9af3-797b0749c84b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R30 [D_1N4148W]",
+                            "pos": {
+                                "x": 190.5,
+                                "y": 182.88
+                            },
+                            "uuid": "9f2a4e82-66d6-55d6-91b7-a6d8925a00ed"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R38 [D_1N4148W]",
+                            "pos": {
+                                "x": 190.5,
+                                "y": 205.74
+                            },
+                            "uuid": "40534b46-a28c-5d38-82b3-111435049f49"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R46 [D_1N4148W]",
+                            "pos": {
+                                "x": 190.5,
+                                "y": 228.6
+                            },
+                            "uuid": "1f955aab-0c17-54ef-90c9-ae16a935a50b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_RST_R [SW_Reset]",
+                            "pos": {
+                                "x": 198.12,
+                                "y": 38.1
+                            },
+                            "uuid": "175ff673-3f6d-5e60-a4f5-6c2a6ccd403f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R5 [SW_Key]",
+                            "pos": {
+                                "x": 215.9,
+                                "y": 114.3
+                            },
+                            "uuid": "f00be78b-842a-5606-860f-907a8b6db835"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R14 [SW_Key]",
+                            "pos": {
+                                "x": 215.9,
+                                "y": 137.16
+                            },
+                            "uuid": "6fd05406-135c-5acf-b239-54659390bc4a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R22 [SW_Key]",
+                            "pos": {
+                                "x": 215.9,
+                                "y": 160.02
+                            },
+                            "uuid": "43091f3c-4e92-5cb6-8171-1a94b0876ff2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R31 [SW_Key]",
+                            "pos": {
+                                "x": 215.9,
+                                "y": 182.88
+                            },
+                            "uuid": "a364b7c5-d590-5b98-b0e7-bb72701fd1c0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R39 [SW_Key]",
+                            "pos": {
+                                "x": 215.9,
+                                "y": 205.74
+                            },
+                            "uuid": "a8870888-8695-5f99-9cd6-2d6140f30cc6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R47 [SW_Key]",
+                            "pos": {
+                                "x": 215.9,
+                                "y": 228.6
+                            },
+                            "uuid": "928e07d5-2186-508a-8a2a-0d91a16e29a1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R5 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 215.9,
+                                "y": 264.16
+                            },
+                            "uuid": "2b1a737a-abea-5d87-8c75-ebecc7042f4b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R15 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 215.9,
+                                "y": 287.02
+                            },
+                            "uuid": "4fd0b897-f909-5fe9-a890-ec8c8a02cf12"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R25 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 215.9,
+                                "y": 309.88
+                            },
+                            "uuid": "29440aad-820b-5e7f-9ecd-1f3b37028ec0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R35 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 215.9,
+                                "y": 332.74
+                            },
+                            "uuid": "34484fc8-c32f-5668-bf71-f61c9a4bd8a4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R45 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 215.9,
+                                "y": 355.6
+                            },
+                            "uuid": "bda60915-b880-5eac-bba1-83f403ef8cde"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 R_R3 [R]",
+                            "pos": {
+                                "x": 223.52,
+                                "y": 68.58
+                            },
+                            "uuid": "6c412951-bfc0-52a1-a410-9bd8cc12b704"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R27 [C]",
+                            "pos": {
+                                "x": 223.52,
+                                "y": 83.82
+                            },
+                            "uuid": "7a22a7a0-3a84-5aa7-aec8-7874e3b3c826"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R5 [D_1N4148W]",
+                            "pos": {
+                                "x": 233.68,
+                                "y": 114.3
+                            },
+                            "uuid": "c83da00d-3da6-5072-a8fe-ebe5913e1830"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R14 [D_1N4148W]",
+                            "pos": {
+                                "x": 233.68,
+                                "y": 137.16
+                            },
+                            "uuid": "7713c1c4-4f9d-5383-baef-8281046433bd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R22 [D_1N4148W]",
+                            "pos": {
+                                "x": 233.68,
+                                "y": 160.02
+                            },
+                            "uuid": "3423c0f2-3b3d-5c4e-8618-575a4b30f6aa"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R31 [D_1N4148W]",
+                            "pos": {
+                                "x": 233.68,
+                                "y": 182.88
+                            },
+                            "uuid": "751f1589-b371-5ffb-8790-87a38e338b05"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R39 [D_1N4148W]",
+                            "pos": {
+                                "x": 233.68,
+                                "y": 205.74
+                            },
+                            "uuid": "53d8c53c-31ce-53c3-9ab7-97ef37c1b1c9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R47 [D_1N4148W]",
+                            "pos": {
+                                "x": 233.68,
+                                "y": 228.6
+                            },
+                            "uuid": "766ddc90-479d-5c78-b39f-ebdb61ac6259"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R6 [SW_Key]",
+                            "pos": {
+                                "x": 259.08,
+                                "y": 114.3
+                            },
+                            "uuid": "5f5896f2-fc9f-5ed3-8de4-47182979dacb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R15 [SW_Key]",
+                            "pos": {
+                                "x": 259.08,
+                                "y": 137.16
+                            },
+                            "uuid": "8b891116-3111-5676-b32b-b4f1edaab04f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R23 [SW_Key]",
+                            "pos": {
+                                "x": 259.08,
+                                "y": 160.02
+                            },
+                            "uuid": "df1a7280-48bb-503d-aec1-12192e3ce82c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R32 [SW_Key]",
+                            "pos": {
+                                "x": 259.08,
+                                "y": 182.88
+                            },
+                            "uuid": "9589dd1a-7361-508d-8fb1-59e061d7ea8f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R40 [SW_Key]",
+                            "pos": {
+                                "x": 259.08,
+                                "y": 205.74
+                            },
+                            "uuid": "00239dd2-7d1d-581d-9fb9-ac77e0e4874e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R48 [SW_Key]",
+                            "pos": {
+                                "x": 259.08,
+                                "y": 228.6
+                            },
+                            "uuid": "fe74013c-e578-560f-bb51-a032bbe0256e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R6 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 259.08,
+                                "y": 264.16
+                            },
+                            "uuid": "3044c026-e2b2-5ca8-9995-7bb42b823ad4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R16 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 259.08,
+                                "y": 287.02
+                            },
+                            "uuid": "f70806c4-1c23-5117-8c2a-acc5d266804b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R26 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 259.08,
+                                "y": 309.88
+                            },
+                            "uuid": "ce9a1ed0-65f9-521f-88e6-a7128cbfdd8a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R36 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 259.08,
+                                "y": 332.74
+                            },
+                            "uuid": "8bbbf861-a51a-5e9e-8aa0-c30a91b86ba7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R46 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 259.08,
+                                "y": 355.6
+                            },
+                            "uuid": "9295f139-40bd-5dee-9f59-f5b0457f7c6d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R28 [C]",
+                            "pos": {
+                                "x": 261.62,
+                                "y": 83.82
+                            },
+                            "uuid": "20b3db4a-3935-5540-8b34-ccdcb8fcab8e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R6 [D_1N4148W]",
+                            "pos": {
+                                "x": 276.86,
+                                "y": 114.3
+                            },
+                            "uuid": "3eefbd47-bb9e-52c8-b01d-f78adb3aec5b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R15 [D_1N4148W]",
+                            "pos": {
+                                "x": 276.86,
+                                "y": 137.16
+                            },
+                            "uuid": "cc5670d0-e19a-572a-b17b-54a99b0b09d3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R23 [D_1N4148W]",
+                            "pos": {
+                                "x": 276.86,
+                                "y": 160.02
+                            },
+                            "uuid": "11352eb3-e6cb-51a5-bc72-a1766c835a9f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R32 [D_1N4148W]",
+                            "pos": {
+                                "x": 276.86,
+                                "y": 182.88
+                            },
+                            "uuid": "03688fa3-1d92-5f98-af45-27ab1391f114"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R40 [D_1N4148W]",
+                            "pos": {
+                                "x": 276.86,
+                                "y": 205.74
+                            },
+                            "uuid": "0645697d-7cdc-5d7c-b8f5-63eff77e4929"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R48 [D_1N4148W]",
+                            "pos": {
+                                "x": 276.86,
+                                "y": 228.6
+                            },
+                            "uuid": "36121d36-c61d-5e8f-bf7d-d440d52653cc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 ENC_R1 [EC11_Encoder]",
+                            "pos": {
+                                "x": 289.56,
+                                "y": 43.18
+                            },
+                            "uuid": "5684ed00-9edd-5e77-af5e-a39db25352dd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R7 [SW_Key]",
+                            "pos": {
+                                "x": 302.26,
+                                "y": 114.3
+                            },
+                            "uuid": "78f5c749-cf32-5d45-bfce-5524c25be12b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R16 [SW_Key]",
+                            "pos": {
+                                "x": 302.26,
+                                "y": 137.16
+                            },
+                            "uuid": "b501054f-ba51-53f6-8ad2-133046fc263d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R24 [SW_Key]",
+                            "pos": {
+                                "x": 302.26,
+                                "y": 160.02
+                            },
+                            "uuid": "5f3727d5-c9c0-5298-a3b6-0bd70237cbfd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R33 [SW_Key]",
+                            "pos": {
+                                "x": 302.26,
+                                "y": 182.88
+                            },
+                            "uuid": "1c34a386-b92b-5803-bec4-1f325499c3cd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R41 [SW_Key]",
+                            "pos": {
+                                "x": 302.26,
+                                "y": 205.74
+                            },
+                            "uuid": "f7fe0f44-cc55-51a3-8e90-2f0a806fa078"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R49 [SW_Key]",
+                            "pos": {
+                                "x": 302.26,
+                                "y": 228.6
+                            },
+                            "uuid": "120f63e8-db08-572b-96d4-c2aa194c212b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R7 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 302.26,
+                                "y": 264.16
+                            },
+                            "uuid": "be60d514-4c26-5767-8c28-a2040b0da7a9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R17 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 302.26,
+                                "y": 287.02
+                            },
+                            "uuid": "7634f387-9737-599d-b37e-2d5bdb01a7d9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R27 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 302.26,
+                                "y": 309.88
+                            },
+                            "uuid": "5288f2e2-ed07-50b3-8d9c-046528408539"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R37 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 302.26,
+                                "y": 332.74
+                            },
+                            "uuid": "ec94c34f-ecca-54a1-a18a-507f3539e2eb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R47 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 302.26,
+                                "y": 355.6
+                            },
+                            "uuid": "1b781e9f-f912-51f5-afb3-0a2e5d32f04c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R50 [D_1N4148W]",
+                            "pos": {
+                                "x": 307.34,
+                                "y": 45.72
+                            },
+                            "uuid": "edd43435-5e4f-559a-acc1-050524c7099e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R7 [D_1N4148W]",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 114.3
+                            },
+                            "uuid": "0b311054-fc3f-5619-8e3a-5ac18ace5a86"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R16 [D_1N4148W]",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 137.16
+                            },
+                            "uuid": "6a35abfc-355c-598f-bc27-7f73c04e6312"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R24 [D_1N4148W]",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 160.02
+                            },
+                            "uuid": "b5c2855f-c4d7-561a-9eee-f2575a90e1b8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R33 [D_1N4148W]",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 182.88
+                            },
+                            "uuid": "aaba16ba-1597-5f9c-ad41-c8e7effddfab"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R41 [D_1N4148W]",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 205.74
+                            },
+                            "uuid": "5ccf3bf3-039b-5c83-b42a-9e87474ff109"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R49 [D_1N4148W]",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 228.6
+                            },
+                            "uuid": "d669bb6f-be4a-5569-801e-31f6b9ea58a7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R8 [SW_Key]",
+                            "pos": {
+                                "x": 345.44,
+                                "y": 114.3
+                            },
+                            "uuid": "98a85ab4-075d-5279-99f6-fef57bb8fac2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R17 [SW_Key]",
+                            "pos": {
+                                "x": 345.44,
+                                "y": 137.16
+                            },
+                            "uuid": "34feefb8-7ca1-5497-a865-e033dbcd33d4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R25 [SW_Key]",
+                            "pos": {
+                                "x": 345.44,
+                                "y": 160.02
+                            },
+                            "uuid": "ad216767-0b53-5631-9516-959e708bb1b7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R34 [SW_Key]",
+                            "pos": {
+                                "x": 345.44,
+                                "y": 182.88
+                            },
+                            "uuid": "11666fe4-0dda-5acb-95ba-471ff16d2e21"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R42 [SW_Key]",
+                            "pos": {
+                                "x": 345.44,
+                                "y": 205.74
+                            },
+                            "uuid": "ee645110-763c-5f38-ae3a-84b8abf42b49"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R8 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 345.44,
+                                "y": 264.16
+                            },
+                            "uuid": "7e9ca361-2b0f-5878-b13b-f149c23bd55b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R18 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 345.44,
+                                "y": 287.02
+                            },
+                            "uuid": "807074ff-478c-5476-88ee-e54ce393eda9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R28 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 345.44,
+                                "y": 309.88
+                            },
+                            "uuid": "4dc30863-ee29-539a-a338-9824911d025c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R38 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 345.44,
+                                "y": 332.74
+                            },
+                            "uuid": "ce16c38b-a8a0-50e8-9644-9f4f2f0dcc0e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R48 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 345.44,
+                                "y": 355.6
+                            },
+                            "uuid": "55d613a4-bf22-5679-8eb9-7175a263a0ca"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 J_REXT [OLED_4Pin]",
+                            "pos": {
+                                "x": 353.06,
+                                "y": 83.82
+                            },
+                            "uuid": "ed918217-2d18-56ac-b330-a0a4ae1aaf5a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R8 [D_1N4148W]",
+                            "pos": {
+                                "x": 363.22,
+                                "y": 114.3
+                            },
+                            "uuid": "84d784af-dce4-52cd-81c6-137735e780f4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R17 [D_1N4148W]",
+                            "pos": {
+                                "x": 363.22,
+                                "y": 137.16
+                            },
+                            "uuid": "0a37c91e-64f1-5a01-9798-8afb16427cb2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R25 [D_1N4148W]",
+                            "pos": {
+                                "x": 363.22,
+                                "y": 160.02
+                            },
+                            "uuid": "d04cbf59-97cf-5029-bfd5-fc375b78ba5c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R34 [D_1N4148W]",
+                            "pos": {
+                                "x": 363.22,
+                                "y": 182.88
+                            },
+                            "uuid": "188f365c-c750-500e-917b-7f90d62cf0fb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R42 [D_1N4148W]",
+                            "pos": {
+                                "x": 363.22,
+                                "y": 205.74
+                            },
+                            "uuid": "6898cd5b-0fc9-51a9-8f09-d0605875355c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R9 [SW_Key]",
+                            "pos": {
+                                "x": 388.62,
+                                "y": 114.3
+                            },
+                            "uuid": "e1b6a672-83d9-5b8c-9ae6-3a92dff05bb2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 SW_R26 [SW_Key]",
+                            "pos": {
+                                "x": 388.62,
+                                "y": 160.02
+                            },
+                            "uuid": "62861f94-6644-5341-8c05-980e87e74f58"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R9 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 388.62,
+                                "y": 264.16
+                            },
+                            "uuid": "99439cf5-195e-5352-a41d-e8476f2fc7d4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R19 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 388.62,
+                                "y": 287.02
+                            },
+                            "uuid": "3d24fb87-cdd6-5c03-996e-e6dc33fa2deb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R29 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 388.62,
+                                "y": 309.88
+                            },
+                            "uuid": "d075f48c-1bf4-5905-8cf9-75c3625fc66e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R39 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 388.62,
+                                "y": 332.74
+                            },
+                            "uuid": "4b6c0222-f995-5cec-8ce9-ac715c29d484"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R49 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 388.62,
+                                "y": 355.6
+                            },
+                            "uuid": "3e80da97-0535-5d2e-b49b-d315cccfd112"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R9 [D_1N4148W]",
+                            "pos": {
+                                "x": 406.4,
+                                "y": 114.3
+                            },
+                            "uuid": "4c744ce3-5ad2-5489-b927-4c269881c559"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 D_R26 [D_1N4148W]",
+                            "pos": {
+                                "x": 406.4,
+                                "y": 160.02
+                            },
+                            "uuid": "c846aae9-73e6-538d-900e-1bffa8fe0990"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R10 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 431.8,
+                                "y": 264.16
+                            },
+                            "uuid": "f358bf16-fac3-57e7-b2c8-c66439de12a2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R20 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 431.8,
+                                "y": 287.02
+                            },
+                            "uuid": "c2654f6d-85ba-5510-82e6-8b70aa505c5d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R30 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 431.8,
+                                "y": 309.88
+                            },
+                            "uuid": "f186e9f1-9120-555f-908d-a575d38fbbec"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 LED_R40 [SK6812MINI-E]",
+                            "pos": {
+                                "x": 431.8,
+                                "y": 332.74
+                            },
+                            "uuid": "b63af530-4a48-59a3-8ddd-f15df0a7a850"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R1 [C]",
+                            "pos": {
+                                "x": 472.44,
+                                "y": 114.3
+                            },
+                            "uuid": "87e386d6-8add-5c24-ac27-75cda6308345"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R4 [C]",
+                            "pos": {
+                                "x": 472.44,
+                                "y": 129.54
+                            },
+                            "uuid": "b890d843-f52d-5d3a-88a8-afe04bb758b0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R7 [C]",
+                            "pos": {
+                                "x": 472.44,
+                                "y": 144.78
+                            },
+                            "uuid": "b1303dfc-4f62-500f-bedd-82337f3c7f01"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R10 [C]",
+                            "pos": {
+                                "x": 472.44,
+                                "y": 160.02
+                            },
+                            "uuid": "39287d53-4ebf-5e29-87d2-01bc4240745f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R13 [C]",
+                            "pos": {
+                                "x": 472.44,
+                                "y": 175.26
+                            },
+                            "uuid": "6b1b2a6b-67f4-53b6-86fa-04c542d4ff6f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R16 [C]",
+                            "pos": {
+                                "x": 472.44,
+                                "y": 190.5
+                            },
+                            "uuid": "9ba2672b-74ec-52a0-adfb-3890aff34df9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R19 [C]",
+                            "pos": {
+                                "x": 472.44,
+                                "y": 205.74
+                            },
+                            "uuid": "1852dd8a-11af-5dc1-99eb-db6f9be01c9c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R22 [C]",
+                            "pos": {
+                                "x": 472.44,
+                                "y": 220.98
+                            },
+                            "uuid": "061faa04-7e77-5e22-88fd-ece74b777814"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R25 [C]",
+                            "pos": {
+                                "x": 472.44,
+                                "y": 236.22
+                            },
+                            "uuid": "e5f799ee-6a80-506d-88fa-36de9bebe9c2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R2 [C]",
+                            "pos": {
+                                "x": 508.0,
+                                "y": 114.3
+                            },
+                            "uuid": "25885748-6150-5556-8dbe-4e28d7fcb3f8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R5 [C]",
+                            "pos": {
+                                "x": 508.0,
+                                "y": 129.54
+                            },
+                            "uuid": "c25b4ac9-868d-535c-9b41-66613041badf"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R8 [C]",
+                            "pos": {
+                                "x": 508.0,
+                                "y": 144.78
+                            },
+                            "uuid": "9bfdab23-4095-59ba-9cc8-a7b5cd5d05ff"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R11 [C]",
+                            "pos": {
+                                "x": 508.0,
+                                "y": 160.02
+                            },
+                            "uuid": "69adb0a5-0204-5379-9de6-673c2a5ac0ba"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R14 [C]",
+                            "pos": {
+                                "x": 508.0,
+                                "y": 175.26
+                            },
+                            "uuid": "a862c8dc-45ca-57c8-bc83-c4523d68d47c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R17 [C]",
+                            "pos": {
+                                "x": 508.0,
+                                "y": 190.5
+                            },
+                            "uuid": "26637967-33c8-5844-9f1b-6efde3d975c7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R20 [C]",
+                            "pos": {
+                                "x": 508.0,
+                                "y": 205.74
+                            },
+                            "uuid": "cc740e83-163a-5646-8f10-2cb36e363a10"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R23 [C]",
+                            "pos": {
+                                "x": 508.0,
+                                "y": 220.98
+                            },
+                            "uuid": "e8ee4a5c-8d3a-5b6f-bc2a-977d893d39be"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R26 [C]",
+                            "pos": {
+                                "x": 508.0,
+                                "y": 236.22
+                            },
+                            "uuid": "733f6d98-21c0-5478-b5c0-f5dbdbbca343"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R3 [C]",
+                            "pos": {
+                                "x": 543.56,
+                                "y": 114.3
+                            },
+                            "uuid": "234dfcff-4dae-5caa-bbcf-e808e3cd2019"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R6 [C]",
+                            "pos": {
+                                "x": 543.56,
+                                "y": 129.54
+                            },
+                            "uuid": "5644c6f6-bf28-598c-8056-7097ece65ef8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R9 [C]",
+                            "pos": {
+                                "x": 543.56,
+                                "y": 144.78
+                            },
+                            "uuid": "a0200347-c055-56d9-a620-3ec617a1fa76"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R12 [C]",
+                            "pos": {
+                                "x": 543.56,
+                                "y": 160.02
+                            },
+                            "uuid": "c5afce68-a4f9-53b7-a567-a56afcdfb8a1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R15 [C]",
+                            "pos": {
+                                "x": 543.56,
+                                "y": 175.26
+                            },
+                            "uuid": "388b3e6c-dbd3-5eff-b0b3-2395d7b7197f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R18 [C]",
+                            "pos": {
+                                "x": 543.56,
+                                "y": 190.5
+                            },
+                            "uuid": "d2a2c4d7-91aa-5db0-b360-b716c79a24ab"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R21 [C]",
+                            "pos": {
+                                "x": 543.56,
+                                "y": 205.74
+                            },
+                            "uuid": "d9ede79a-00cc-5392-8175-19086141bad5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Split75'",
+                    "items": [
+                        {
+                            "description": "符号 C_R24 [C]",
+                            "pos": {
+                                "x": 543.56,
+                                "y": 220.98
+                            },
+                            "uuid": "35e0748a-024a-5c3f-b3a1-9fb17e31478e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                }
+            ]
         }
     ],
     "source": "split75_right.kicad_sch"

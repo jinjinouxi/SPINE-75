@@ -5,7 +5,7 @@
 - **中缝公差**：左右每侧内缩 `0.25 mm`（总拼缝 `0.50 mm`，推拢后跨缝轴距严格 `19.050 mm`）
 - **总键数**：`86` 键（左半边 `37` 键 + 右半边 `49` 键），外加 2 颗编码器按压开关（左滚轮中键 + 右 EC11 按键）
 - **2U 矮轴钢板卫星轴（共 5 组，南侧走钢丝避让上灯位 RGB）**：`Backspace, Enter, LShift, LSpace, RSpace`
-- **定位板轴孔**：`13.9 × 13.9 mm`（1.2mm FR4，适配凯华 Choc V2 PG1353）
+- **定位板轴孔**：`14.0 × 14.0 mm`（1.2mm FR4，适配凯华 Choc V2 PG1353）
 
 ## 2. 自动化防干涉与间隙审计结果
 - **审计结论**：**全部通过 (PASS)**
@@ -40,13 +40,13 @@
 | `L_MCU` | 左 SuperMini nRF52840 | L | `62.50` | `-25.35` | `18.0 × 33.3` | Central MCU, USB-C flush at top edge (y=-42.5mm) |
 | `L_RST_SW` | 左复位 | L | `76.50` | `-38.50` | `4.5 × 4.5` | Tactile reset switch (double-tap for UF2 bootloader) |
 | `L_OLED` | 1.3" SH1106 OLED (30°) | L | `103.00` | `-19.50` | `35.4 × 29.0` | Active display 29.4x14.7mm inside 3D-printed 30deg forehead hood; 4-pin I2C header below |
-| `R_WINDOW` | 透光铭牌 / 氛围灯窗 | R | `180.00` | `-19.50` | `60.0 × 20.0` | Frosted translucent nameplate / subtle RGB status window |
+| `R_NAMEPLATE` | FORGE-75 黄铜铭牌 (60×16) | R | `180.00` | `-19.50` | `60.0 × 16.0` | 60x16x3mm stonewashed brass magnetic seesaw nameplate (C2.5 chamfers, rear Ø6.2 magnet) |
 | `R_MCU` | 右 SuperMini nRF52840 | R | `228.00` | `-25.35` | `18.0 × 33.3` | Peripheral MCU, USB-C flush at top edge (y=-42.5mm) |
 | `R_PWR_SW` | 右电源开关 | R | `245.50` | `-39.50` | `8.6 × 4.5` | Right power slide switch accessible from top edge |
 | `R_RST_SW` | 右复位 | R | `256.50` | `-38.50` | `4.5 × 4.5` | Right tactile reset switch |
 | `R_EC11` | EC11 旋钮 (Ø20) | R | `282.00` | `-19.50` | `14.0 × 14.0` (Ø21旋钮) | EC11 low-profile encoder + Ø20mm knurled aluminum knob |
-| `L_BATT` | 左 1000mAh 锂电池 (下腔) | L | `62.00` | `57.00` | `65.0 × 35.0` | 3.7V 1000mAh LiPo (304065 3mm thick) in lower acrylic middle frame cavity |
-| `R_BATT` | 右 1000mAh 锂电池 (下腔) | R | `222.00` | `57.00` | `65.0 × 35.0` | 3.7V 1000mAh LiPo (304065 3mm thick) in lower acrylic middle frame cavity |
+| `L_BATT` | 左 304065 电池 (780mAh, 65×40×3) | L | `62.00` | `57.00` | `66.0 × 42.0` | 3.7V 304065 (3x40x65mm ~780mAh, or 305065 ~1000mAh) in 6.0mm L2 cavity + 0.5mm anti-puncture Poron pad |
+| `R_BATT` | 右 304065 电池 (780mAh, 65×40×3) | R | `222.00` | `57.00` | `66.0 × 42.0` | 3.7V 304065 (3x40x65mm ~780mAh, or 305065 ~1000mAh) in 6.0mm L2 cavity + 0.5mm anti-puncture Poron pad |
 
 ## 4. 中缝嵌入式钕磁铁坐标（`10×3×2 mm`，置于下层 3mm 亚克力中框）
 | ID | 归属 | 磁极朝向中缝 | 中心 X (mm) | 中心 Y (mm) |

@@ -2,7 +2,7 @@
 # Split75-ChocV2: 16U True Split Low-Profile Keyboard (Left 37 + Right 49 = 86 keys)
 units:
   u: 19.05
-  cutout: 13.9
+  cutout: 14.0
 
 points:
   zones:
