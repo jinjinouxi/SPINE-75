@@ -2,7 +2,7 @@
   (version 20240108)
   (generator "spine75_kicad_gen")
   (layer "F.Cu")
-  (descr "4-Pin 2.54mm I2C Header for 1.3in SH1106 OLED")
+  (descr "4-Pin 2.54mm I2C Header (1=VCC, 2=GND, 3=SCL, 4=SDA)")
   (attr through_hole)
   (fp_text reference "REF**" (at 0 -2 0) (layer "F.SilkS") (effects (font (size 0.9 0.9) (thickness 0.14))) (uuid "e744a54a-b1f5-5c05-8a0f-f18c09a28f3b"))
   (fp_text value "OLED_1.3_I2C_4Pin" (at 0 2 0) (layer "F.Fab") (effects (font (size 0.9 0.9) (thickness 0.14))) (uuid "b2a70c0b-d72c-5522-9bed-94c23a169d45"))

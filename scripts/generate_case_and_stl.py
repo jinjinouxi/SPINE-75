@@ -178,7 +178,10 @@ def generate_acrylic_layers():
         add_poly(msp2a, rect_pts(mg.cx - hw, mg.cy - hh, mg.cx + hw, mg.cy + hh), "CUT_MAGNET_POCKETS")
     for h in holes:
         if h.purpose == "case_m2":
-            msp2a.add_circle((round(h.cx, 4), round(-h.cy, 4)), radius=M2_HOLE_DIA / 2.0, dxfattribs={"layer": "CUT_HOLES"})
+            # Key-area perimeter holes take Ø3.0x9mm round knurled brass standoffs -> Ø3.30mm slip pass-through!
+            # Forehead rear 6 holes take M2x12mm screws directly into hood blind inserts -> keep Ø2.20mm!
+            rad = 1.65 if h.cy >= FOREHEAD_Y_BOT + 1.0 else (M2_HOLE_DIA / 2.0)
+            msp2a.add_circle((round(h.cx, 4), round(-h.cy, 4)), radius=rad, dxfattribs={"layer": "CUT_HOLES"})
     p2a = DIR_ACRYLIC / "acrylic_L2A_magnet_mid_3mm.dxf"; doc2a.saveas(p2a)
 
     # --- Layer 2B (3mm x 1, z=6..9mm): PCB-Support Upper Battery Frame with Full B.Cu / THT Relief! ---
@@ -235,7 +238,8 @@ def generate_acrylic_layers():
 
     for h in holes:
         if h.purpose == "case_m2":
-            msp2b.add_circle((round(h.cx, 4), round(-h.cy, 4)), radius=M2_HOLE_DIA / 2.0, dxfattribs={"layer": "CUT_HOLES"})
+            rad = 1.65 if h.cy >= FOREHEAD_Y_BOT + 1.0 else (M2_HOLE_DIA / 2.0)
+            msp2b.add_circle((round(h.cx, 4), round(-h.cy, 4)), radius=rad, dxfattribs={"layer": "CUT_HOLES"})
     p2b = DIR_ACRYLIC / "acrylic_L2B_pcb_relief_3mm.dxf"; doc2b.saveas(p2b)
 
     # --- Layer 3 (CUT 1 SET OF 3mm — KEY-AREA ONLY, y=-2.5..121.8mm!): PCB-Surround Upper Mid Frame ---
@@ -253,30 +257,50 @@ def generate_acrylic_layers():
     r_in = 2.0
 
     # Left L3 (key-area only: y = -2.5 .. 121.8)
+    # Side standoff holes (L_M2_PL @ y=2.0, L_M2_ML @ y=57.15) are integrated as clean R=1.65mm C-notches
+    # into the vertical inner cut (lx_in=-2.3) so Ø3.0x9mm round knurled standoffs drop cleanly through
+    # with 2.10mm solid outer acrylic wall and ZERO fragile slivers!
+    r_so = 1.65  # Ø3.30mm pass-through for Ø3.0mm round knurled standoff
+    dx_side = 1.45  # |lx_in (-2.30) - hole cx (-3.75)|
+    dy_side = math.sqrt(r_so * r_so - dx_side * dx_side)  # 0.7874 mm
+    ang_side = math.degrees(math.acos(dx_side / r_so))    # 28.50 deg
+
     l3_outer = [(CASE_X_MIN, FOREHEAD_Y_BOT), (7.00 * U - SEAM_HALF_GAP, FOREHEAD_Y_BOT)] + \
                get_seam_polyline(-SEAM_HALF_GAP)[1:] + \
                [(CASE_X_MIN + c, CASE_Y_MAX), (CASE_X_MIN, CASE_Y_MAX - c)]
     add_poly(msp3, l3_outer, "CUT_OUTLINE")
     lx_in, ly_in = -2.3, 115.6  # Clears PCB outer edge (-2.0, 115.3) by 0.3mm!
     l_seam_bot = 7.25 * U - SEAM_HALF_GAP
-    add_segmented_cut_with_tabs(msp3, (lx_in, FOREHEAD_Y_BOT), (lx_in, ly_in - r_in), n_tabs=2, tab_w=0.8, layer="CUT_INNER_TABS")
+    l_side_ys = sorted(h.cy for h in holes if h.hole_id in ("L_M2_PL", "L_M2_ML"))
+    l_cx_side = CASE_X_MIN + 3.75  # -3.75
+    add_poly(msp3, [(lx_in, FOREHEAD_Y_BOT), (lx_in, l_side_ys[0] - dy_side)], "CUT_INNER_TABS", close=False)
+    add_poly(msp3, arc_pts(l_cx_side, l_side_ys[0], r_so, -ang_side, -360.0 + ang_side, 20), "CUT_INNER_TABS", close=False)
+    add_segmented_cut_with_tabs(msp3, (lx_in, l_side_ys[0] + dy_side), (lx_in, l_side_ys[1] - dy_side), n_tabs=1, tab_w=0.8, layer="CUT_INNER_TABS")
+    add_poly(msp3, arc_pts(l_cx_side, l_side_ys[1], r_so, -ang_side, -360.0 + ang_side, 20), "CUT_INNER_TABS", close=False)
+    add_segmented_cut_with_tabs(msp3, (lx_in, l_side_ys[1] + dy_side), (lx_in, ly_in - r_in), n_tabs=1, tab_w=0.8, layer="CUT_INNER_TABS")
     add_poly(msp3, arc_pts(lx_in + r_in, ly_in - r_in, r_in, 180.0, 90.0, 8), "CUT_INNER_TABS", close=False)
     add_segmented_cut_with_tabs(msp3, (lx_in + r_in, ly_in), (l_seam_bot, ly_in), n_tabs=2, tab_w=0.8, layer="CUT_INNER_TABS")
 
-    # Right L3 (key-area only: y = -2.5 .. 121.8)
+    # Right L3 (key-area only: y = -2.5 .. 121.8; mirrored R=1.65mm C-notches at R_M2_PR & R_M2_MR)
     r3_outer = [(7.00 * U + SEAM_HALF_GAP, FOREHEAD_Y_BOT)] + \
                get_seam_polyline(+SEAM_HALF_GAP)[1:] + \
                [(CASE_X_MAX - c, CASE_Y_MAX), (CASE_X_MAX, CASE_Y_MAX - c), (CASE_X_MAX, FOREHEAD_Y_BOT)]
     add_poly(msp3, r3_outer, "CUT_OUTLINE")
     rx_in, ry_in = 307.1, 115.6  # Clears Right PCB outer edge (306.8, 115.3) by 0.3mm!
     r_seam_bot = 7.25 * U + SEAM_HALF_GAP
-    add_segmented_cut_with_tabs(msp3, (rx_in, FOREHEAD_Y_BOT), (rx_in, ry_in - r_in), n_tabs=2, tab_w=0.8, layer="CUT_INNER_TABS")
+    r_side_ys = sorted(h.cy for h in holes if h.hole_id in ("R_M2_PR", "R_M2_MR"))
+    r_cx_side = CASE_X_MAX - 3.75  # 308.55
+    add_poly(msp3, [(rx_in, FOREHEAD_Y_BOT), (rx_in, r_side_ys[0] - dy_side)], "CUT_INNER_TABS", close=False)
+    add_poly(msp3, arc_pts(r_cx_side, r_side_ys[0], r_so, -(180.0 - ang_side), +(180.0 - ang_side), 20), "CUT_INNER_TABS", close=False)
+    add_segmented_cut_with_tabs(msp3, (rx_in, r_side_ys[0] + dy_side), (rx_in, r_side_ys[1] - dy_side), n_tabs=1, tab_w=0.8, layer="CUT_INNER_TABS")
+    add_poly(msp3, arc_pts(r_cx_side, r_side_ys[1], r_so, -(180.0 - ang_side), +(180.0 - ang_side), 20), "CUT_INNER_TABS", close=False)
+    add_segmented_cut_with_tabs(msp3, (rx_in, r_side_ys[1] + dy_side), (rx_in, ry_in - r_in), n_tabs=1, tab_w=0.8, layer="CUT_INNER_TABS")
     add_poly(msp3, arc_pts(rx_in - r_in, ry_in - r_in, r_in, 0.0, 90.0, 8), "CUT_INNER_TABS", close=False)
     add_segmented_cut_with_tabs(msp3, (rx_in - r_in, ry_in), (r_seam_bot, ry_in), n_tabs=2, tab_w=0.8, layer="CUT_INNER_TABS")
 
     for h in holes:
-        if h.purpose == "case_m2" and h.cy >= FOREHEAD_Y_BOT + 1.0:
-            msp3.add_circle((round(h.cx, 4), round(-h.cy, 4)), radius=M2_HOLE_DIA / 2.0, dxfattribs={"layer": "CUT_HOLES"})
+        if h.purpose == "case_m2" and h.cy >= FOREHEAD_Y_BOT + 1.0 and h.hole_id not in ("L_M2_PL", "L_M2_ML", "R_M2_PR", "R_M2_MR"):
+            msp3.add_circle((round(h.cx, 4), round(-h.cy, 4)), radius=r_so, dxfattribs={"layer": "CUT_HOLES"})
     p3 = DIR_ACRYLIC / "acrylic_L3_upper_mid_3mm.dxf"; doc3.saveas(p3)
 
     # --- Layer 5: 3mm Top Key-Area Bezel (sits on 1.2mm FR4 Plate: z=14.0..17.0mm, flush with 30deg forehead lip!) ---
@@ -568,17 +592,17 @@ def generate_forehead_stls():
             z_bot = np.where(sock1, np.maximum(z_bot, 8.3), z_bot)
             z_top = np.where(sock2, np.minimum(z_top, 11.7), z_top)
 
-        # ALL 10 M2 mounting bosses: solid downward to base_floor, with Ø3.3 x 4.5mm BLIND insert socket
-        # (ZERO holes piercing the top 30deg surface! Glue M2x3x3.2mm knurled brass inserts with AB/CA!)
+        # ALL 10 M2 mounting bosses: solid downward to base_floor, with Ø3.7 x 4.5mm BLIND insert socket
+        # (ZERO holes piercing the top 30deg surface! Glue M2x3.5x3mm knurled brass inserts with ergo.1918 AB glue!)
         for h in holes:
             if h.side == side and h.cy < FOREHEAD_Y_BOT:
                 dist = np.hypot(XX - h.cx, Y_LAY - h.cy)
                 boss_base = pcb_relief if over_pcb(h.cx) else 0.0
                 # Outer boss cylinder (Ø6.6mm) dropping cleanly to boss_base
                 z_bot = np.where(dist <= 3.3, boss_base, z_bot)
-                # Bottom-opening Ø3.3mm x 4.5mm blind socket (capped cleanly >= 1.8mm below z_top!)
+                # Bottom-opening Ø3.70mm x 4.5mm blind socket (0.20mm glue gap for Ø3.5mm insert; capped >= 1.8mm below z_top!)
                 blind_ceil = np.minimum(boss_base + 4.5, z_top - 1.8)
-                z_bot = np.where(dist <= 1.65, np.maximum(z_bot, blind_ceil), z_bot)
+                z_bot = np.where(dist <= 1.85, np.maximum(z_bot, blind_ceil), z_bot)
 
         # Rear wall access arches (above 1.65mm PCB!):
         #   - Inner rear-wall pocket for full 18.0mm-wide SuperMini nRF52840 body (±9.6mm x 11.5mm tall)
@@ -615,7 +639,8 @@ def generate_forehead_stls():
             )
         else:
             ec11 = mods["R_EC11"]
-            solid &= (np.hypot(XX - ec11.cx, Y_LAY - ec11.cy) >= 11.0)
+            # Ø23.4mm well (R=11.7mm) -> exact 1.20mm radial clearance for locked Ø21x17mm solid aluminum knob!
+            solid &= (np.hypot(XX - ec11.cx, Y_LAY - ec11.cy) >= 11.7)
 
             # Right interchangeable magnetic seesaw nameplate recess (60.4 x 16.4 x 2.49mm normal depth,
             # original Ø6.2x2.0mm magnet at dx=+16mm + 0.65mm left seesaw slope + Ø2.5mm service eject hole)

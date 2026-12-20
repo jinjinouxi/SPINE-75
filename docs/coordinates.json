@@ -1405,7 +1405,7 @@
       "cy": -19.5,
       "w": 60.0,
       "h": 16.0,
-      "note": "60x16x3mm stonewashed brass magnetic seesaw nameplate (C2.5 chamfers, rear Ø6.2 magnet)",
+      "note": "60x16x3mm cherry wood / brass interchangeable magnetic seesaw nameplate (C2.5 chamfers, rear Ø6.2 magnet)",
       "radius": 0.0
     },
     {
@@ -1446,38 +1446,38 @@
     },
     {
       "mod_id": "R_EC11",
-      "label": "EC11 旋钮 (Ø20)",
+      "label": "EC11 旋钮 (Ø21银)",
       "side": "R",
       "kind": "ec11",
       "cx": 282.0,
       "cy": -19.5,
       "w": 14.0,
       "h": 14.0,
-      "note": "EC11 low-profile encoder + Ø20mm knurled aluminum knob",
-      "radius": 10.5
+      "note": "EC11 15mm D-shaft encoder + Ø21x17mm solid silver knurled aluminum knob (Ø23.4mm well)",
+      "radius": 11.7
     },
     {
       "mod_id": "L_BATT",
-      "label": "左 304065 电池 (780mAh, 65×40×3)",
+      "label": "左 305080 电池 (80×50×3)",
       "side": "L",
       "kind": "battery",
       "cx": 62.0,
       "cy": 57.0,
-      "w": 66.0,
-      "h": 42.0,
-      "note": "3.7V 304065 (3x40x65mm ~780mAh, or 305065 ~1000mAh) in 6.0mm L2 cavity + 0.5mm anti-puncture Poron pad",
+      "w": 82.0,
+      "h": 52.0,
+      "note": "3.7V 305080 (3x50x80mm w/ PCM + PH2.0 plug) in 6.0mm L2 cavity + 0.3~0.5mm PP/PET anti-puncture sheet",
       "radius": 0.0
     },
     {
       "mod_id": "R_BATT",
-      "label": "右 304065 电池 (780mAh, 65×40×3)",
+      "label": "右 305080 电池 (80×50×3)",
       "side": "R",
       "kind": "battery",
       "cx": 222.0,
       "cy": 57.0,
-      "w": 66.0,
-      "h": 42.0,
-      "note": "3.7V 304065 (3x40x65mm ~780mAh, or 305065 ~1000mAh) in 6.0mm L2 cavity + 0.5mm anti-puncture Poron pad",
+      "w": 82.0,
+      "h": 52.0,
+      "note": "3.7V 305080 (3x50x80mm w/ PCM + PH2.0 plug) in 6.0mm L2 cavity + 0.3~0.5mm PP/PET anti-puncture sheet",
       "radius": 0.0
     }
   ],

@@ -44,9 +44,9 @@
 | `R_MCU` | 右 SuperMini nRF52840 | R | `228.00` | `-25.35` | `18.0 × 33.3` | Peripheral MCU, USB-C flush at top edge (y=-42.5mm) |
 | `R_PWR_SW` | 右电源开关 | R | `245.50` | `-39.50` | `8.6 × 4.5` | Right power slide switch accessible from top edge |
 | `R_RST_SW` | 右复位 | R | `256.50` | `-38.50` | `4.5 × 4.5` | Right tactile reset switch |
-| `R_EC11` | EC11 旋钮 (Ø20) | R | `282.00` | `-19.50` | `14.0 × 14.0` (Ø21旋钮) | EC11 low-profile encoder + Ø20mm knurled aluminum knob |
-| `L_BATT` | 左 304065 电池 (780mAh, 65×40×3) | L | `62.00` | `57.00` | `66.0 × 42.0` | 3.7V 304065 (3x40x65mm ~780mAh, or 305065 ~1000mAh) in 6.0mm L2 cavity + 0.5mm anti-puncture Poron pad |
-| `R_BATT` | 右 304065 电池 (780mAh, 65×40×3) | R | `222.00` | `57.00` | `66.0 × 42.0` | 3.7V 304065 (3x40x65mm ~780mAh, or 305065 ~1000mAh) in 6.0mm L2 cavity + 0.5mm anti-puncture Poron pad |
+| `R_EC11` | EC11 旋钮 (Ø21银) | R | `282.00` | `-19.50` | `14.0 × 14.0` (Ø23旋钮) | EC11 15mm D-shaft encoder + Ø21x17mm solid silver knurled aluminum knob (Ø23.4mm well) |
+| `L_BATT` | 左 305080 电池 (80×50×3) | L | `62.00` | `57.00` | `82.0 × 52.0` | 3.7V 305080 (3x50x80mm w/ PCM + PH2.0 plug) in 6.0mm L2 cavity + 0.3~0.5mm PP/PET anti-puncture sheet |
+| `R_BATT` | 右 305080 电池 (80×50×3) | R | `222.00` | `57.00` | `82.0 × 52.0` | 3.7V 305080 (3x50x80mm w/ PCM + PH2.0 plug) in 6.0mm L2 cavity + 0.3~0.5mm PP/PET anti-puncture sheet |
 
 ## 4. 中缝嵌入式钕磁铁坐标（`10×3×2 mm`，置于下层 3mm 亚克力中框）
 | ID | 归属 | 磁极朝向中缝 | 中心 X (mm) | 中心 Y (mm) |

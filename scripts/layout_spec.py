@@ -285,24 +285,24 @@ def build_forehead_modules() -> List[ModuleBox]:
             cx=256.5, cy=CASE_Y_MIN + 4.0, w=4.5, h=4.5,
             note="Right tactile reset switch"
         ),
-        # Right EC11 Low-Profile Rotary Encoder (12x12mm body, Ø20mm aluminum knob clearance)
+        # Right EC11 Low-Profile Rotary Encoder (12x12mm body, Ø21mm solid silver aluminum knob clearance)
         ModuleBox(
-            "R_EC11", "EC11 旋钮 (Ø20)", "R", "ec11",
-            cx=282.0, cy=fh_cy, w=14.0, h=14.0, radius=10.5,
-            note="EC11 low-profile encoder + Ø20mm knurled aluminum knob"
+            "R_EC11", "EC11 旋钮 (Ø21银)", "R", "ec11",
+            cx=282.0, cy=fh_cy, w=14.0, h=14.0, radius=11.7,
+            note="EC11 15mm D-shaft encoder + Ø21x17mm solid silver knurled aluminum knob (Ø23.4mm well)"
         ),
 
-        # --- UNDER-PCB LiPo BATTERY ZONES (304065: 3x40x65mm ~780mAh, or 305065: 3x50x65mm ~1000mAh) ---
+        # --- UNDER-PCB LiPo BATTERY ZONES (305080: 3x50x80mm ~2000mAh w/ PCM) ---
         # Sits inside 6.0mm deep L2 lower middle cavity (3mm x 2 layers -> 4.15mm net clearance below 1.85mm hotswap sockets!)
         ModuleBox(
-            "L_BATT", "左 304065 电池 (780mAh, 65×40×3)", "L", "battery",
-            cx=62.0, cy=57.0, w=66.0, h=42.0,
-            note="3.7V 304065 (3x40x65mm ~780mAh, or 305065 ~1000mAh) in 6.0mm L2 cavity + 0.5mm anti-puncture Poron pad"
+            "L_BATT", "左 305080 电池 (80×50×3)", "L", "battery",
+            cx=62.0, cy=57.0, w=82.0, h=52.0,
+            note="3.7V 305080 (3x50x80mm w/ PCM + PH2.0 plug) in 6.0mm L2 cavity + 0.3~0.5mm PP/PET anti-puncture sheet"
         ),
         ModuleBox(
-            "R_BATT", "右 304065 电池 (780mAh, 65×40×3)", "R", "battery",
-            cx=222.0, cy=57.0, w=66.0, h=42.0,
-            note="3.7V 304065 (3x40x65mm ~780mAh, or 305065 ~1000mAh) in 6.0mm L2 cavity + 0.5mm anti-puncture Poron pad"
+            "R_BATT", "右 305080 电池 (80×50×3)", "R", "battery",
+            cx=222.0, cy=57.0, w=82.0, h=52.0,
+            note="3.7V 305080 (3x50x80mm w/ PCM + PH2.0 plug) in 6.0mm L2 cavity + 0.3~0.5mm PP/PET anti-puncture sheet"
         ),
     ]
 

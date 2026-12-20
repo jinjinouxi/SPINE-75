@@ -5,7 +5,7 @@ Step 3 KiCad 10 Complete Hardware Generator for Split75-ChocV2 (SPINE-75):
        - LED_SK6812MINI-E_3228 (Bottom reverse-mount + 3.4x3.0mm Edge.Cuts light window)
        - SuperMini_nRF52840 (24 edge pins + 3 mid-board pads P1.01/P1.02/P1.07 + B+/B-)
        - Mouse_Encoder_11mm, Mouse_Microswitch_3P, RotaryEncoder_EC11_SW
-       - OLED_1.3_I2C_4Pin, SlideSwitch_SS12D00G3, JST_PH2_2P_Batt
+       - OLED_1.3_I2C_4Pin, SlideSwitch_SK12D07VG4, JST_PH2_2P_Batt
        - D_SOD-123, SOT-23, C_0603, C_0805, R_0603, SW_TS-1187A, MountingHole_M2
   2. Generates Left & Right KiCad 10 projects:
        - hardware/kicad/split75_left/  (split75_left.kicad_pro, .kicad_sch, .kicad_pcb, fp-lib-table)
@@ -248,15 +248,18 @@ def build_footprint_library() -> Dict[str, str]:
     ]
     fps["SW_TS-1187A"] = f
 
-    # 9. Mouse_Encoder_11mm (Kailh/TTC 11mm vertical mouse wheel encoder: 3 pins pitch 2.5mm + 2 tabs)
-    f = fp_header("Mouse_Encoder_11mm", "F.Cu", "through_hole", "Kailh/TTC 11mm Mouse Scroll Wheel Encoder")
+    # 9. Mouse_Encoder_11mm (TTC 11mm Dustproof Gold Mouse Encoder — calibrated to official TTC t=1.6mm PCB drawing!)
+    #    - 3 signal pins (A, C, B) at x=-1.00mm, y=-2.50/0.00/+2.50mm, Ø1.05mm drill (spec 1.00 +0.1/-0)
+    #    - 2 mounting ear slots (MP) offset +2.00mm toward wheel (+X -> x=+1.00mm), y=±4.50mm (outer span 10.80mm),
+    #      2.15 x 1.85mm oval slot (spec 2.10+0.1 x 1.80+0.1), copper gap to pins = 0.70mm >> 0.20mm DRC!
+    f = fp_header("Mouse_Encoder_11mm", "F.Cu", "through_hole", "TTC 11mm Dustproof Gold Mouse Scroll Wheel Encoder (official PCB footprint)")
     f += [
-        fp_rect(-2.8, -5.2, 2.8, 5.2, "F.SilkS", 0.15),
-        pad_tht("A", 0.0, -2.50, 1.65, 0.95, "rect"),
-        pad_tht("C", 0.0,  0.00, 1.65, 0.95, "circle"),  # Common GND
-        pad_tht("B", 0.0, +2.50, 1.65, 0.95, "circle"),
-        pad_tht_oval("MP", 0.0, -4.90, 2.40, 1.60, 1.80, 1.00),
-        pad_tht_oval("MP", 0.0, +4.90, 2.40, 1.60, 1.80, 1.00),
+        fp_rect(-2.2, -5.4, 2.8, 5.4, "F.SilkS", 0.15),
+        pad_tht("A", -1.00, -2.50, 1.70, 1.05, "rect"),
+        pad_tht("C", -1.00,  0.00, 1.70, 1.05, "circle"),  # Common GND
+        pad_tht("B", -1.00, +2.50, 1.70, 1.05, "circle"),
+        pad_tht_oval("MP", +1.00, -4.50, 2.65, 2.35, 2.15, 1.85),
+        pad_tht_oval("MP", +1.00, +4.50, 2.65, 2.35, 2.15, 1.85),
         ')',
     ]
     fps["Mouse_Encoder_11mm"] = f
@@ -272,46 +275,49 @@ def build_footprint_library() -> Dict[str, str]:
     ]
     fps["Mouse_Microswitch_3P"] = f
 
-    # 11. RotaryEncoder_EC11_SW (Standard EC11 with push switch + Ø20mm knob fab circle)
-    f = fp_header("RotaryEncoder_EC11_SW", "F.Cu", "through_hole", "EC11 Low-Profile Rotary Encoder with Push Switch")
+    # 11. RotaryEncoder_EC11_SW (Standard EC11 with push switch — calibrated to official EC11 PCB mounting hole detail!)
+    #     - 5 signal pins: Ø1.15mm drill (spec Ø1.1 +0.2/-0), A/C/B at (-2.50/0/+2.50, +7.50), S1/S2 at (-2.50/+2.50, -7.00)
+    #     - 2 mounting tabs: oval 1.90x2.30mm drill (spec 1.8+0.1 x 2.2+0.2) at ±5.60mm (spans ±4.65..±6.55mm, accepts 12.5mm outer / 13.2mm clip!)
+    f = fp_header("RotaryEncoder_EC11_SW", "F.Cu", "through_hole", "EC11 15mm D-Shaft Rotary Encoder with Push Switch (official PCB footprint)")
     f += [
         fp_rect(-6.0, -6.0, 6.0, 6.0, "F.SilkS", 0.15),
-        fp_circle(0.0, 0.0, 10.0, "F.Fab", 0.12),  # Ø20mm aluminum knob outline
-        pad_tht("A", -2.50, +7.50, 1.80, 1.00, "rect"),
-        pad_tht("C",  0.00, +7.50, 1.80, 1.00, "circle"),  # Common GND
-        pad_tht("B", +2.50, +7.50, 1.80, 1.00, "circle"),
-        pad_tht("S1", -2.50, -7.00, 1.75, 1.00, "circle"),
-        pad_tht("S2", +2.50, -7.00, 1.75, 1.00, "circle"),
-        pad_tht_oval("MP", -6.00, 0.0, 2.20, 3.20, 1.50, 2.50),
-        pad_tht_oval("MP", +6.00, 0.0, 2.20, 3.20, 1.50, 2.50),
+        fp_circle(0.0, 0.0, 10.5, "F.Fab", 0.12),  # Knob outline reference
+        pad_tht("A", -2.50, +7.50, 1.85, 1.15, "rect"),
+        pad_tht("C",  0.00, +7.50, 1.85, 1.15, "circle"),  # Common GND
+        pad_tht("B", +2.50, +7.50, 1.85, 1.15, "circle"),
+        pad_tht("S1", -2.50, -7.00, 1.85, 1.15, "circle"),
+        pad_tht("S2", +2.50, -7.00, 1.85, 1.15, "circle"),
+        pad_tht_oval("MP", -5.60, 0.0, 2.50, 2.90, 1.90, 2.30),
+        pad_tht_oval("MP", +5.60, 0.0, 2.50, 2.90, 1.90, 2.30),
         ')',
     ]
     fps["RotaryEncoder_EC11_SW"] = f
 
-    # 12. OLED_1.3_I2C_4Pin (4-pin 2.54mm header for 1.3" SH1106 OLED ribbon/jumper cable)
-    f = fp_header("OLED_1.3_I2C_4Pin", "F.Cu", "through_hole", "4-Pin 2.54mm I2C Header for 1.3in SH1106 OLED")
+    # 12. OLED_1.3_I2C_4Pin (4-pin 2.54mm header matching real 1.3" CH1116/SH1106 module: 1=VCC, 2=GND, 3=SCL, 4=SDA!)
+    f = fp_header("OLED_1.3_I2C_4Pin", "F.Cu", "through_hole", "4-Pin 2.54mm I2C Header (1=VCC, 2=GND, 3=SCL, 4=SDA)")
     f += [
         fp_rect(-5.2, -1.5, 5.2, 1.5, "F.SilkS", 0.15),
-        pad_tht("1", -3.81, 0.0, 1.75, 1.00, "rect"),    # GND
-        pad_tht("2", -1.27, 0.0, 1.75, 1.00, "circle"),  # VCC (3.3V)
-        pad_tht("3", +1.27, 0.0, 1.75, 1.00, "circle"),  # SCL
+        pad_tht("1", -3.81, 0.0, 1.75, 1.00, "rect"),    # VCC (3.3V)
+        pad_tht("2", -1.27, 0.0, 1.75, 1.00, "circle"),  # GND
+        pad_tht("3", +1.27, 0.0, 1.75, 1.00, "circle"),  # SCL (SCK)
         pad_tht("4", +3.81, 0.0, 1.75, 1.00, "circle"),  # SDA
         ')',
     ]
     fps["OLED_1.3_I2C_4Pin"] = f
 
-    # 13. SlideSwitch_SS12D00G3 (3-pin 2.54mm THT side power switch, mounting tabs at ±4.60mm)
-    f = fp_header("SlideSwitch_SS12D00G3", "F.Cu", "through_hole", "SS-12D00G3 SPDT Side Slide Power Switch")
+    # 13. SlideSwitch_SK12D07VG4 (3-pin 2.00mm THT 90-deg side power switch, 8.7x4.4mm body, MP tabs at ±4.15mm, 4mm handle toward -Y)
+    f = fp_header("SlideSwitch_SK12D07VG4", "F.Cu", "through_hole", "SK12D07VG4 SPDT 2.0mm-Pitch 90-deg Side Slide Power Switch (4mm handle)")
     f += [
-        fp_rect(-4.6, -2.2, 4.6, 2.2, "F.SilkS", 0.15),
-        pad_tht("1", -2.54, 0.0, 1.55, 0.90, "rect"),
-        pad_tht("2",  0.00, 0.0, 1.55, 0.90, "circle"),
-        pad_tht("3", +2.54, 0.0, 1.55, 0.90, "circle"),
-        pad_tht("MP", -4.60, 0.0, 1.50, 1.00, "circle"),
-        pad_tht("MP", +4.60, 0.0, 1.50, 1.00, "circle"),
+        fp_rect(-4.35, -2.20, 4.35, 2.20, "F.SilkS", 0.15),
+        fp_rect(-1.00, -6.20, 1.00, -2.20, "F.Fab", 0.12),   # 4mm handle extending toward rear wall (-Y)
+        pad_tht("1", -2.00, 0.0, 1.45, 0.85, "rect"),
+        pad_tht("2",  0.00, 0.0, 1.45, 0.85, "circle"),
+        pad_tht("3", +2.00, 0.0, 1.45, 0.85, "circle"),
+        pad_tht_oval("MP", -4.15, 0.0, 1.40, 2.20, 0.80, 1.50),
+        pad_tht_oval("MP", +4.15, 0.0, 1.40, 2.20, 0.80, 1.50),
         ')',
     ]
-    fps["SlideSwitch_SS12D00G3"] = f
+    fps["SlideSwitch_SK12D07VG4"] = f
 
     # 14. JST_PH2_2P_Batt (2-pin 2.0mm LiPo battery header)
     f = fp_header("JST_PH2_2P_Batt", "F.Cu", "through_hole", "JST PH 2.0mm 2-Pin LiPo Battery Connector (Check +/-!)")
@@ -467,8 +473,8 @@ def build_embedded_lib_symbols() -> str:
     ])
     # Encoders & OLED
     wrap_sym("OLED_4Pin", "J", (-5.08, -5.08, 5.08, 5.08), [
-        sym_pin("passive", -7.62, 3.81, 0, "GND", "1"),
-        sym_pin("passive", -7.62, 1.27, 0, "VCC", "2"),
+        sym_pin("passive", -7.62, 3.81, 0, "VCC", "1"),
+        sym_pin("passive", -7.62, 1.27, 0, "GND", "2"),
         sym_pin("passive", -7.62, -1.27, 0, "SCL", "3"),
         sym_pin("passive", -7.62, -3.81, 0, "SDA", "4"),
     ])
@@ -571,7 +577,7 @@ def generate_schematic(side: str, keys: List[KeyDef], proj_dir: Path, proj_name:
 
     # --- 2. Battery + 2A PPTC Polyfuse + Safe Split Power Path (MCU Switch <= 0.5A; RGB Direct via 4A PMOS!) ---
     # Battery JST -> F_1 (2A 1206 PPTC) -> BATT_FUSED
-    #   Branch A: BATT_FUSED -> SW_PWR (SS-12D00G3, <=0.5A MCU + charging ONLY!) -> BATT_SW -> SuperMini B+
+    #   Branch A: BATT_FUSED -> SW_PWR (SK12D07VG4, <=0.5A MCU + charging ONLY!) -> BATT_SW -> SuperMini B+
     #   Branch B: BATT_FUSED -> Q1 (AO3401A, 4A!) -> LED_VDD (ZERO RGB current through mechanical slide switch!)
     bx, by = 114.3, 38.1
     place_sym("JST_BATT", f"J_{side}BATT", "JST_PH2_2P", "JST_PH2_2P_Batt", bx, by)
@@ -584,7 +590,7 @@ def generate_schematic(side: str, keys: List[KeyDef], proj_dir: Path, proj_name:
     wire(fx + 5.08, fy, fx + 10.16, fy); net_lbl("BATT_FUSED", fx + 10.16, fy)
 
     sx, sy = 167.64, 38.1
-    place_sym("SlideSwitch", f"SW_{side}PWR", "SS-12D00G3", "SlideSwitch_SS12D00G3", sx, sy)
+    place_sym("SlideSwitch", f"SW_{side}PWR", "SK12D07VG4", "SlideSwitch_SK12D07VG4", sx, sy)
     wire(sx - 5.08, sy - 2.54, sx - 10.16, sy - 2.54); net_lbl("BATT_FUSED", sx - 10.16, sy - 2.54, 180)
     wire(sx + 5.08, sy, sx + 10.16, sy); net_lbl("BATT_SW", sx + 10.16, sy)
     no_conn(sx - 5.08, sy + 2.54)
@@ -636,7 +642,7 @@ def generate_schematic(side: str, keys: List[KeyDef], proj_dir: Path, proj_name:
     if is_left:
         ox, oy = 274.32, 43.18
         place_sym("OLED_4Pin", "J_LOLED", "OLED_1.3_SH1106", "OLED_1.3_I2C_4Pin", ox, oy)
-        for dy, nm in [(-3.81, "GND"), (-1.27, "VCC"), (1.27, "OLED_SCL"), (3.81, "OLED_SDA")]:
+        for dy, nm in [(-3.81, "VCC"), (-1.27, "GND"), (1.27, "OLED_SCL"), (3.81, "OLED_SDA")]:
             wire(ox - 7.62, oy + dy, ox - 12.7, oy + dy); net_lbl(nm, ox - 12.7, oy + dy, 180)
         place_sym("R", "R_L3", "4.7k", "R_0603", 309.88, 38.1, "C23162")
         wire(309.88 - 5.08, 38.1, 299.72, 38.1); net_lbl("VCC", 299.72, 38.1, 180)
@@ -670,7 +676,7 @@ def generate_schematic(side: str, keys: List[KeyDef], proj_dir: Path, proj_name:
 
     # --- 3.5 Reserve 4-pin Expansion Header (VCC, GND, P1.02, P1.07) for future joystick/mod! ---
     place_sym("OLED_4Pin", f"J_{side}EXT", "EXP_4P_SPARE", "OLED_1.3_I2C_4Pin", 353.06, 83.82)
-    for dy, nm in [(-3.81, "GND"), (-1.27, "VCC"), (1.27, "SPARE_P102"), (3.81, "SPARE_P107")]:
+    for dy, nm in [(-3.81, "VCC"), (-1.27, "GND"), (1.27, "SPARE_P102"), (3.81, "SPARE_P107")]:
         wire(353.06 - 7.62, 83.82 + dy, 353.06 - 12.7, 83.82 + dy); net_lbl(nm, 353.06 - 12.7, 83.82 + dy, 180)
     for idx, k in enumerate(side_keys, start=1):
         kx = 43.18 + k.col_idx * 43.18
@@ -947,7 +953,7 @@ def generate_pcb(
     # --- 3. Place Power Switch, Reset Switch, Battery Header, 2A PPTC Fuse, MOSFET High-Side Switch & Passives ---
     pwr = side_mods[f"{side}_PWR_SW"]
     rst = side_mods[f"{side}_RST_SW"]
-    add_fp("SlideSwitch_SS12D00G3", f"SW_{side}PWR", "SS-12D00G3", pwr.cx, pwr.cy, 0, "F.Cu",
+    add_fp("SlideSwitch_SK12D07VG4", f"SW_{side}PWR", "SK12D07VG4", pwr.cx, pwr.cy, 0, "F.Cu",
            {"1": "BATT_FUSED", "2": "BATT_SW"})
     add_fp("SW_TS-1187A", f"SW_RST_{side}", "TS-1187A", rst.cx, rst.cy, 0, "B.Cu",
            {"1": "RST", "2": "GND"}, smt_lcsc="C318884")
@@ -992,7 +998,7 @@ def generate_pcb(
         add_fp("D_SOD-123", "D_L38", "1N4148W", swm.cx + 4.5, swm.cy, 90, "B.Cu",
                {"1": f"ROW{enc_r}", "2": "SW_D_38"}, smt_lcsc="C81598")
         add_fp("OLED_1.3_I2C_4Pin", "J_LOLED", "OLED_1.3_SH1106", oled.cx, oled.cy + 10.0, 0, "F.Cu",
-               {"1": "GND", "2": "VCC", "3": "OLED_SCL", "4": "OLED_SDA"})
+               {"1": "VCC", "2": "GND", "3": "OLED_SCL", "4": "OLED_SDA"})
         add_fp("R_0603", "R_L3", "4.7k", oled.cx + 2.0, oled.cy + 6.5, 0, "B.Cu",
                {"1": "VCC", "2": "OLED_SDA"}, smt_lcsc="C23162")
         add_fp("R_0603", "R_L4", "4.7k", oled.cx - 2.0, oled.cy + 6.5, 0, "B.Cu",
@@ -1008,7 +1014,7 @@ def generate_pcb(
     ext_x = 118.0 if is_left else 258.0
     ext_y = FOREHEAD_Y_BOT - 6.0
     add_fp("OLED_1.3_I2C_4Pin", f"J_{side}EXT", "EXP_4P_SPARE", ext_x, ext_y, 0, "F.Cu",
-           {"1": "GND", "2": "VCC", "3": "SPARE_P102", "4": "SPARE_P107"})
+           {"1": "VCC", "2": "GND", "3": "SPARE_P102", "4": "SPARE_P107"})
 
     # --- 5. PCB-Intersecting M2 Mounting Holes ---
     pxs = [p[0] for p in outline]

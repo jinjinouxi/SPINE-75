@@ -4,13 +4,13 @@ Generate Production-Ready Laser Engraving Vectors (DXF + 1:1 mm SVG),
 
   SPINE-75 American Cherry Wood Magnetic Nameplate (V4-C Final)
   - Dimensions: 60.0 x 16.0 x 3.0 mm (C2.5 x 45 deg mecha chamfer; top rim micro-bevel C0.4 x 45 deg)
-  - Rear mounting: Shallow CO2 laser-engraved Ø6.2 x 0.5 mm pocket at (X=46.0, Y=8.0 mm) for Ø6 x 0.4~0.5 mm ferromagnetic steel disc (zero burn-through on 3.0 mm wood; pairs with right-forehead Ø6x2 mm N52 magnet!)
+  - Rear mounting: Shallow CO2 laser-engraved Ø6.2 x 1.0 mm pocket at (X=46.0, Y=8.0 mm) for Ø6 x 1.0 mm N52 magnet (zero burn-through on 3.0 mm wood; pairs with right-forehead Ø6x2 mm N52 magnet!)
   - Laser Layers (CO2 laser dual-power workflow on 3.0 mm American Cherry Wood):
       * CUT_OUTER          : 60.0 x 16.0 mm C2.5 chamfered cut contour (100% cut power)
       * ENGRAVE_SHALLOW    : ~15% power score/line — inner frame, divider, V4-C logo-tethered orb-web
       * ENGRAVE_DEEP       : ~75% power fill — outlined V2-B Macracantha spider, sheared SPINE-75,
                              MK.I, MACRACANTHA // 16U SPLIT, and inverted 1/1 bespoke stamp
-      * REAR_MAGNET_POCKET : Backside CO2 laser shallow-engrave Ø6.2 x 0.5 mm pocket for Ø6x0.5mm steel disc
+      * REAR_MAGNET_POCKET : Backside CO2 laser shallow-engrave Ø6.2 x 1.0 mm pocket for Ø6x1.0mm magnet
   - All typography and spider artwork are 100% converted to closed vector polylines/paths
     (zero font dependency for LightBurn / RDWorks / AutoCAD / CorelDRAW).
 """
@@ -689,7 +689,7 @@ def export_spine75_dxf(geom: dict) -> Path:
     notes = [
         "SPINE-75 AMERICAN CHERRY WOOD MAGNETIC NAMEPLATE (V4-C FINAL) | 60.0 x 16.0 x 3.0 mm | C2.5 x 45 deg",
         "CUT_OUTER (Red): Laser cut 3.0mm Cherry Wood | ENGRAVE_SHALLOW (Blue): ~15% line score | ENGRAVE_DEEP (White): ~75% fill",
-        "REAR_MAGNET_POCKET (Cyan): Backside CO2 laser shallow-engrave Dia 6.2 x Depth 0.5mm at (X=46.0, Y=8.0mm) for Dia 6x0.4-0.5mm steel disc",
+        "REAR_MAGNET_POCKET (Cyan): Backside CO2 laser shallow-engrave Dia 6.2 x Depth 1.0mm at (X=46.0, Y=8.0mm) for Dia 6x1.0mm magnet",
     ]
     for idx, line in enumerate(notes):
         t = msp.add_text(line, dxfattribs={"height": 1.1, "layer": "NOTES"})
@@ -773,7 +773,7 @@ def export_spine75_stl() -> Path:
     Generate watertight CNC-grade binary STL of the 60.0 x 16.0 x 3.0 mm cherry wood nameplate:
       - C2.5 x 45 deg mecha corners
       - C0.4 x 45 deg top edge micro-chamfer
-      - Watertight Ø6.2 x 0.5 mm rear shallow steel-disc recess at (X=46.0, Y=8.0, Z=0..0.5mm)
+      - Watertight Ø6.2 x 1.0 mm rear shallow magnet recess at (X=46.0, Y=8.0, Z=0..1.0mm) for Ø6x1.0mm N52 magnet
     100% drop-in compatible with forehead_right_30deg.stl magnetic seesaw pocket!
     """
     pts_bot = chamfer_rect_pts(0.0, 0.0, W, H, CHAMFER)
@@ -781,7 +781,7 @@ def export_spine75_stl() -> Path:
     pts_top = chamfer_rect_pts(b, b, W - 2 * b, H - 2 * b, CHAMFER - b * 0.414)
     z0, z1, z2 = 0.0, THICK - b, THICK
 
-    mx, my, mr, mdepth = 46.0, H / 2.0, 3.1, 0.5
+    mx, my, mr, mdepth = 46.0, H / 2.0, 3.1, 1.0
     n_seg = 48
     tris = []
     n = len(pts_bot)
