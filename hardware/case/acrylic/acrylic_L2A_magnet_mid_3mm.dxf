@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461395.0269212965
+2461395.695
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461395.0269212965
+2461395.695
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-51
+52
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{DCC6A0DC-BDC4-4781-BDFD-46A5C59EEDC5}
+{93C624B4-D6E3-43BF-8FF1-B59290504E8C}
   9
 $VERSIONGUID
   2
-{93626421-9982-41ED-98F8-F5E66821D274}
+{3FE01786-E12F-4B0B-A6C0-ECD74CA0F320}
   9
 $EXTNAMES
 290
@@ -1323,9 +1323,9 @@ ISM
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1339,9 +1339,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1549,7 +1549,7 @@ LAYER
 100
 AcDbSymbolTable
  70
-5
+6
   0
 LAYER
   5
@@ -1635,7 +1635,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-CUT_INNER_TABS
+CUT_CAVITY
  70
 0
  62
@@ -1652,6 +1652,30 @@ Continuous
 LAYER
   5
 31
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+CUT_MAGNET_POCKETS
+ 70
+0
+ 62
+1
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+32
 330
 1
 100
@@ -1773,7 +1797,7 @@ ACAD
   0
 APPID
   5
-4E
+4F
 330
 3
 100
@@ -1787,7 +1811,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-4F
+50
 330
 3
 100
@@ -2097,7 +2121,7 @@ ENTITIES
   0
 LWPOLYLINE
   5
-32
+33
 330
 17
 100
@@ -2159,31 +2183,7 @@ AcDbPolyline
  20
 39.5
   0
-LINE
-  5
-33
-330
-17
-100
-AcDbEntity
-  8
-CUT_INNER_TABS
-100
-AcDbLine
- 10
--2.3
- 20
-42.5
- 30
-0.0
- 11
--2.3
- 21
--9.1333
- 31
-0.0
-  0
-LINE
+LWPOLYLINE
   5
 34
 330
@@ -2191,23 +2191,55 @@ LINE
 100
 AcDbEntity
   8
-CUT_INNER_TABS
+CUT_CAVITY
 100
-AcDbLine
+AcDbPolyline
+ 90
+10
+ 70
+1
  10
--2.3
+0.0
  20
--9.9333
- 30
+36.5
+ 10
+127.9
+ 20
+36.5
+ 10
+127.9
+ 20
+-38.1
+ 10
+118.375
+ 20
+-38.1
+ 10
+118.375
+ 20
+-57.15
+ 10
+123.1375
+ 20
+-57.15
+ 10
+123.1375
+ 20
+-76.2
+ 10
+132.6625
+ 20
+-76.2
+ 10
+132.6625
+ 20
+-114.3
+ 10
 0.0
- 11
--2.3
- 21
--61.1667
- 31
-0.0
+ 20
+-114.3
   0
-LINE
+CIRCLE
   5
 35
 330
@@ -2215,21 +2247,17 @@ LINE
 100
 AcDbEntity
   8
-CUT_INNER_TABS
+CUT_HOLES
 100
-AcDbLine
+AcDbCircle
  10
--2.3
+76.5
  20
--61.9667
+38.5
  30
 0.0
- 11
--2.3
- 21
--113.6
- 31
-0.0
+ 40
+2.0
   0
 LWPOLYLINE
   5
@@ -2239,130 +2267,6 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-CUT_INNER_TABS
-100
-AcDbPolyline
- 90
-9
- 70
-0
- 10
--2.3
- 20
--113.6
- 10
--2.2616
- 20
--113.9902
- 10
--2.1478
- 20
--114.3654
- 10
--1.9629
- 20
--114.7111
- 10
--1.7142
- 20
--115.0142
- 10
--1.4111
- 20
--115.2629
- 10
--1.0654
- 20
--115.4478
- 10
--0.6902
- 20
--115.5616
- 10
--0.3
- 20
--115.6
-  0
-LINE
-  5
-37
-330
-17
-100
-AcDbEntity
-  8
-CUT_INNER_TABS
-100
-AcDbLine
- 10
--0.3
- 20
--115.6
- 30
-0.0
- 11
-45.3542
- 21
--115.6
- 31
-0.0
-  0
-LINE
-  5
-38
-330
-17
-100
-AcDbEntity
-  8
-CUT_INNER_TABS
-100
-AcDbLine
- 10
-46.1542
- 20
--115.6
- 30
-0.0
- 11
-91.4083
- 21
--115.6
- 31
-0.0
-  0
-LINE
-  5
-39
-330
-17
-100
-AcDbEntity
-  8
-CUT_INNER_TABS
-100
-AcDbLine
- 10
-92.2083
- 20
--115.6
- 30
-0.0
- 11
-137.8625
- 21
--115.6
- 31
-0.0
-  0
-LWPOLYLINE
-  5
-3A
-330
-17
-100
-AcDbEntity
-  8
 CUT_OUTLINE
 100
 AcDbPolyline
@@ -2419,7 +2323,147 @@ AcDbPolyline
  20
 42.5
   0
-LINE
+LWPOLYLINE
+  5
+37
+330
+17
+100
+AcDbEntity
+  8
+CUT_CAVITY
+100
+AcDbPolyline
+ 90
+10
+ 70
+1
+ 10
+138.8
+ 20
+36.5
+ 10
+138.8
+ 20
+-38.1
+ 10
+129.275
+ 20
+-38.1
+ 10
+129.275
+ 20
+-57.15
+ 10
+134.0375
+ 20
+-57.15
+ 10
+134.0375
+ 20
+-76.2
+ 10
+143.5625
+ 20
+-76.2
+ 10
+143.5625
+ 20
+-114.3
+ 10
+304.8
+ 20
+-114.3
+ 10
+304.8
+ 20
+36.5
+  0
+CIRCLE
+  5
+38
+330
+17
+100
+AcDbEntity
+  8
+CUT_HOLES
+100
+AcDbCircle
+ 10
+256.5
+ 20
+38.5
+ 30
+0.0
+ 40
+2.0
+  0
+LWPOLYLINE
+  5
+39
+330
+17
+100
+AcDbEntity
+  8
+CUT_MAGNET_POCKETS
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+129.4
+ 20
+24.6
+ 10
+132.6
+ 20
+24.6
+ 10
+132.6
+ 20
+14.4
+ 10
+129.4
+ 20
+14.4
+  0
+LWPOLYLINE
+  5
+3A
+330
+17
+100
+AcDbEntity
+  8
+CUT_MAGNET_POCKETS
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+134.1
+ 20
+24.6
+ 10
+137.3
+ 20
+24.6
+ 10
+137.3
+ 20
+14.4
+ 10
+134.1
+ 20
+14.4
+  0
+LWPOLYLINE
   5
 3B
 330
@@ -2427,23 +2471,31 @@ LINE
 100
 AcDbEntity
   8
-CUT_INNER_TABS
+CUT_MAGNET_POCKETS
 100
-AcDbLine
+AcDbPolyline
+ 90
+4
+ 70
+1
  10
-307.1
+129.4
  20
-42.5
- 30
-0.0
- 11
-307.1
- 21
--9.1333
- 31
-0.0
+-13.95
+ 10
+132.6
+ 20
+-13.95
+ 10
+132.6
+ 20
+-24.15
+ 10
+129.4
+ 20
+-24.15
   0
-LINE
+LWPOLYLINE
   5
 3C
 330
@@ -2451,23 +2503,31 @@ LINE
 100
 AcDbEntity
   8
-CUT_INNER_TABS
+CUT_MAGNET_POCKETS
 100
-AcDbLine
+AcDbPolyline
+ 90
+4
+ 70
+1
  10
-307.1
+134.1
  20
--9.9333
- 30
-0.0
- 11
-307.1
- 21
--61.1667
- 31
-0.0
+-13.95
+ 10
+137.3
+ 20
+-13.95
+ 10
+137.3
+ 20
+-24.15
+ 10
+134.1
+ 20
+-24.15
   0
-LINE
+LWPOLYLINE
   5
 3D
 330
@@ -2475,21 +2535,29 @@ LINE
 100
 AcDbEntity
   8
-CUT_INNER_TABS
+CUT_MAGNET_POCKETS
 100
-AcDbLine
+AcDbPolyline
+ 90
+4
+ 70
+1
  10
-307.1
+134.1625
  20
--61.9667
- 30
-0.0
- 11
-307.1
- 21
--113.6
- 31
-0.0
+-90.15
+ 10
+137.3625
+ 20
+-90.15
+ 10
+137.3625
+ 20
+-100.35
+ 10
+134.1625
+ 20
+-100.35
   0
 LWPOLYLINE
   5
@@ -2499,125 +2567,33 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-CUT_INNER_TABS
+CUT_MAGNET_POCKETS
 100
 AcDbPolyline
  90
-9
+4
  70
-0
+1
  10
-307.1
+138.8625
  20
--113.6
+-90.15
  10
-307.0616
+142.0625
  20
--113.9902
+-90.15
  10
-306.9478
+142.0625
  20
--114.3654
+-100.35
  10
-306.7629
+138.8625
  20
--114.7111
- 10
-306.5142
- 20
--115.0142
- 10
-306.2111
- 20
--115.2629
- 10
-305.8654
- 20
--115.4478
- 10
-305.4902
- 20
--115.5616
- 10
-305.1
- 20
--115.6
-  0
-LINE
-  5
-3F
-330
-17
-100
-AcDbEntity
-  8
-CUT_INNER_TABS
-100
-AcDbLine
- 10
-305.1
- 20
--115.6
- 30
-0.0
- 11
-249.9208
- 21
--115.6
- 31
-0.0
-  0
-LINE
-  5
-40
-330
-17
-100
-AcDbEntity
-  8
-CUT_INNER_TABS
-100
-AcDbLine
- 10
-249.1208
- 20
--115.6
- 30
-0.0
- 11
-194.3417
- 21
--115.6
- 31
-0.0
-  0
-LINE
-  5
-41
-330
-17
-100
-AcDbEntity
-  8
-CUT_INNER_TABS
-100
-AcDbLine
- 10
-193.5417
- 20
--115.6
- 30
-0.0
- 11
-138.3625
- 21
--115.6
- 31
-0.0
+-100.35
   0
 CIRCLE
   5
-42
+3F
 330
 17
 100
@@ -2637,7 +2613,47 @@ AcDbCircle
   0
 CIRCLE
   5
-43
+40
+330
+17
+100
+AcDbEntity
+  8
+CUT_HOLES
+100
+AcDbCircle
+ 10
+82.0
+ 20
+39.5
+ 30
+0.0
+ 40
+1.1
+  0
+CIRCLE
+  5
+41
+330
+17
+100
+AcDbEntity
+  8
+CUT_HOLES
+100
+AcDbCircle
+ 10
+128.0
+ 20
+39.5
+ 30
+0.0
+ 40
+1.1
+  0
+CIRCLE
+  5
+42
 330
 17
 100
@@ -2657,7 +2673,7 @@ AcDbCircle
   0
 CIRCLE
   5
-44
+43
 330
 17
 100
@@ -2677,7 +2693,7 @@ AcDbCircle
   0
 CIRCLE
   5
-45
+44
 330
 17
 100
@@ -2697,7 +2713,7 @@ AcDbCircle
   0
 CIRCLE
   5
-46
+45
 330
 17
 100
@@ -2717,7 +2733,7 @@ AcDbCircle
   0
 CIRCLE
   5
-47
+46
 330
 17
 100
@@ -2737,6 +2753,26 @@ AcDbCircle
   0
 CIRCLE
   5
+47
+330
+17
+100
+AcDbEntity
+  8
+CUT_HOLES
+100
+AcDbCircle
+ 10
+139.0
+ 20
+39.5
+ 30
+0.0
+ 40
+1.1
+  0
+CIRCLE
+  5
 48
 330
 17
@@ -2747,7 +2783,7 @@ CUT_HOLES
 100
 AcDbCircle
  10
-308.55
+213.0
  20
 39.5
  30
@@ -2769,7 +2805,7 @@ AcDbCircle
  10
 308.55
  20
--2.0
+39.5
  30
 0.0
  40
@@ -2789,7 +2825,7 @@ AcDbCircle
  10
 308.55
  20
--57.15
+-2.0
  30
 0.0
  40
@@ -2798,6 +2834,26 @@ AcDbCircle
 CIRCLE
   5
 4B
+330
+17
+100
+AcDbEntity
+  8
+CUT_HOLES
+100
+AcDbCircle
+ 10
+308.55
+ 20
+-57.15
+ 30
+0.0
+ 40
+1.1
+  0
+CIRCLE
+  5
+4C
 330
 17
 100
@@ -2817,7 +2873,7 @@ AcDbCircle
   0
 CIRCLE
   5
-4C
+4D
 330
 17
 100
@@ -2837,7 +2893,7 @@ AcDbCircle
   0
 CIRCLE
   5
-4D
+4E
 330
 17
 100
@@ -3845,7 +3901,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-50
+51
   0
 DICTIONARYVAR
   5
@@ -3857,11 +3913,11 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-19T17:38:46.561566+00:00
+1.4.5 @ 2026-12-20T09:40:48.047804+00:00
   0
 DICTIONARYVAR
   5
-50
+51
 330
 2D
 100
@@ -3869,7 +3925,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-19T17:38:46.562566+00:00
+1.4.5 @ 2026-12-20T09:40:48.049355+00:00
   0
 ENDSEC
   0

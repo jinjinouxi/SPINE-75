@@ -25,15 +25,17 @@
   - 3D 打印 30° 额头罩：**钛灰 SLA 光固化树脂**
   - 嘉立创 PCB：**紫色阻焊（1.6mm FR4）** | 定位板：**哑光黑阻焊（1.2mm FR4，14.0×14.0mm 带四角微逃刀轴孔）**
   - 金属点缀：**阳极橙滚轮 + 阳极橙 EC11 旋钮帽**
-- **防穿刺全 `3.0 mm` 亚克力 6 层堆叠（含 `R2.0` 内圆角 + `0.8 mm` 防断微连筋）**：
+- **防穿刺全 `3.0 mm` 亚克力 5 层零干涉堆叠（含 `R2.0` 内圆角 + `0.8 mm` 防断微连筋，精确 `17.0 mm` 键区总高）**：
   - `L1` 底板（`3mm × 1`，`z = 0..3mm`，含 Ø3mm 复位针孔 + 激光雕刻 `66×42mm` 电池贴位框）
-  - `L2` 电池与磁铁下中框（**`3mm × 2 层 = 6.0mm`**，`z = 3..9mm`）：扣除 `1.85mm` 热插拔轴座突出后仍留 **`4.15 mm` 安全净空**，底面贴 `0.5mm` Poron/青稞防穿刺绝缘垫，稳装真实 3mm 电芯（`304065` 780mAh 或 `305065` 1000mAh）+ 6 处 `10.2×3.2mm` 磁铁槽
-  - `L3/L4` 上中框（`3mm × 2 层`，`z = 9..15mm`，包裹 `1.6mm` PCB + `2.0mm` Poron 夹心消音棉 + `1.2mm` 定位板）
-  - `L5` 上盖键区边框（`3mm × 1`，`z = 15..18mm`，平接 30° 额头；不装 `L5` 即为 `15.0mm` 极薄悬浮态）
-- **左右 30° 斜面 3D 打印额头罩（水密验证 + 后墙实检通过）**：
-  - 左额头（`142.0 × 40.0 × 25.0 mm`，`27.31 cm³`）：`1.3"` SH1106 倾斜 OLED 屏窗 + `Ø24mm` 滚轮开口 + 加宽 **`14.5×9.5mm` USB-C 门洞** + **`11.0×8.0mm` 电源开关门洞** + 中缝雄定位销
-  - 右额头（`178.7 × 40.0 × 25.0 mm`，`35.18 cm³`）：`Ø22mm` EC11 旋钮孔 + 加宽 **`14.5×9.5mm` USB-C 门洞** + **`11.0×8.0mm` 开关门洞** + 中缝雌定位槽 + **`SPINE-75` 翘翘板磁吸铭牌槽**（`60.4 × 16.4 × 2.5 mm`，C2.5 切角）
-- **`SPINE-75` 美国樱桃木激光雕刻铭牌（V4-C 定档）**：`60.0 × 16.0 × 3.0 mm`，`C2.5` 切角 + `C0.4` 微倒角，美国樱桃木双功率 CO2 激光雕刻（浅雕 15% 棘角蛛足直连闭合蛛网 + 深雕 75% 弓长棘腹蛛 V2-B / `SPINE-75 MK.I` / `1/1`），背面 `(46.0, 8.0)` 处带 `Ø6.2 × 2.0 mm` 磁铁沉孔（`0` 破边），按左起右翘翘板磁吸快拆。
+  - `L2A` 磁铁下中框（`3mm × 1`，`z = 3..6mm`）：封闭 O 型框，嵌 6 处 `10.2×3.2mm` 磁铁槽 + 2 处 `Ø4.0mm` 复位通道（距 PCB 底面留足 `3mm` 不碰元件）
+  - `L2B` 底层元件避让中框（`3mm × 1`，`z = 6..9mm`，与 `L2A` 共同构成 `6.0mm` 防穿刺电池腔，扣 `1.85mm` 轴座剩 `4.15mm` 净空）：沿键区中缝和顶墙开让位缺口，338 颗 PCB 底层器件 0 顶撞
+  - `L3` 键区上中框（`3mm × 1`，`z = 9..12mm`，仅键区切齐 `y=-2.5mm` 彻底避让额头罩）：顶部垫 `0.8mm` M2 硅胶 O 圈精确凑齐 `3.8mm = 1.6mm PCB + 2.2mm Choc V2 轴腔`（内夹 `2.0mm` Poron 消音棉），稳托 `1.2mm` 哑光黑 FR4 定位板（`z = 12.8..14.0mm`）
+  - `L5` 上盖键区边框（`3mm × 1`，`z = 14..17mm`，平接 30° 额头前唇；不装 `L5` 即为 `14.0mm` 极薄悬浮态）
+- **左右 30° 斜面 3D 打印额头罩（V2 实检零碰撞 + 水密验证通过）**：
+  - 全套 10 处固定孔均改为底面向上 `Ø3.3×4.5mm` **盲孔**（顶面 0 穿孔，SLA 树脂用 AB 胶粘接滚花铜螺母，严禁热熔）；底部 PCB 区带 `1.65mm` 让位台阶，后墙内壁扩宽至 `19.2mm` 完整容纳 `18mm` SuperMini 主控（外壁仍为紧致 `14.5×11.5mm` USB-C 门洞）
+  - 左额头（`142.0 × 40.0 × 27.5 mm`，`26.58 cm³`）：`1.3"` SH1106 倾斜 OLED 屏窗（内壁带防歪定位框）+ `Ø24mm` 滚轮开口 + **`TTC 11mm` 编码器独立机甲增高包罩**（净空 `17.0mm` > `15.8mm`）+ 中缝雄定位销
+  - 右额头（`178.7 × 40.0 × 27.5 mm`，`32.94 cm³`）：`Ø22mm` EC11 旋钮井（配 `15~20mm` 长轴 EC11）+ 中缝雌定位槽 + **`SPINE-75` 翘翘板磁吸铭牌槽**（`60.4 × 16.4 × 2.5 mm`，C2.5 切角）
+- **`SPINE-75` 美国樱桃木激光雕刻铭牌（V4-C 定档 · 纯激光平替 A）**：`60.0 × 16.0 × 3.0 mm`，`C2.5` 切角 + `C0.4` 微倒角，美国樱桃木双功率 CO2 激光雕刻（浅雕 15% 棘角蛛足直连闭合蛛网 + 深雕 75% 弓长棘腹蛛 V2-B / `SPINE-75 MK.I` / `1/1`），背面 `(46.0, 8.0)` 处纯激光浅雕 `Ø6.2 × 0.5 mm` 浅坑粘 `Ø6 × 0.4~0.5 mm` 超薄引磁片（零烧穿，按左起右翘翘板磁吸快拆）。
 - **分体帐篷倾角方案**：外贴**耐尔金隐形迷你折叠垫脚**（收平便携，展开 10~15° 护腕倾角）。
 
 ---
@@ -46,8 +48,8 @@
   - **主控/充电支路（`≤ 0.5A`）**：`BATT_FUSED` → `SS-12D00G3` → `SuperMini B+`（彻底杜绝大电流烤开关）
   - **RGB 支路（`4A` 额定）**：`BATT_FUSED` 直连 `AO3401A`（由 `P0.08 → 2N7002` 控制），关灯或拨断开关时漏电 `< 1 μA`；ZMK 固件限制 `BRT_MAX=50%`（峰值电流 `< 0.9A`）
 - **统一总预算**（与 `bom/BOM_Summary.md` / `bom/taobao_shopping_list.csv` 100% 一致）：
-  - **首把全包实付**：**¥955**（含 2 套贴片拼板 PCB、6 层亚克力、Poron 棉、樱桃木激光铭牌、耐尔金支架与一拖二主动 Hub 键盘线）
-  - **单把净成本**（扣除多出 1 套备用贴片 PCB ¥95）：**¥860**（纯键盘本体不含外挂支架/线材 ≈ **¥795**）
+  - **首把全包实付**：**¥960**（含 2 套贴片拼板 PCB、5 层亚克力、左右 FR4 定位板 Gerber、Poron 棉、樱桃木激光铭牌、完整螺丝包、耐尔金支架与一拖二主动 Hub 键盘线）
+  - **单把净成本**（扣除多出 1 套备用贴片 PCB ¥95）：**¥865**（纯键盘本体不含外挂支架/线材 ≈ **¥800**）
 
 ---
 
@@ -67,12 +69,14 @@
   - 拼板一键省钱包（首选）：`hardware/kicad/production/split75_panel/`
   - 左右独立分板包：`hardware/kicad/production/split75_left/`、`hardware/kicad/production/split75_right/`
 
-### 4.3 结构加工图纸（DXF / STL / SVG）
-- **1.2mm FR4 定位板（14.0mm + 微逃刀）**：`hardware/case/plate_left_1.2mm.dxf`、`plate_right_1.2mm.dxf`
+### 4.3 结构加工图纸（DXF / Gerber / STL / SVG）
+- **1.2mm FR4 定位板（14.0mm + 微逃刀）**：
+  - 嘉立创直接下单 Gerber 包（KiCad DRC 0 错）：`hardware/case/plate_fr4_gerbers/SPINE75_plate_{left,right}_1.2mm_gerbers.zip`
+  - 原始 DXF：`hardware/case/plate_left_1.2mm.dxf`、`plate_right_1.2mm.dxf`
 - **2.0mm Poron 夹心消音棉**：`hardware/case/foam_poron_2mm.dxf`
-- **全 3mm 亚克力 6 层堆叠 DXF**：`acrylic_L1_bottom_3mm.dxf`（×1）、`acrylic_L2_lower_mid_3mm_x2.dxf`（×2）、`acrylic_L3_L4_upper_mid_3mm_x2.dxf`（×2）、`acrylic_L5_top_bezel_3mm.dxf`（×1）
-- **30° SLA 额头罩水密 STL**：`hardware/case/3d_print/forehead_left_30deg.stl`、`forehead_right_30deg.stl`
-- **`SPINE-75` 美国樱桃木铭牌（V4-C）**：`hardware/case/nameplate/SPINE75_cherry_60x16x3mm.{dxf,svg,stl}`
+- **全 3mm 亚克力 5 层零干涉堆叠 DXF**：`acrylic_L1_bottom_3mm.dxf`（×1）、`acrylic_L2A_magnet_mid_3mm.dxf`（×1）、`acrylic_L2B_pcb_relief_3mm.dxf`（×1）、`acrylic_L3_upper_mid_3mm.dxf`（×1）、`acrylic_L5_top_bezel_3mm.dxf`（×1）
+- **30° SLA 额头罩水密 STL（V2 盲孔 + 全器件净空校验通过）**：`hardware/case/3d_print/forehead_left_30deg.stl`、`forehead_right_30deg.stl`
+- **`SPINE-75` 美国樱桃木铭牌（V4-C · 背面 0.5mm 浅雕引磁片）**：`hardware/case/nameplate/SPINE75_cherry_60x16x3mm.{dxf,svg,stl}`
 
 ### 4.4 ZMK v0.3 固件仓库（仓库根目录直接触发 GitHub Actions）
 - `.github/workflows/build.yml`、`build.yaml`、`config/west.yml`（已锁定 `ZMK v0.3` + `zmk-nice-oled` 具体 commit `84a98807`）

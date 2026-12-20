@@ -1,22 +1,32 @@
 """
-Step 3 Upgraded Mechanical Enclosure Generator for Split75-ChocV2 (SPINE-75):
+Step 3 Upgraded Mechanical Enclosure Generator for Split75-ChocV2 (SPINE-75) — V2 Audit-Hardened:
   - All outer keyboard corners feature C3.0 x 45 deg mecha chamfers matching SPINE-75 nameplate!
-  - Unified 3.0mm acrylic stackup (eliminates fragile 2mm sheets & guarantees 4.15mm puncture-proof battery bay!):
-      * L1 Bottom Plate (3mm x 1):     z = 0.0..3.0mm   (solid floor + Ø3mm reset pinholes + engraved 304065 battery guide)
-      * L2 Battery/Magnet Mid (3mmx2): z = 3.0..9.0mm   (6.0mm deep closed O-ring: 1.85mm hotswap sockets + 4.15mm net bay
-                                                          for 3.0-3.3mm 304065/305065 LiPo + 0.5mm Poron anti-puncture pad
-                                                          + 6x 10.2x3.2mm magnet pockets!)
-      * L3/L4 Upper Mid (3mm x 2):     z = 9.0..15.0mm  (encloses 1.6mm PCB + 2.2mm Choc V2 gap + 1.2mm FR4 plate;
-                                                          R2.0 anti-crack inner fillet + 0.8mm breakaway shipping tabs!)
-      * L5 Top Key Bezel (3mm x 1):    z = 15.0..18.0mm (frames 6-row keycaps, flush-butting 30deg 3D forehead hoods;
-                                                          leave off for sleek 15.0mm floating low-profile look!)
-  - Watertight Manifold 3D-Printed 30-deg SLA Forehead Hoods (hardware/case/3d_print/) with matching C3.0 outer chamfers!
+  - Unified 3.0mm acrylic stackup (5 sheets total -> exact 17.0mm finished key-area height,
+    exact 2.20mm Choc V2 switch gap, and 4.15mm puncture-proof battery bay!):
+      * L1 Bottom Plate (3mm x 1):     z =  0.0..3.0mm  (solid floor + Ø3mm reset pinholes + engraved 304065 battery guide)
+      * L2 Battery/Magnet Mid (3mmx2): z =  3.0..9.0mm  (6.0mm deep closed O-ring: 1.85mm hotswap sockets + 4.15mm net bay
+                                                         for 3.0-3.3mm 304065/305065 LiPo + 0.5mm Poron anti-puncture pad
+                                                         + 6x 10.2x3.2mm magnet pockets!)
+      * L3 Upper Mid (3mm x 1):        z =  9.0..12.0mm (KEY-AREA ONLY, trimmed cleanly at y=-2.5mm so forehead hood drops
+                                                         flush onto L2 with ZERO 6mm collision! Add 0.8mm M2 silicone O-ring
+                                                         on top -> 3.8mm total = 1.6mm PCB + exact 2.20mm Choc V2 gap!)
+      * 1.2mm FR4 Plate (key-area):    z = 12.8..14.0mm (supported on L3 + 0.8mm O-rings; 2.0mm Poron foam inside 2.2mm gap)
+      * L5 Top Key Bezel (3mm x 1):    z = 14.0..17.0mm (frames 6-row keycaps, flush-butting 30deg 3D forehead hoods;
+                                                         leave off for sleek 14.0mm floating low-profile look!)
+  - Watertight Manifold 3D-Printed 30-deg SLA Forehead Hoods (hardware/case/3d_print/):
+      * Sits flush on L2 (z_hood=0 -> z=9.0mm) on outer flanks, with exact z_bot=1.65mm PCB clearance step over PCB footprint!
+      * Front lip z_top=8.5mm (z_case=17.5mm, flush with L5 17.0mm) rising 30deg to 27.5mm (z_case=36.5mm) — gives SuperMini MCU
+        front edge +1.8mm positive ceiling clearance!
+      * Sculpted 45deg-beveled mecha shroud over Left TTC 11mm Mouse Encoder (+1.2mm positive clearance over 15.8mm encoder body!)
+      * ALL 10 M2 mounting points are bottom-opening Ø3.3 x 4.5mm BLIND sockets for glue-in brass knurled inserts
+        (ZERO holes piercing the 30deg top surface; safe for thermoset SLA resin — glue with AB/CA, do NOT heat-set!)
+      * Internal alignment rim around Left 1.3" SH1106 OLED seat so OLED PCB drops cleanly in without twisting!
 """
 
 import math
 import struct
 from pathlib import Path
-from typing import List, Tuple
+from typing import Dict, List, Tuple
 
 import ezdxf
 import numpy as np
@@ -36,6 +46,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DIR_ACRYLIC = ROOT / "hardware" / "case" / "acrylic"
 DIR_3D = ROOT / "hardware" / "case" / "3d_print"
 DIR_ACRYLIC.mkdir(parents=True, exist_ok=True)
+DIR_3D.mkdir(parents=True, exist_ok=True)
 
 OUTER_CHAMFER = 3.0
 
@@ -73,7 +84,6 @@ def add_segmented_cut_with_tabs(msp, p1: Tuple[float, float], p2: Tuple[float, f
         msp.add_line((round(x1, 4), round(-y1, 4)), (round(x2, 4), round(-y2, 4)), dxfattribs={"layer": layer})
         return
     ux, uy = (x2 - x1) / length, (y2 - y1) / length
-    # Place tabs evenly spaced along the interior cut line
     tab_centers = [(i + 1) / (n_tabs + 1) * length for i in range(n_tabs)]
     cur = 0.0
     for tc in tab_centers:
@@ -90,7 +100,7 @@ def add_segmented_cut_with_tabs(msp, p1: Tuple[float, float], p2: Tuple[float, f
 
 
 # ==============================================================================
-# 1. Upgraded All-3mm Laser-Cut Acrylic Stackup DXFs (C3.0 Chamfer + Shipping Tabs!)
+# 1. Upgraded All-3mm Laser-Cut Acrylic Stackup DXFs (5 Sheets Total, Zero Collision!)
 # ==============================================================================
 def get_inner_cavity_poly(side: str, wall_outer: float, wall_seam: float, y_top_in: float, y_bot_in: float) -> List[Tuple[float, float]]:
     def inset_seam(dx_seam: float, dx_wall: float) -> List[Tuple[float, float]]:
@@ -114,8 +124,14 @@ def generate_acrylic_layers():
     holes = build_mounting_holes()
     mags = build_magnets()
 
-    # Remove deprecated files if they still exist
-    for old_name in ("acrylic_L3_upper_mid_2mm.dxf", "acrylic_L4_top_bezel_3mm.dxf", "acrylic_L2_lower_mid_3mm.dxf"):
+    # Remove deprecated/superseded files cleanly so only exact cut-ready DXFs remain
+    for old_name in (
+        "acrylic_L3_upper_mid_2mm.dxf",
+        "acrylic_L4_top_bezel_3mm.dxf",
+        "acrylic_L2_lower_mid_3mm.dxf",
+        "acrylic_L2_lower_mid_3mm_x2.dxf",
+        "acrylic_L3_L4_upper_mid_3mm_x2.dxf",
+    ):
         old_f = DIR_ACRYLIC / old_name
         if old_f.exists():
             old_f.unlink()
@@ -143,83 +159,139 @@ def generate_acrylic_layers():
         msp1.add_circle((fx, -fy), radius=4.0, dxfattribs={"layer": "ENGRAVE_FEET"})
     p1 = DIR_ACRYLIC / "acrylic_L1_bottom_3mm.dxf"; doc1.saveas(p1)
 
-    # --- Layer 2 (CUT 2 SETS OF 3mm -> 6.0mm Deep!): Battery Bay + 6x 10.2x3.2mm Magnet Pockets ---
-    #     6.0mm total cavity - 1.85mm CPG135001S30 hotswap socket protrusion = 4.15mm net clearance!
-    #     Fits 0.5mm anti-puncture Poron/barley pad + 3.0-3.3mm 304065 (780mAh) or 305065 (1000mAh) safely!
-    doc2 = ezdxf.new("R2010"); doc2.units = ezdxf.units.MM; msp2 = doc2.modelspace()
-    doc2.layers.add("CUT_OUTLINE", color=7)
-    doc2.layers.add("CUT_CAVITY", color=5)
-    doc2.layers.add("CUT_MAGNET_POCKETS", color=1)
-    doc2.layers.add("CUT_HOLES", color=3)
+    # --- Layer 2A (3mm x 1, z=3..6mm): Closed O-Ring Battery Bay + 6x 10.2x3.2mm Magnet Pockets + Reset Pinholes ---
+    #     Sits 3.0mm BELOW PCB bottom -> clears ALL B.Cu SMD diodes/caps & 1.85mm hotswap sockets completely!
+    doc2a = ezdxf.new("R2010"); doc2a.units = ezdxf.units.MM; msp2a = doc2a.modelspace()
+    doc2a.layers.add("CUT_OUTLINE", color=7)
+    doc2a.layers.add("CUT_CAVITY", color=5)
+    doc2a.layers.add("CUT_MAGNET_POCKETS", color=1)
+    doc2a.layers.add("CUT_HOLES", color=3)
     for side in ("L", "R"):
-        add_poly(msp2, get_case_outline(side, OUTER_CHAMFER), "CUT_OUTLINE")
+        add_poly(msp2a, get_case_outline(side, OUTER_CHAMFER), "CUT_OUTLINE")
         cav = get_inner_cavity_poly(side, wall_outer=7.5, wall_seam=5.2, y_top_in=CASE_Y_MIN + 6.0, y_bot_in=CASE_Y_MAX - 7.5)
-        add_poly(msp2, cav, "CUT_CAVITY")
+        add_poly(msp2a, cav, "CUT_CAVITY")
+        # Clear Ø4.0mm vertical pass-through hole directly aligned with L1 reset pinhole & B.Cu TS-1187A reset switch!
+        rst = mods[f"{side}_RST_SW"]
+        msp2a.add_circle((round(rst.cx, 4), round(-rst.cy, 4)), radius=2.00, dxfattribs={"layer": "CUT_HOLES"})
     for mg in mags:
         hw, hh = (mg.w + 0.2) / 2.0, (mg.h + 0.2) / 2.0
-        add_poly(msp2, rect_pts(mg.cx - hw, mg.cy - hh, mg.cx + hw, mg.cy + hh), "CUT_MAGNET_POCKETS")
+        add_poly(msp2a, rect_pts(mg.cx - hw, mg.cy - hh, mg.cx + hw, mg.cy + hh), "CUT_MAGNET_POCKETS")
     for h in holes:
         if h.purpose == "case_m2":
-            msp2.add_circle((round(h.cx, 4), round(-h.cy, 4)), radius=M2_HOLE_DIA / 2.0, dxfattribs={"layer": "CUT_HOLES"})
-    p2 = DIR_ACRYLIC / "acrylic_L2_lower_mid_3mm_x2.dxf"; doc2.saveas(p2)
+            msp2a.add_circle((round(h.cx, 4), round(-h.cy, 4)), radius=M2_HOLE_DIA / 2.0, dxfattribs={"layer": "CUT_HOLES"})
+    p2a = DIR_ACRYLIC / "acrylic_L2A_magnet_mid_3mm.dxf"; doc2a.saveas(p2a)
 
-    # --- Layer 3 & 4 (CUT 2 SETS OF 3mm!): Upper Mid Frame + Switch Spacer ---
-    #     Features:
-    #       1. Upgraded to rigid 3.0mm (cut qty=2 -> total 6.0mm supporting 1.2mm FR4 plate flush at z=12.0mm!)
-    #       2. C3.0 outer mecha chamfers + R2.0 inner stress-relief corner fillet (anti-crack!)
-    #       3. Full rectangular shipping carrier kept attached via 0.8mm breakaway micro-tabs so Taobao express
-    #          ships it as a solid unbreakable rectangle; user snaps off center scrap cleanly by hand!
+    # --- Layer 2B (3mm x 1, z=6..9mm): PCB-Support Upper Battery Frame with Full B.Cu / THT Relief! ---
+    #     CRITICAL AUDIT FIX:
+    #       1. Opens key-area split seam cleanly so ZERO seam-side B.Cu diodes (D_L7/14/20/26/32) or caps (C_R1/14/18)
+    #          ever touch solid acrylic! (Retains 0.8mm breakaway shipping tabs so Taobao ships as an unbreakable closed sheet!)
+    #       2. Steps top inner cavity back around SW_PWR (THT pins), MCU (rear socket pins), and SW_RST (B.Cu switch)
+    #          so ZERO bottom-side components are crushed and the reset pin reaches SW_RST_L/R cleanly!
+    doc2b = ezdxf.new("R2010"); doc2b.units = ezdxf.units.MM; msp2b = doc2b.modelspace()
+    doc2b.layers.add("CUT_OUTLINE", color=7)
+    doc2b.layers.add("CUT_INNER_TABS", color=5)
+    doc2b.layers.add("CUT_HOLES", color=3)
+    c = OUTER_CHAMFER
+    r_in = 2.0
+    y_bot_2b = CASE_Y_MAX - 7.5   # 114.3 mm
+    y_top_2b = CASE_Y_MIN + 6.0   # -36.5 mm (keeps all 6 rear M2 holes @ y=-39.5 solid!)
+    y_rel_2b = CASE_Y_MIN + 1.2   # -41.3 mm (deep relief pocket for SW_PWR @ -39.5, MCU rear pins, SW_RST @ -38.5!)
+
+    # Left L2B: solid outer wall (x=-7.5..0.0), bottom wall (y=114.3..121.8), top wall with relief bay x=[40.0..79.5]
+    # (safely clear of L_M2_TL @ -3.75 and L_M2_TM @ 82.0!), open along split seam (kept intact via shipping tabs!)
+    add_poly(msp2b, get_case_outline("L", c), "CUT_OUTLINE")
+    l2b_x_in = 0.0
+    l2b_top_cut = [
+        (7.00 * U - SEAM_HALF_GAP, y_top_2b),
+        (79.5, y_top_2b),
+        (79.5, y_rel_2b),
+        (40.0, y_rel_2b),
+        (40.0, y_top_2b),
+        (l2b_x_in + r_in, y_top_2b),
+    ]
+    add_poly(msp2b, l2b_top_cut, "CUT_INNER_TABS", close=False)
+    add_poly(msp2b, arc_pts(l2b_x_in + r_in, y_top_2b + r_in, r_in, 270.0, 180.0, 8), "CUT_INNER_TABS", close=False)
+    add_segmented_cut_with_tabs(msp2b, (l2b_x_in, y_top_2b + r_in), (l2b_x_in, y_bot_2b - r_in), n_tabs=2, tab_w=0.8, layer="CUT_INNER_TABS")
+    add_poly(msp2b, arc_pts(l2b_x_in + r_in, y_bot_2b - r_in, r_in, 180.0, 90.0, 8), "CUT_INNER_TABS", close=False)
+    add_segmented_cut_with_tabs(msp2b, (l2b_x_in + r_in, y_bot_2b), (7.25 * U - SEAM_HALF_GAP, y_bot_2b), n_tabs=2, tab_w=0.8, layer="CUT_INNER_TABS")
+
+    # Right L2B: solid outer wall (x=304.8..312.3), bottom wall (y=114.3..121.8), top wall with relief bay x=[216.0..260.5]
+    # (safely clear of R_M2_TM @ 213.0 and R_M2_TR @ 308.55!), open along split seam (kept intact via shipping tabs!)
+    add_poly(msp2b, get_case_outline("R", c), "CUT_OUTLINE")
+    r2b_x_in = 304.8
+    r2b_top_cut = [
+        (7.00 * U + SEAM_HALF_GAP, y_top_2b),
+        (216.0, y_top_2b),
+        (216.0, y_rel_2b),
+        (260.5, y_rel_2b),
+        (260.5, y_top_2b),
+        (r2b_x_in - r_in, y_top_2b),
+    ]
+    add_poly(msp2b, r2b_top_cut, "CUT_INNER_TABS", close=False)
+    add_poly(msp2b, arc_pts(r2b_x_in - r_in, y_top_2b + r_in, r_in, 270.0, 360.0, 8), "CUT_INNER_TABS", close=False)
+    add_segmented_cut_with_tabs(msp2b, (r2b_x_in, y_top_2b + r_in), (r2b_x_in, y_bot_2b - r_in), n_tabs=2, tab_w=0.8, layer="CUT_INNER_TABS")
+    add_poly(msp2b, arc_pts(r2b_x_in - r_in, y_bot_2b - r_in, r_in, 0.0, 90.0, 8), "CUT_INNER_TABS", close=False)
+    add_segmented_cut_with_tabs(msp2b, (r2b_x_in - r_in, y_bot_2b), (7.25 * U + SEAM_HALF_GAP, y_bot_2b), n_tabs=2, tab_w=0.8, layer="CUT_INNER_TABS")
+
+    for h in holes:
+        if h.purpose == "case_m2":
+            msp2b.add_circle((round(h.cx, 4), round(-h.cy, 4)), radius=M2_HOLE_DIA / 2.0, dxfattribs={"layer": "CUT_HOLES"})
+    p2b = DIR_ACRYLIC / "acrylic_L2B_pcb_relief_3mm.dxf"; doc2b.saveas(p2b)
+
+    # --- Layer 3 (CUT 1 SET OF 3mm — KEY-AREA ONLY, y=-2.5..121.8mm!): PCB-Surround Upper Mid Frame ---
+    #     CRITICAL AUDIT FIX:
+    #       1. Trimmed cleanly at y=FOREHEAD_Y_BOT (-2.5mm) so the 30deg forehead hood seats flush onto L2
+    #          (z=9.0mm) with ZERO 6mm rear collision!
+    #       2. Cut QTY=1 (3.0mm) + 0.8mm M2 silicone O-ring = 3.8mm total above L2 -> matches
+    #          1.6mm PCB + exact 2.20mm Kailh Choc V2 switch gap (bottom of 1.2mm FR4 plate sits at z=12.8mm)!
+    #       3. Keeps R2.0 inner stress-relief fillet + 0.8mm breakaway shipping tabs!
     doc3 = ezdxf.new("R2010"); doc3.units = ezdxf.units.MM; msp3 = doc3.modelspace()
     doc3.layers.add("CUT_OUTLINE", color=7)
-    doc3.layers.add("CUT_INNER_TABS", color=5)   # Cut line with 0.8mm breakaway shipping tabs!
+    doc3.layers.add("CUT_INNER_TABS", color=5)
     doc3.layers.add("CUT_HOLES", color=3)
     c = OUTER_CHAMFER
-    r_in = 2.0  # Inner corner stress-relief radius!
+    r_in = 2.0
 
-    # Left L3/L4 (ships inside solid outer bounding contour, broken away cleanly at 0.8mm micro-tabs)
-    lx_in, ly_in = -2.3, 115.6
+    # Left L3 (key-area only: y = -2.5 .. 121.8)
+    l3_outer = [(CASE_X_MIN, FOREHEAD_Y_BOT), (7.00 * U - SEAM_HALF_GAP, FOREHEAD_Y_BOT)] + \
+               get_seam_polyline(-SEAM_HALF_GAP)[1:] + \
+               [(CASE_X_MIN + c, CASE_Y_MAX), (CASE_X_MIN, CASE_Y_MAX - c)]
+    add_poly(msp3, l3_outer, "CUT_OUTLINE")
+    lx_in, ly_in = -2.3, 115.6  # Clears PCB outer edge (-2.0, 115.3) by 0.3mm!
     l_seam_bot = 7.25 * U - SEAM_HALF_GAP
-    # Outer shipping perimeter (keeps full Left case outline intact during shipping!)
-    add_poly(msp3, get_case_outline("L", c), "CUT_OUTLINE")
-    # Inner separation cut with 0.8mm tabs (vertical side: 2 tabs; bottom side: 2 tabs) + smooth R2.0 inner fillet!
-    add_segmented_cut_with_tabs(msp3, (lx_in, CASE_Y_MIN), (lx_in, ly_in - r_in), n_tabs=2, tab_w=0.8, layer="CUT_INNER_TABS")
+    add_segmented_cut_with_tabs(msp3, (lx_in, FOREHEAD_Y_BOT), (lx_in, ly_in - r_in), n_tabs=2, tab_w=0.8, layer="CUT_INNER_TABS")
     add_poly(msp3, arc_pts(lx_in + r_in, ly_in - r_in, r_in, 180.0, 90.0, 8), "CUT_INNER_TABS", close=False)
     add_segmented_cut_with_tabs(msp3, (lx_in + r_in, ly_in), (l_seam_bot, ly_in), n_tabs=2, tab_w=0.8, layer="CUT_INNER_TABS")
 
-    # Right L3/L4
-    rx_in, ry_in = 307.1, 115.6
+    # Right L3 (key-area only: y = -2.5 .. 121.8)
+    r3_outer = [(7.00 * U + SEAM_HALF_GAP, FOREHEAD_Y_BOT)] + \
+               get_seam_polyline(+SEAM_HALF_GAP)[1:] + \
+               [(CASE_X_MAX - c, CASE_Y_MAX), (CASE_X_MAX, CASE_Y_MAX - c), (CASE_X_MAX, FOREHEAD_Y_BOT)]
+    add_poly(msp3, r3_outer, "CUT_OUTLINE")
+    rx_in, ry_in = 307.1, 115.6  # Clears Right PCB outer edge (306.8, 115.3) by 0.3mm!
     r_seam_bot = 7.25 * U + SEAM_HALF_GAP
-    add_poly(msp3, get_case_outline("R", c), "CUT_OUTLINE")
-    add_segmented_cut_with_tabs(msp3, (rx_in, CASE_Y_MIN), (rx_in, ry_in - r_in), n_tabs=2, tab_w=0.8, layer="CUT_INNER_TABS")
+    add_segmented_cut_with_tabs(msp3, (rx_in, FOREHEAD_Y_BOT), (rx_in, ry_in - r_in), n_tabs=2, tab_w=0.8, layer="CUT_INNER_TABS")
     add_poly(msp3, arc_pts(rx_in - r_in, ry_in - r_in, r_in, 0.0, 90.0, 8), "CUT_INNER_TABS", close=False)
     add_segmented_cut_with_tabs(msp3, (rx_in - r_in, ry_in), (r_seam_bot, ry_in), n_tabs=2, tab_w=0.8, layer="CUT_INNER_TABS")
 
     for h in holes:
-        if h.purpose == "case_m2" and (h.cx < -2.5 or h.cx > 307.3 or h.cy > 116.0):
+        if h.purpose == "case_m2" and h.cy >= FOREHEAD_Y_BOT + 1.0:
             msp3.add_circle((round(h.cx, 4), round(-h.cy, 4)), radius=M2_HOLE_DIA / 2.0, dxfattribs={"layer": "CUT_HOLES"})
-    p3 = DIR_ACRYLIC / "acrylic_L3_L4_upper_mid_3mm_x2.dxf"; doc3.saveas(p3)
+    p3 = DIR_ACRYLIC / "acrylic_L3_upper_mid_3mm.dxf"; doc3.saveas(p3)
 
-    # --- Layer 5: 3mm Top Key-Area Bezel (C3.0 outer chamfers + R2.0 inner fillet + 0.8mm shipping tabs!) ---
+    # --- Layer 5: 3mm Top Key-Area Bezel (sits on 1.2mm FR4 Plate: z=14.0..17.0mm, flush with 30deg forehead lip!) ---
     doc5 = ezdxf.new("R2010"); doc5.units = ezdxf.units.MM; msp5 = doc5.modelspace()
     doc5.layers.add("CUT_OUTLINE", color=7)
     doc5.layers.add("CUT_INNER_TABS", color=5)
     doc5.layers.add("CUT_HOLES", color=3)
 
-    # Left L5 full plate shipping outline (y = -2.5 .. 121.8) + tabbed inner cutout
-    l5_outer = [(CASE_X_MIN, FOREHEAD_Y_BOT), (7.00 * U - SEAM_HALF_GAP, FOREHEAD_Y_BOT)] + \
-               get_seam_polyline(-SEAM_HALF_GAP)[1:] + \
-               [(CASE_X_MIN + c, CASE_Y_MAX), (CASE_X_MIN, CASE_Y_MAX - c)]
-    add_poly(msp5, l5_outer, "CUT_OUTLINE")
+    add_poly(msp5, l3_outer, "CUT_OUTLINE")
     l5_xin, l5_yin = -0.4, KEY_GRID_H + 0.4
     add_segmented_cut_with_tabs(msp5, (l5_xin, FOREHEAD_Y_BOT), (l5_xin, l5_yin - r_in), n_tabs=2, tab_w=0.8, layer="CUT_INNER_TABS")
     add_poly(msp5, arc_pts(l5_xin + r_in, l5_yin - r_in, r_in, 180.0, 90.0, 8), "CUT_INNER_TABS", close=False)
     add_segmented_cut_with_tabs(msp5, (l5_xin + r_in, l5_yin), (l_seam_bot, l5_yin), n_tabs=2, tab_w=0.8, layer="CUT_INNER_TABS")
 
-    # Right L5
-    r5_outer = [(7.00 * U + SEAM_HALF_GAP, FOREHEAD_Y_BOT)] + \
-               get_seam_polyline(+SEAM_HALF_GAP)[1:] + \
-               [(CASE_X_MAX - c, CASE_Y_MAX), (CASE_X_MAX, CASE_Y_MAX - c), (CASE_X_MAX, FOREHEAD_Y_BOT)]
-    add_poly(msp5, r5_outer, "CUT_OUTLINE")
+    add_poly(msp5, r3_outer, "CUT_OUTLINE")
     r5_xin, r5_yin = KEY_GRID_W + 0.4, KEY_GRID_H + 0.4
     add_segmented_cut_with_tabs(msp5, (r5_xin, FOREHEAD_Y_BOT), (r5_xin, r5_yin - r_in), n_tabs=2, tab_w=0.8, layer="CUT_INNER_TABS")
     add_poly(msp5, arc_pts(r5_xin - r_in, r5_yin - r_in, r_in, 0.0, 90.0, 8), "CUT_INNER_TABS", close=False)
@@ -230,16 +302,11 @@ def generate_acrylic_layers():
             msp5.add_circle((round(h.cx, 4), round(-h.cy, 4)), radius=M2_HOLE_DIA / 2.0, dxfattribs={"layer": "CUT_HOLES"})
     p5 = DIR_ACRYLIC / "acrylic_L5_top_bezel_3mm.dxf"; doc5.saveas(p5)
 
-    render_acrylic_preview_svg([p1, p2, p3, p5])
-    return [p1, p2, p3, p5]
+    render_acrylic_preview_svg([p1, p2a, p2b, p3, p5])
+    return [p1, p2a, p2b, p3, p5]
 
 
 def generate_poron_foam_dxf() -> Path:
-    """
-    Generate 2.0mm Poron / IXPE Switch Plate Foam DXF (sits cleanly between 1.2mm FR4 Plate
-    and 1.6mm PCB inside the exact 2.20mm Choc V2 gap, eliminating acrylic hollow sound!).
-    Outer boundary matches PCB key-area footprint (inset inside acrylic L3/L4 frame, clear of M2 standoffs).
-    """
     keys = build_keys()
     doc = ezdxf.new("R2010")
     doc.units = ezdxf.units.MM
@@ -249,7 +316,6 @@ def generate_poron_foam_dxf() -> Path:
     doc.layers.add("STAB_CUTOUTS", color=6)
 
     for side in ("L", "R"):
-        # Trim PCB outline vertically to key area only (y from -1.0mm to 115.0mm)
         pcb_pts = get_pcb_outline(side)
         foam_pts = [(x, max(-1.0, min(115.0, y))) for (x, y) in pcb_pts]
         add_poly(msp, foam_pts, "FOAM_OUTLINE")
@@ -259,7 +325,6 @@ def generate_poron_foam_dxf() -> Path:
             for poly in stabilized_2u_plate_cutout_polys(k.cx, k.cy):
                 add_poly(msp, poly, "STAB_CUTOUTS")
         else:
-            # 14.0 x 14.0 mm easy drop-in switch clearance for 2.0mm Poron foam (clean square, no dogbones needed in foam)
             add_poly(msp, switch_rect_pts(k.cx, k.cy, size=14.0, corner_relief=0.0), "SWITCH_CUTOUTS")
 
     out_path = ROOT / "hardware" / "case" / "foam_poron_2mm.dxf"
@@ -270,25 +335,30 @@ def generate_poron_foam_dxf() -> Path:
 def render_acrylic_preview_svg(dxf_paths: List[Path]):
     dwg = svgwrite.Drawing(
         str(DIR_ACRYLIC / "acrylic_stackup_preview.svg"),
-        size=("1100px", "645px"), viewBox="0 0 1100 645"
+        size=("1100px", "935px"), viewBox="0 0 1100 935"
     )
-    dwg.add(dwg.rect((0, 0), (1100, 645), fill="#0f172a"))
+    dwg.add(dwg.rect((0, 0), (1100, 935), fill="#0f172a"))
     dwg.add(dwg.text(
-        "SPINE-75 升级版全 3mm 亚克力堆叠总览（C3.0 机甲外斜切 + R2 内防裂圆角 + 0.8mm 快递防断微连筋）",
-        insert=(30, 32), fill="#f8fafc", font_size="15.5px", font_weight="bold", font_family="Segoe UI, Microsoft YaHei, sans-serif"
+        "SPINE-75 V2 全 3mm 亚克力 5 层零干涉堆叠（L2A 磁铁 + L2B 底层元件避让 + L3 额头切齐 + L5 上盖）",
+        insert=(30, 32), fill="#f8fafc", font_size="15.0px", font_weight="bold", font_family="Segoe UI, Microsoft YaHei, sans-serif"
     ))
     titles = [
-        "L1 底板 (3mm × 1) — C3.0斜切 + 复位针孔 + 304065电池贴位框",
-        "L2 电池/磁铁下中框 (3mm × 2层=6mm!) — 4.15mm防穿刺净空 + 6磁铁槽",
-        "L3/L4 上中框 (3mm × 2层) — 带0.8mm防断微连筋(到货手掰去芯)",
-        "L5 上盖键区边框 (3mm × 1) — 带0.8mm防断微连筋(平接30°额头)",
+        "L1 底板 (3mm × 1, z=0..3) — C3.0斜切 + 复位针孔 + 304065电池框",
+        "L2A 磁铁下中框 (3mm × 1, z=3..6) — 封闭O型框 + 6磁铁槽 + 复位穿孔",
+        "L2B 元件避让中框 (3mm × 1, z=6..9) — 顶墙/中缝让位全部底层器件，零顶撞",
+        "L3 键区上中框 (3mm × 1, z=9..12) — 额头切齐零干涉 + 配0.8mm O圈托定位板",
+        "L5 上盖边框 (3mm × 1, z=14..17) — 压住1.2mm定位板，平接30°额头前唇",
     ]
     colors = {
-        "CUT_OUTLINE": "#38bdf8", "CUT_CAVITY": "#a78bfa", "CUT_INNER_TABS": "#f472b6",
-        "CUT_MAGNET_POCKETS": "#ef4444", "CUT_HOLES": "#facc15", "ENGRAVE_FEET": "#22c55e",
+        "CUT_OUTLINE": "#38bdf8",
+        "CUT_CAVITY": "#f59e0b",
+        "CUT_INNER_TABS": "#a855f7",
+        "CUT_MAGNET_POCKETS": "#ef4444",
+        "CUT_HOLES": "#4ade80",
+        "ENGRAVE_FEET": "#64748b",
         "ENGRAVE_BATT": "#fb923c",
     }
-    positions = [(30, 65), (565, 65), (30, 358), (565, 358)]
+    positions = [(30, 65), (565, 65), (30, 358), (565, 358), (298, 651)]
     sc = 1.48
 
     for dxf_p, ttl, (ox, oy) in zip(dxf_paths, titles, positions):
@@ -314,7 +384,7 @@ def render_acrylic_preview_svg(dxf_paths: List[Path]):
 
 
 # ==============================================================================
-# 2. Watertight Manifold 3D-Printed 30-deg SLA Forehead Hoods (with C3.0 outer chamfers!)
+# 2. Watertight Manifold 3D-Printed 30-deg SLA Forehead Hoods (V2 Audit-Hardened!)
 # ==============================================================================
 def build_watertight_heightfield_stl(
     xs: np.ndarray, ys: np.ndarray, solid: np.ndarray,
@@ -322,8 +392,10 @@ def build_watertight_heightfield_stl(
 ) -> dict:
     dx = float(xs[1] - xs[0])
     dy = float(ys[1] - ys[0])
-    tris_v1, tris_v2, tris_v3 = [], [], []
+    # Ensure strictly positive cell thickness anywhere solid=True
+    solid = solid & (z_top > z_bot + 1e-4)
 
+    tris_v1, tris_v2, tris_v3 = [], [], []
     sol_p = np.pad(solid, 1, constant_values=False)
     zb_p = np.pad(z_bot, 1, constant_values=0.0)
     zt_p = np.pad(z_top, 1, constant_values=0.0)
@@ -401,34 +473,44 @@ def build_watertight_heightfield_stl(
             round(float(v1[:, 1].max() - v1[:, 1].min()), 2),
             round(float(v1[:, 2].max() - v1[:, 2].min()), 2),
         ),
+        "min_wall_mm": round(float(np.min(zt - zb)), 2),
     }
 
 
 def generate_forehead_stls():
     """
-    30-degree SLA Forehead Hoods resting atop L4 (z=0 corresponds to z=12.0mm plate seat;
-    front lip matches L5 3mm top bezel at +4.2mm -> starts at 6.5mm for sleek step-up, rises 30deg to 25.0mm!).
-    Outer rear corners carry matching C3.0 x 45 deg mecha chamfer!
+    30-degree SLA Forehead Hoods resting directly on L2 (z_hood=0 -> z_case=9.0mm):
+      - Outer left/right flanks sit flush on L2 (z_bot=0.0mm)
+      - Over PCB zone (x >= -2.3 on L, x <= 307.1 on R): perimeter & bosses start at z_bot=1.65mm
+        (gently clamping the 1.6mm PCB onto L2 with ZERO crushing and ZERO 6mm rear gap!)
+      - Front lip z_top=8.5mm (z_case=17.5mm, visually flush with L5 17.0mm), rising 30deg to 27.5mm (z_case=36.5mm)
+      - Roof shell wall = 2.4mm -> SuperMini MCU front edge gets +1.8mm positive ceiling clearance!
+      - Left TTC 11mm Mouse Encoder (15.8mm tall above PCB) gets a sculpted 45deg-beveled mecha housing blister
+        giving internal ceiling z_hood=18.6mm (17.0mm above PCB -> +1.2mm positive clearance!)
+      - ALL 10 M2 mounting points are bottom-opening Ø3.3 x 4.5mm BLIND sockets for glue-in M2x3x3.2mm knurled
+        brass inserts (ZERO holes piercing the top 30deg surface!)
+      - Left 1.3" SH1106 OLED seat features an internal alignment rim preventing tilt during VHB tape mounting!
     """
     step = 0.40
     fh_depth = abs(CASE_Y_MIN - FOREHEAD_Y_BOT)  # 40.0 mm
     wall_t = 2.8
+    roof_t = 2.4
+    pcb_relief = 1.65
     tan30 = math.tan(math.radians(30.0))
 
     mods = {m.mod_id: m for m in build_forehead_modules()}
     holes = build_mounting_holes()
 
     def build_hood(side: str) -> dict:
-        # Left hood extends +1.4mm at the 2 interlocking registration lugs into Right hood's matching recessed pockets!
-        # Pin #1 (y_stl=11mm): Left lug z=4.0..8.0 locks under Right overhang roof (prevents upward slip + Y lock)
-        # Pin #2 (y_stl=28mm): Left lug z=12.0..16.0 rests atop Right floor shelf (prevents downward slip + Y lock)
         lug_ext = 1.4
         if side == "L":
             x_body_min, x_body_max = CASE_X_MIN, 7.00 * U - SEAM_HALF_GAP
             x_min, x_max = x_body_min, x_body_max + lug_ext
+            over_pcb = lambda xx: xx >= -2.30
         else:
             x_body_min, x_body_max = 7.00 * U + SEAM_HALF_GAP, CASE_X_MAX
             x_min, x_max = x_body_min, x_body_max
+            over_pcb = lambda xx: xx <= 307.10
 
         nx = int(round((x_max - x_min) / step))
         ny = int(round(fh_depth / step))
@@ -440,7 +522,6 @@ def generate_forehead_stls():
 
         solid = np.ones_like(XX, dtype=bool)
         if side == "L":
-            # Mask out the +1.4mm seam extension strip everywhere EXCEPT the 2 male alignment lugs!
             in_ext = XX > x_body_max
             lug1 = in_ext & (np.abs(YY - 11.0) <= 1.5)
             lug2 = in_ext & (np.abs(YY - 28.0) <= 1.5)
@@ -449,14 +530,29 @@ def generate_forehead_stls():
         else:
             solid &= ((x_body_max - XX) + (fh_depth - YY) >= OUTER_CHAMFER)
 
-        z_top = np.clip(6.5 + (YY - 2.0) * tan30, 6.5, 25.0)
+        # Base 30-deg sloped roof: front lip 8.5mm (z_case=17.5mm, flush with L5 17.0mm) -> rear peak 27.5mm
+        z_top = np.clip(8.5 + (YY - 2.0) * tan30, 8.5, 27.5)
+
+        # Sculpted 45deg-beveled mecha encoder blister over Left TTC 11mm Mouse Encoder (15.8mm above PCB -> z_hood=17.45mm)
+        if side == "L":
+            enc = mods["L_ROLLER_ENC"]
+            # Flat plateau covering encoder body (x: enc.cx±4.0, y: enc.cy±6.2) with crisp 45deg chamfered skirts!
+            d_x = np.maximum(0.0, np.abs(XX - enc.cx) - 4.2)
+            d_y = np.maximum(0.0, np.abs(Y_LAY - enc.cy) - 6.2)
+            dist_plateau = np.maximum(d_x, d_y)  # Octagonal/chamfered mecha bevel blend
+            z_blister = 21.0 - dist_plateau * 1.0  # 45-degree sloped bevel skirts down into 30deg main hood!
+            # Keep blister strictly inside hood body (clear of outer C3 chamfer and mouse wheel slot)
+            z_top = np.maximum(z_top, z_blister)
+
+        # Bottom floor: 0.0mm on outer L2 flanks, 1.65mm over PCB footprint, hollowed to (z_top - roof_t) inside cavity
         in_cavity = (
             (XX > x_body_min + wall_t) & (XX < x_body_max - wall_t) &
             (YY > wall_t) & (YY < fh_depth - wall_t)
         )
-        z_bot = np.where(in_cavity, np.maximum(0.0, z_top - 3.2), 0.0)
+        base_floor = np.where(over_pcb(XX), pcb_relief, 0.0)
+        z_bot = np.where(in_cavity, np.maximum(base_floor, z_top - roof_t), base_floor)
 
-        # Apply exact Z heights for the 2 interlocking registration lugs (Left) & matching pockets (Right)
+        # Apply exact Z heights for the 2 interlocking seam registration lugs (Left) & sockets (Right)
         if side == "L":
             in_ext = XX > x_body_max
             lug1 = in_ext & (np.abs(YY - 11.0) <= 1.5)
@@ -469,40 +565,60 @@ def generate_forehead_stls():
             in_sock = XX < (x_body_min + 1.7)
             sock1 = in_sock & (np.abs(YY - 11.0) <= 1.8)
             sock2 = in_sock & (np.abs(YY - 28.0) <= 1.8)
-            # Socket 1: open below z=8.3 so Left Lug 1 (4.0..8.0) slides neatly underneath!
             z_bot = np.where(sock1, np.maximum(z_bot, 8.3), z_bot)
-            # Socket 2: open above z=11.7 so Left Lug 2 (12.0..16.0) rests squarely on top!
             z_top = np.where(sock2, np.minimum(z_top, 11.7), z_top)
 
+        # ALL 10 M2 mounting bosses: solid downward to base_floor, with Ø3.3 x 4.5mm BLIND insert socket
+        # (ZERO holes piercing the top 30deg surface! Glue M2x3x3.2mm knurled brass inserts with AB/CA!)
         for h in holes:
             if h.side == side and h.cy < FOREHEAD_Y_BOT:
                 dist = np.hypot(XX - h.cx, Y_LAY - h.cy)
-                z_bot = np.where(dist <= 3.2, 0.0, z_bot)
-                solid &= (dist >= 1.6)
+                boss_base = pcb_relief if over_pcb(h.cx) else 0.0
+                # Outer boss cylinder (Ø6.6mm) dropping cleanly to boss_base
+                z_bot = np.where(dist <= 3.3, boss_base, z_bot)
+                # Bottom-opening Ø3.3mm x 4.5mm blind socket (capped cleanly >= 1.8mm below z_top!)
+                blind_ceil = np.minimum(boss_base + 4.5, z_top - 1.8)
+                z_bot = np.where(dist <= 1.65, np.maximum(z_bot, blind_ceil), z_bot)
 
+        # Rear wall access arches (above 1.65mm PCB!):
+        #   - Inner rear-wall pocket for full 18.0mm-wide SuperMini nRF52840 body (±9.6mm x 11.5mm tall)
+        #   - Outer visible USB-C plug boot arch: 14.5mm wide x 11.5mm tall (9.85mm net above PCB top!)
+        #   - Slide power switch arch: 11.0mm wide x 9.5mm tall (7.85mm net above PCB top!)
         mcu = mods[f"{side}_MCU"]
         pwr = mods[f"{side}_PWR_SW"]
-        # Rear wall access arches: widened to 14.5x9.5mm for chunky aluminum USB-C plug boots
-        # and 11.0x8.0mm for slide power switch finger clearance!
-        z_bot = np.where((np.abs(XX - mcu.cx) <= 7.25) & (YY >= fh_depth - 4.0), np.maximum(z_bot, 9.5), z_bot)
-        z_bot = np.where((np.abs(XX - pwr.cx) <= 5.50) & (YY >= fh_depth - 4.0), np.maximum(z_bot, 8.0), z_bot)
+        z_bot = np.where((np.abs(XX - mcu.cx) <= 9.60) & (YY >= fh_depth - 4.0) & (YY < fh_depth - 1.4), np.maximum(z_bot, 11.5), z_bot)
+        z_bot = np.where((np.abs(XX - mcu.cx) <= 7.25) & (YY >= fh_depth - 4.0), np.maximum(z_bot, 11.5), z_bot)
+        z_bot = np.where((np.abs(XX - pwr.cx) <= 5.50) & (YY >= fh_depth - 5.5), np.maximum(z_bot, 9.5), z_bot)
 
         if side == "L":
             rs = mods["L_ROLLER_SLOT"]
             solid &= ~((np.abs(XX - rs.cx) <= 5.25) & (np.abs(Y_LAY - rs.cy) <= 12.5))
+
+            # Left 1.3" SH1106 OLED window + recessed seat + internal 1.5mm guide rim (prevents tape misalignment!)
             oled = mods["L_OLED"]
             oled_win = (np.abs(XX - oled.cx) <= 15.2) & (np.abs(Y_LAY - oled.cy) <= 7.8)
             solid &= ~oled_win
             oled_seat = (np.abs(XX - oled.cx) <= 18.0) & (np.abs(Y_LAY - oled.cy) <= 15.0) & (~oled_win)
             z_bot = np.where(oled_seat, np.maximum(z_bot, z_top - 2.0), z_bot)
-            return build_watertight_heightfield_stl(
+            # Subtle 1.5mm tall perimeter alignment lip around the 36.0 x 30.0 mm OLED seat
+            oled_rim = (
+                (np.abs(XX - oled.cx) <= 19.6) & (np.abs(Y_LAY - oled.cy) <= 16.4) &
+                (~((np.abs(XX - oled.cx) <= 18.0) & (np.abs(Y_LAY - oled.cy) <= 15.0))) &
+                in_cavity
+            )
+            z_bot = np.where(oled_rim, np.maximum(base_floor + 1.5, z_top - 3.6), z_bot)
+
+            res = build_watertight_heightfield_stl(
                 xs - x_min, ys, solid, z_bot, z_top,
                 DIR_3D / "forehead_left_30deg.stl",
-                "SPINE-75 Left 30deg SLA Forehead Hood C3.0 Chamfer"
+                "SPINE-75 V2 Left 30deg SLA Forehead Hood (Blind Inserts + Enc Shroud)"
             )
         else:
             ec11 = mods["R_EC11"]
             solid &= (np.hypot(XX - ec11.cx, Y_LAY - ec11.cy) >= 11.0)
+
+            # Right interchangeable magnetic seesaw nameplate recess (60.4 x 16.4 x 2.49mm normal depth,
+            # original Ø6.2x2.0mm magnet at dx=+16mm + 0.65mm left seesaw slope + Ø2.5mm service eject hole)
             win = mods["R_NAMEPLATE"]
             dx_np = XX - win.cx
             dy_np = (Y_LAY - win.cy) / math.cos(math.radians(30.0))
@@ -517,18 +633,43 @@ def generate_forehead_stls():
             z_top = np.where(in_np, z_top - recess_z, z_top)
             z_bot = np.where(in_np, np.minimum(z_bot, z_top - 1.6), z_bot)
             solid &= (np.hypot(dx_np - 6.0, dy_np) >= 1.25)
-            return build_watertight_heightfield_stl(
+
+            res = build_watertight_heightfield_stl(
                 xs - x_min, ys, solid, z_bot, z_top,
                 DIR_3D / "forehead_right_30deg.stl",
-                "SPINE-75 Right 30deg SLA Forehead Hood C3.0 Chamfer"
+                "SPINE-75 V2 Right 30deg SLA Forehead Hood (Blind Inserts + Seesaw Pocket)"
             )
+
+        # Automated 3D Clearance Verification inside the generated heightfield!
+        # (Note: L_RST_SW / R_RST_SW are B.Cu bottom-mounted tactile switches verified against L2A/L2B!)
+        clearances = {}
+        if side == "L":
+            checks = [
+                ("L_ROLLER_ENC (need >=15.8mm)", mods["L_ROLLER_ENC"], 4.0, 5.2, 15.8),
+                ("L_ROLLER_SW  (need >= 7.2mm)", mods["L_ROLLER_SW"],  2.8, 6.0,  7.2),
+                ("L_MCU        (need >= 5.5mm)", mods["L_MCU"],        9.0, 15.8, 5.5),
+                ("L_PWR_SW     (need >= 5.0mm)", mods["L_PWR_SW"],     4.3,  2.2, 5.0),
+            ]
+        else:
+            checks = [
+                ("R_MCU        (need >= 5.5mm)", mods["R_MCU"],        9.0, 15.8, 5.5),
+                ("R_PWR_SW     (need >= 5.0mm)", mods["R_PWR_SW"],     4.3,  2.2, 5.0),
+            ]
+        for label, m, rx, ry, req in checks:
+            # Exclude far-rear 1.4mm outer skin where only the 14.5mm USB-C plug protrudes
+            mask = (np.abs(XX - m.cx) <= rx) & (np.abs(Y_LAY - m.cy) <= ry) & (YY < fh_depth - 1.4) & solid
+            if np.any(mask):
+                min_z_above_pcb = float(np.min(z_bot[mask]) - 1.60)
+                clearances[label] = (round(min_z_above_pcb, 2), min_z_above_pcb >= req)
+        res["clearances"] = clearances
+        return res
 
     return build_hood("L"), build_hood("R")
 
 
 def main():
     acrylic_files = generate_acrylic_layers()
-    print("Generated Upgraded All-3mm Laser-Cut Acrylic DXFs (C3.0 Chamfer + R2 Fillet + 0.8mm Shipping Tabs):")
+    print("Generated V2 Audit-Hardened All-3mm Laser-Cut Acrylic DXFs (5 Sheets, Zero Forehead Collision):")
     for p in acrylic_files:
         doc = ezdxf.readfile(p)
         print(f"  - {p.relative_to(ROOT)} ({len(doc.modelspace())} entities)")
@@ -537,9 +678,12 @@ def main():
     print(f"\nGenerated 2.0mm Poron Plate Foam DXF:\n  - {foam_p.relative_to(ROOT)} ({len(ezdxf.readfile(foam_p).modelspace())} entities)")
 
     res_l, res_r = generate_forehead_stls()
-    print("\nRegenerated Matching C3.0-Chamfered 30-deg SLA Forehead STLs:")
+    print("\nRegenerated V2 Watertight 30-deg SLA Forehead STLs (Blind Inserts + Encoder Shroud + OLED Rim):")
     for r in (res_l, res_r):
-        print(f"  - {r['path'].relative_to(ROOT)}: {r['triangles']:,} tris, bbox={r['bbox_mm']} mm, vol={r['volume_cm3']} cm^3")
+        print(f"  - {r['path'].relative_to(ROOT)}: {r['triangles']:,} tris, bbox={r['bbox_mm']} mm, vol={r['volume_cm3']} cm^3, min_wall={r['min_wall_mm']} mm")
+        for k, (val, ok) in r["clearances"].items():
+            status = "PASS" if ok else "FAIL"
+            print(f"      Clearance {k}: min={val} mm [{status}]")
 
 
 if __name__ == "__main__":

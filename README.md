@@ -50,11 +50,12 @@ SPINE-75/
 │   │   ├── production/                # 嘉立创直接下单包：SPINE75_* Gerber ZIP + 钻孔 + SMT BOM/CPL
 │   │   └── Split75.pretty/            # 17 个自包含独立封装库（含校正后的 Choc V2 单定位柱封装）
 │   └── case/
-│       ├── plate_{left,right}_1.2mm.dxf       # 1.2mm FR4 定位板（14.0mm 带逃刀轴孔 + 南走线 2U 卫星轴）
+│       ├── plate_fr4_gerbers/                 # 1.2mm 哑光黑 FR4 定位板嘉立创直接下单 Gerber ZIP（DRC 0 错）
+│       ├── plate_{left,right}_1.2mm.dxf       # 1.2mm FR4 定位板 DXF（14.0mm 带逃刀轴孔 + 南走线 2U 卫星轴）
 │       ├── foam_poron_2mm.dxf                 # 2.0mm Poron 夹心消音棉激光切割 DXF
-│       ├── acrylic/                           # 全 3mm 磨砂黑透 6 层亚克力 DXF（6mm 防穿刺电池腔 + 0.8mm 防断连筋）
-│       ├── 3d_print/                          # 左右 30° SLA 额头罩水密 STL（防错位定位销 + 14.5×9.5mm USB-C 门洞）
-│       └── nameplate/                         # SPINE-75 樱桃木激光铭牌 DXF / 1:1 mm SVG / 3D STL（含背面 Ø6.2 磁铁槽）
+│       ├── acrylic/                           # 全 3mm 磨砂黑透 5 层零干涉亚克力 DXF（L1/L2A/L2B/L3/L5）
+│       ├── 3d_print/                          # 左右 30° SLA 额头罩水密 STL（底面盲孔 + 编码器包罩 + 主控内让位）
+│       └── nameplate/                         # SPINE-75 樱桃木激光铭牌 DXF / 1:1 mm SVG / STL（背面 0.5mm 浅雕引磁片）
 ├── bom/                               # 嘉立创 SMT BOM/最终 CPL、淘宝手焊/五金采购清单与统一预算
 ├── docs/                              # 全套设计总账、坐标审计、引脚说明、ZMK 手册与品牌矢量(brand/)
 ├── ergogen/                           # Ergogen v4.3 声明式键位配置
