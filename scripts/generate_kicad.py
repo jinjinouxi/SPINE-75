@@ -121,6 +121,25 @@ def build_footprint_library() -> Dict[str, str]:
     ]
     fps["SW_ChocV2_PG1353_Hotswap"] = f
 
+    # 1b. Stabilized-key variant (only for the 5 >=2U keys): trims outer left edge of Pad 1 from -9.00 -> -8.55mm
+    #     (still extends +0.50mm beyond the physical -8.05mm CPG135001S30 metal contact tab and stays 0.225mm clear
+    #     of Boss 1 NPTH at -6.525mm) so the universal left stabilizer PCB Edge.Cuts relief slot clears Pad 1 by >=0.30mm!
+    f_stab = fp_header("SW_ChocV2_PG1353_Hotswap_Stab", "F.Cu", "smd",
+                       "Kailh Choc V2 PG1353 + CPG135001S30 hotswap socket (Pad 1 trimmed +0.45mm for universal 2U stab PCB cutout)")
+    f_stab += [
+        fp_rect(-7.5, -7.5, 7.5, 7.5, "F.Fab", 0.12),
+        fp_rect(-7.0, -7.0, 7.0, 7.0, "F.SilkS", 0.12),
+        fp_rect(-8.7, -7.5, 7.5, 7.5, "B.CrtYd", 0.05),
+        pad_npth(0.0, 0.0, 5.05),          # Choc V2 5mm center guide stem!
+        pad_npth(+5.08, -5.08, 1.75),      # Single PG1353 plastic locating peg (North-facing!)
+        pad_npth(-5.00, +3.80, 3.05),      # CPG135001S30 socket boss 1
+        pad_npth(0.00, +5.90, 3.05),       # CPG135001S30 socket boss 2
+        pad_smd("1", -7.65, +3.80, 1.80, 2.40, "B"),   # Switch Pin 1 (COL): x=[-8.55, -6.75], >=0.30mm clear of -1 stab slot!
+        pad_smd("2", +3.50, +6.00, 2.55, 2.50, "B"),   # Switch Pin 2 (DIODE_A)
+        ')',
+    ]
+    fps["SW_ChocV2_PG1353_Hotswap_Stab"] = f_stab
+
     # 2. SK6812MINI-E (C5149201) Reverse-mount RGB LED (Bottom side, shining UP through cutout)
     #    Cutout: 3.40 x 3.00 mm on Edge.Cuts; 4 gull-wing pads on B.Cu
     #    Pin 1=VDD (-2.55, -0.85), Pin 2=DOUT (-2.55, +0.85), Pin 3=GND (+2.55, +0.85), Pin 4=DIN (+2.55, -0.85)
@@ -658,7 +677,8 @@ def generate_schematic(side: str, keys: List[KeyDef], proj_dir: Path, proj_name:
         ky = 114.30 + k.row * 22.86
         sw_ref = f"SW_{side}{idx}"
         d_ref = f"D_{side}{idx}"
-        place_sym("SW_Key", sw_ref, k.label, "SW_ChocV2_PG1353_Hotswap", kx, ky)
+        sw_fp = "SW_ChocV2_PG1353_Hotswap_Stab" if k.stab else "SW_ChocV2_PG1353_Hotswap"
+        place_sym("SW_Key", sw_ref, k.label, sw_fp, kx, ky)
         place_sym("D_1N4148W", d_ref, "1N4148W", "D_SOD-123", kx + 17.78, ky, "C81598")
         wire(kx - 5.08, ky, kx - 10.16, ky); net_lbl(f"COL{k.col_idx}", kx - 10.16, ky, 180)
         wire(kx + 5.08, ky, kx + 17.78 - 5.08, ky)
@@ -783,13 +803,40 @@ def generate_pcb(
                 f'(stroke (width 0.1) (type solid)) (layer "Edge.Cuts") (uuid "{uid()}"))'
             )
 
-    # Low-profile 2U stabilizer PCB clearance keepout references on Eco1.User
+    # Universal Low-Profile 2U Plate-Mount Stabilizer PCB Relief Slots (Edge.Cuts!)
+    # Low-profile Choc V2 plate-top to PCB-top gap is only 3.40mm (1.2mm plate + 2.2mm gap), whereas real
+    # 3.2mm-travel low-profile plate-mount stabs (Chosfox 5.50mm, Kailh Choc V2, Gateron LP, etc.) drop
+    # 4.5-5.5mm below plate top and penetrate through the 1.6mm PCB into the 6.0mm L2 air bay (>2.0mm clear of L2A/battery!).
+    # Stepped chamfered universal slot centered at ±12.00mm:
+    #   - North/body zone (y=-7.00..+1.80): 7.10mm wide (±3.55mm) -> fits Chosfox 5.90mm, Kailh/Gateron LP, and 6.75mm MX housings
+    #   - 45-deg CNC-friendly chamfer (y=+1.80..+2.20)
+    #   - South/wire zone (y=+2.20..+7.50): 6.30mm wide (±3.15mm) -> clears Pad 1 (-8.55mm) by 0.30mm & fits all wire-side bodies!
+    STAB_SLOT_OFFSET_X = 12.00
     for k in side_keys:
         if k.stab:
             for sgn in (-1, +1):
-                sx = k.cx + sgn * STAB_2U_OFFSET_X
+                sx = k.cx + sgn * STAB_SLOT_OFFSET_X
+                sy = k.cy
+                slot_pts = [
+                    (sx - 3.55, sy - 7.00),
+                    (sx + 3.55, sy - 7.00),
+                    (sx + 3.55, sy + 1.80),
+                    (sx + 3.15, sy + 2.20),
+                    (sx + 3.15, sy + 7.50),
+                    (sx - 3.15, sy + 7.50),
+                    (sx - 3.15, sy + 2.20),
+                    (sx - 3.55, sy + 1.80),
+                ]
+                for idx_s in range(len(slot_pts)):
+                    a = slot_pts[idx_s]
+                    b = slot_pts[(idx_s + 1) % len(slot_pts)]
+                    pcb_lines.append(
+                        f'  (gr_line (start {kx(a[0])} {ky(a[1])}) (end {kx(b[0])} {ky(b[1])}) '
+                        f'(stroke (width 0.1) (type solid)) (layer "Edge.Cuts") (uuid "{uid()}"))'
+                    )
+                # Reference outline on Eco1.User for documentation clarity
                 pcb_lines.append(
-                    f'  (gr_rect (start {kx(sx - 3.4)} {ky(k.cy - 6.8)}) (end {kx(sx + 3.4)} {ky(k.cy + 7.3)}) '
+                    f'  (gr_rect (start {kx(sx - 3.55)} {ky(sy - 7.00)}) (end {kx(sx + 3.55)} {ky(sy + 7.50)}) '
                     f'(stroke (width 0.12) (type dash)) (fill none) (layer "Eco1.User") (uuid "{uid()}"))'
                 )
 
@@ -840,8 +887,9 @@ def generate_pcb(
     cap_idx = 0
     for idx, k in enumerate(side_keys, start=1):
         sw_d_net = f"SW_D_{idx}"
-        # Choc V2 Hotswap Switch
-        add_fp("SW_ChocV2_PG1353_Hotswap", f"SW_{side}{idx}", k.label, k.cx, k.cy, 0, "F.Cu",
+        # Choc V2 Hotswap Switch (trimmed Pad 1 variant on 5 stabilized keys to clear universal stab relief slot!)
+        sw_fp = "SW_ChocV2_PG1353_Hotswap_Stab" if k.stab else "SW_ChocV2_PG1353_Hotswap"
+        add_fp(sw_fp, f"SW_{side}{idx}", k.label, k.cx, k.cy, 0, "F.Cu",
                {"1": f"COL{k.col_idx}", "2": sw_d_net})
         # SOD-123 Diode neatly tucked at (+6.60, +4.80) on Bottom, rotated 90 deg:
         # Pin 1 (Cathode/ROW) at (+6.60, +6.45), Pin 2 (Anode/SW_D) at (+6.60, +3.15)

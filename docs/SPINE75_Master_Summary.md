@@ -15,7 +15,8 @@
     - 左底行：`LCtrl(1.25) + LWin(1.25) + LAlt(1.25) + LFn(1.25) + LSpace(2.25)` = `7.25U`（`LSpace` 支持 ZMK Layer-Tap：短按空格 / 长按瞬切 `Fn`）
     - 右底行：`RSpace(2.75) + RAlt(1) + RFn(1) + RCtrl(1) + ←(1) + ↓(1) + →(1)` = `8.75U`
 - **中缝无缝拼合**：沿 `F6/F7`、`6/7`、`T/Y`、`G/H`、`B/N`、`LSpace/RSpace` 凹凸咬合，左右各内缩 `0.25 mm`（跨缝轴距误差 `0.000 mm`）；下中框内嵌 **3 对 `10 × 3 × 2 mm` 条形钕磁铁**（N-S 交替防呆），额头中缝配备 **双凹凸防错位定位销**（消除推拢上下错台）。
-- **大键卫星轴**：5 组标准直线孔位 MX 十字芯 2U 矮轴钢板卫星轴（DOIO / Chosfox），**南侧走钢丝**避让上灯位 RGB。
+- **大键卫星轴与 PCB 通用避让通槽**：5 组标准直线孔位 MX 十字芯 2U 矮轴钢板卫星轴，**南侧走钢丝**避让上灯位 RGB；PCB 已在全部 10 处卫星轴座位置预开 **通用倒角阶梯 `Edge.Cuts` 避让通槽**（北侧 `7.10 mm` / 南侧 `6.30 mm` × 总长 `14.50 mm @ ±12.00 mm`，同时对这 5 颗大键轴座左侧焊盘微调让位 `+0.45 mm` 保持 `≥ 0.30 mm` 边沿净空），向下通吃哈狐 Chosfox（下探 `5.50 mm`）、凯华 Choc V2、佳达隆 LP 及标准 MX 钢板矮卫。
+- **键帽（已下单锁定）**：透黑色 PC 透明等高矮球帽 `126 键小全套 (¥81.28)` + 同款透黑无刻 `2.75U (¥5.35)` = **`¥86.63`**（`18.3 × 18.3 × 7.0 mm`，与 `L5` 上框四边均留 `0.775 mm` 净空；装机时 `Caps` 使用增补区居中菊花 `1.75U`）。
 
 ---
 
@@ -48,8 +49,8 @@
   - **主控/充电支路（`≤ 0.5A`）**：`BATT_FUSED` → `SS-12D00G3` → `SuperMini B+`（彻底杜绝大电流烤开关）
   - **RGB 支路（`4A` 额定）**：`BATT_FUSED` 直连 `AO3401A`（由 `P0.08 → 2N7002` 控制），关灯或拨断开关时漏电 `< 1 μA`；ZMK 固件限制 `BRT_MAX=50%`（峰值电流 `< 0.9A`）
 - **统一总预算**（与 `bom/BOM_Summary.md` / `bom/taobao_shopping_list.csv` 100% 一致）：
-  - **首把全包实付**：**¥951**（含 2 套贴片拼板 PCB、5 层亚克力、左右 FR4 定位板 Gerber、Poron 棉、樱桃木激光铭牌、完整螺丝包、两段折叠支架与一拖二主动 Hub 键盘线）
-  - **单把净成本**（扣除多出 1 套备用贴片 PCB ¥95）：**¥856**（纯键盘本体不含外挂支架/线材 ≈ **¥800**）
+  - **首把全包实付**：**¥953**（含 2 套贴片拼板 PCB、5 层亚克力、左右 FR4 定位板 Gerber、Poron 棉、樱桃木激光铭牌、已下单透黑矮球帽 ¥86.63、完整螺丝包、两段折叠支架与一拖二主动 Hub 键盘线）
+  - **单把净成本**（扣除多出 1 套备用贴片 PCB ¥95）：**¥858**（纯键盘本体不含外挂支架/线材 ≈ **¥802**）
 
 ---
 
@@ -62,9 +63,9 @@
 - `bom/BOM_Summary.md`、`bom/jlcpcb_smt_bom.csv`、`bom/jlcpcb_smt_cpl_final.csv`、`bom/taobao_shopping_list.csv`
 
 ### 4.2 KiCad 10 满布线硬件工程 & 嘉立创生产包（`KiCad 10.0.9 CLI` 实测验收）
-- **左半边**：`hardware/kicad/split75_left/split75_left.kicad_{pro,sch,pcb}` — **ERC 0 错 / DRC 0 错 / 未连接 0**（1,412 走线 + 427 过孔 + 双面 GND 铺铜）
-- **右半边**：`hardware/kicad/split75_right/split75_right.kicad_{pro,sch,pcb}` — **ERC 0 错 / DRC 0 错 / 未连接 0**（1,741 走线 + 530 过孔 + 双面 GND 铺铜）
-- **邮票孔左右拼板**：`hardware/kicad/split75_panel/split75_panel.kicad_pcb` — 3 处邮票孔桥连，`3.0mm` 中缝铣槽
+- **左半边**：`hardware/kicad/split75_left/split75_left.kicad_{pro,sch,pcb}` — **ERC 0 错 / DRC 0 错 / 未连接 0**（1,420 走线 + 426 过孔 + 双面 GND 铺铜 + 4 处大键通用卫星轴避让槽）
+- **右半边**：`hardware/kicad/split75_right/split75_right.kicad_{pro,sch,pcb}` — **ERC 0 错 / DRC 0 错 / 未连接 0**（1,757 走线 + 526 过孔 + 双面 GND 铺铜 + 6 处大键通用卫星轴避让槽）
+- **5mm 工艺边邮票孔拼板**：`hardware/kicad/split75_panel/split75_panel.kicad_pcb` — 上下 5mm 工艺边 + 8 处外缘邮票孔桥连（中缝全 CNC 铣光零毛刺，**DRC 0 错 / 未连接 0**）
 - **嘉立创直接下单包（Gerber ZIP + Excellon 钻孔 + SMT BOM + SMT CPL）**：
   - 拼板一键省钱包（首选）：`hardware/kicad/production/split75_panel/`
   - 左右独立分板包：`hardware/kicad/production/split75_left/`、`hardware/kicad/production/split75_right/`
