@@ -241,8 +241,8 @@ def build_forehead_modules() -> List[ModuleBox]:
         # Left Power Slide Switch & Reset (flush to top edge y = CASE_Y_MIN = -42.5mm)
         ModuleBox(
             "L_PWR_SW", "左电源开关", "L", "switch",
-            cx=46.5, cy=CASE_Y_MIN + 3.0, w=8.6, h=4.5,
-            note="MSK-12C02 / SS-12D00G3 slide switch accessible from top edge"
+            cx=46.5, cy=CASE_Y_MIN + 3.0, w=8.7, h=4.4,
+            note="SK12D07VG4 2.0mm-pitch 90-deg side slide switch (4mm handle) accessible from top edge"
         ),
         # Left SuperMini nRF52840 (18.0 x 33.3mm, USB-C flush at top outer edge)
         ModuleBox(

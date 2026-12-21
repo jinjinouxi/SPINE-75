@@ -36,7 +36,7 @@
 | `L_ROLLER_SLOT` | 鼠标滚轮沉槽 | L | `26.00` | `-19.50` | `9.5 × 26.0` | PCB through-slot for Ø24mm mouse wheel (lower arc drops into cavity) |
 | `L_ROLLER_ENC` | 鼠标编码器 | L | `16.50` | `-19.50` | `6.5 × 11.0` | Kailh/TTC 9mm or 11mm mouse encoder (1.75mm hex shaft) |
 | `L_ROLLER_SW` | 中键微动 | L | `36.00` | `-18.00` | `6.5 × 12.8` | Mouse wheel middle-click microswitch |
-| `L_PWR_SW` | 左电源开关 | L | `46.50` | `-39.50` | `8.6 × 4.5` | MSK-12C02 / SS-12D00G3 slide switch accessible from top edge |
+| `L_PWR_SW` | 左电源开关 | L | `46.50` | `-39.50` | `8.7 × 4.4` | SK12D07VG4 2.0mm-pitch 90-deg side slide switch (4mm handle) |
 | `L_MCU` | 左 SuperMini nRF52840 | L | `62.50` | `-25.35` | `18.0 × 33.3` | Central MCU, USB-C flush at top edge (y=-42.5mm) |
 | `L_RST_SW` | 左复位 | L | `76.50` | `-38.50` | `4.5 × 4.5` | Tactile reset switch (double-tap for UF2 bootloader) |
 | `L_OLED` | 1.3" SH1106 OLED (30°) | L | `103.00` | `-19.50` | `35.4 × 29.0` | Active display 29.4x14.7mm inside 3D-printed 30deg forehead hood; 4-pin I2C header below |

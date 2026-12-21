@@ -1,7 +1,7 @@
-# SPINE-75（Split75-ChocV2）全套工程设计总账（v2 审阅加固版）
+# SPINE-75（Split75-ChocV2）全套工程设计总账（V4 工程打磨版）
 
 > 本地项目根目录：`C:\Users\admin\.gemini\antigravity\scratch\split75-chocv2`
-> 当前状态：**全栈打板就绪！全部 5 项审阅硬伤已修复：左右 PCB 100% 满布线（ERC 0 / DRC 0 / 未连接 0）+ 邮票孔拼板 + 嘉立创 Gerber/Drill/BOM/CPL 生产包 + 防穿刺 6mm 电池腔 + 安全分流电源架构 + ZMK v0.3 锁定 Commit 绿标固件！**
+> 当前状态：**工程主体与固件全线绿灯，放行前保留 3 项实物验证闸门**：① 主控 `ProMicro nRF52840` 到货后卡尺复核 `B+/B-` 与 `P1.01/1.02/1.07` 焊盘偏移后再打 PCB；② 试轴包与 `2U` 矮卫定型后更新 `1.2mm` FR4 定位板卡口再下单定位板与棉；③ `305080` 电池实厚（`≤3.3mm`）与 `CH1116` OLED 偏移实测 + B3 三小件建议试装/尼龙多打备件。
 
 ---
 
@@ -27,7 +27,7 @@
   - 嘉立创 PCB：**紫色阻焊（1.6mm FR4）** | 定位板：**哑光黑阻焊（1.2mm FR4，14.0×14.0mm 带四角微逃刀轴孔）**
   - 金属点缀：**本色银铝合金滚轮 + 本色银实心直纹 EC11 旋钮帽 (`Ø21×17mm`)**
 - **防穿刺全 `3.0 mm` 亚克力 5 层零干涉堆叠（含 `R2.0` 内圆角 + `0.8 mm` 防断微连筋，精确 `17.0 mm` 键区总高）**：
-  - `L1` 底板（`3mm × 1`，`z = 0..3mm`，含 Ø3mm 复位针孔 + 纯矢量翻面可读 `RST`/`SPINE-75` 浅雕 + `82×52mm` `305080` 电池框 + **4 处折叠支架精确角标** + **B3 底部 `16mm` 双侧 `0.35mm` 阻尼凹坑暗滑栓槽**）
+  - `L1` 底板（`3mm × 1`，`z = 0..3mm`，含 Ø3mm 复位针孔 + 纯矢量翻面可读 `RST`/`SPINE-75` 浅雕 + `82×52mm` 电池贴位参考框〔仅表面刻线，实际 `L2A` 内部净腔左 `118.4×150.8mm` / 右 `161.2×150.8mm`，可轻松容纳带保护板与引线的 `305080`〕+ **4 处折叠支架精确角标** + **B3 底部 `16mm` 双侧 `0.35mm` 阻尼凹坑暗滑栓槽**）
   - `L2A` 磁铁下中框（`3mm × 1`，`z = 3..6mm`）：嵌 6 处 `10.2×3.2mm` 磁铁槽 + 2 处 `Ø4.0mm` 复位通道 + 键区外圈 10 处 `Ø3.3mm` 铜柱过孔 + `y=102.4..112.6mm` B3 底部滑栓内压片通道（带 0.8mm 运输防断微连筋）
   - `L2B` 底层元件避让中框（`3mm × 1`，`z = 6..9mm`，与 `L2A` 共同构成 `6.0mm` 防穿刺电池腔，扣 `1.85mm` 轴座剩 `4.15mm` 净空）：键区 10 处 `Ø3.3mm` 铜柱过孔，沿中缝和顶墙开让位缺口，PCB 底层器件 0 顶撞
   - `L3` 键区上中框（`3mm × 1`，`z = 9..12mm`，仅键区切齐 `y=-2.5mm` 彻底避让额头罩）：侧边 4 孔集成 `R1.65mm` C 型半圆铜柱让位槽 + 底边 6 孔 `Ø3.3mm` 铜柱过孔，顶部垫 `OD4×1mm` 硅胶 O 圈（压紧约 `0.8mm`）精确凑齐 `3.8mm = 1.6mm PCB + 2.2mm Choc V2 轴腔`（内夹 `2.0mm` Poron 消音棉），稳托 `1.2mm` 哑光黑 FR4 定位板（`z = 12.8..14.0mm`）
@@ -78,7 +78,7 @@
   - 原始 DXF：`hardware/case/plate_left_1.2mm.dxf`、`plate_right_1.2mm.dxf`
 - **2.0mm Poron 夹心消音棉**：`hardware/case/foam_poron_2mm.dxf`
 - **全 3mm 亚克力 5 层零干涉堆叠 DXF**：`acrylic_L1_bottom_3mm.dxf`（×1）、`acrylic_L2A_magnet_mid_3mm.dxf`（×1）、`acrylic_L2B_pcb_relief_3mm.dxf`（×1）、`acrylic_L3_upper_mid_3mm.dxf`（×1）、`acrylic_L5_top_bezel_3mm.dxf`（×1）
-- **30° SLA 额头罩 & B3 双锁水密 STL（V3 枪机 L 槽 + 盲孔 + 3 小件共 5 个 STL）**：`hardware/case/3d_print/forehead_{left,right}_30deg.stl`、`b3_upper_bolt_body.stl`、`b3_lower_latch_{slider,keeper}.stl`
+- **30° SLA 额头罩 & B3 双锁平滑 CSG 水密 STL（V4 22° 凸轮 L 槽 + 盲孔 + 3 小件共 5 个 STL）**：`hardware/case/3d_print/forehead_{left,right}_30deg.stl`、`b3_upper_bolt_body.stl`、`b3_lower_latch_{slider,keeper}.stl`
 - **`SPINE-75` 美国樱桃木铭牌（V4-C · 背面 1.0mm 浅雕 Ø6×1 强磁槽）**：`hardware/case/nameplate/SPINE75_cherry_60x16x3mm.{dxf,svg,stl}`
 
 ### 4.4 ZMK v0.3 固件仓库（仓库根目录直接触发 GitHub Actions）
