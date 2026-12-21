@@ -38,6 +38,14 @@
         compatible = "zmk,keymap-sensors";
         sensors = <&left_encoder &right_encoder>;
         triggers-per-rotation = <20>;
+
+        /* Per-sensor exact 1:1 detent calibration matching real hardware: */
+        left_config {
+            triggers-per-rotation = <24>; /* TTC 11mm mouse wheel (24 detents / 12 PPR, steps=48 -> 2 ticks/click) */
+        };
+        right_config {
+            triggers-per-rotation = <20>; /* EC11 20-detent 20-PPR knob (steps=80 -> 4 ticks/click) */
+        };
     };
     /* Route ZMK EXT_POWER to P0.08 -> 2N7002 + AO3401A high-side RGB physical cutoff MOSFET */
     ext-power {

@@ -6,13 +6,13 @@
 
 ## 1. 固件功能总览
 - **ZMK Studio 实时改键**：支持网页端 [zmk.studio](https://zmk.studio) 与桌面端通过 USB-C 或蓝牙直连实时改键、调层（预留 2 个空白层可直接新建）。**连接时按 `Fn + Esc` 解锁 ZMK Studio**。
-- **1.3" SH1106 键灵屏（左额头）**：集成 `zmk-nice-oled`，显示 **Bongo Cat 打字互动动画 + USB/BT1~5 状态 + 左右双边实时电量 + 大小写/层状态**；无操作自动熄屏。
-- **双额头物理旋控**：
-  - **左额头鼠标滚轮**：默认层 = **真实鼠标滚轮上下滚动**（按下 = 鼠标中键）；`Fn` 层 = **RGB 亮度增减**（按下 = 开关 RGB）。
-  - **右额头 EC11 旋钮**：默认层 = **音量加减**（按下 = 静音）；`Fn` 层 = **切换 RGB 灯效（跑马灯/呼吸/纯色/彩虹渐变）**（按下 = 切换 USB/蓝牙输出）。
-- **单手效率快捷键**：左手拇指按住 `LFn` + `W/A/S/D` 可直接单手方向键；`Fn + 1~5` 切换 5 通道蓝牙；`Fn + Backspace` 清除当前蓝牙配对；`Fn + Del` 直接进入 UF2 刷机模式。
-- **极致续航与零漏电**：蓝牙无操作 **2.5 分钟（150 秒）自动灭灯**并拉低 `P0.08` 彻底物理切断 `AO3401A` MOS 管供电（静态漏电 `< 1 μA`）；15 分钟进入微安级深度休眠，任意按键秒唤醒。
-- **无冲模式**：默认 **模式 B（6KRO + 全修饰键，兼容主板 BIOS/UEFI）**；若需开启 86 键全无冲（模式 A），取消 `config/split75.conf` 中 `# CONFIG_ZMK_HID_REPORT_TYPE_NKRO=y` 的注释重新编译即可。
+- **1.3" SH1106/CH1116 横屏键灵屏（左额头）**：集成原生横屏 `128×64` 模块 `englmaxi/zmk-dongle-display`（锁定 `v0.3` 绿标 commit `c6c4be11`），同屏显示 **横屏 Bongo Cat 打字动画 + USB/BT1~5 状态 + 实时 WPM + 左右双边独立电量 + 修饰键与 Caps/Num 锁状态 + 当前层名**；2.5 分钟无操作自动熄屏防烧屏。
+- **双额头物理旋控（已按真实编码器定位数 1:1 精校）**：
+  - **左额头 TTC 11mm 鼠标滚轮（24 定位）**：默认层 = **真实鼠标滚轮上下滚动**（按下 = 鼠标中键）；`Fn` 层 = **RGB 亮度增减**（按下 = 开关 RGB）。
+  - **右额头 EC11 旋钮（20 定位 20 正脉冲）**：默认层 = **音量加减**（按下 = 静音）；`Fn` 层 = **顺序轮切 5 通道蓝牙 (`BT_NXT/PRV`)**（按下 = 切换 USB/蓝牙输出）。
+- **单手效率快捷键**：左手拇指按住 `LFn`（或长按左空格）+ `W/A/S/D` 可直接单手方向键；`Fn + 1~5` 直切 5 通道蓝牙；`Fn + Backspace` 清除当前蓝牙配对；`Fn + Del` 让左主控软进 UF2 刷机模式（右半边请用卡针双击背面 `RST` 针孔）。
+- **极致续航与零漏电**：蓝牙无操作 **2.5 分钟（150 秒）自动灭灯 + 熄屏**并拉低 `P0.08` 彻底物理切断 `AO3401A` MOS 管供电（静态漏电 `< 1 μA`）；15 分钟进入微安级深度休眠，任意按键秒唤醒；配双边 `305080`（约 `2000mAh`）电池。
+- **无冲模式与去抖**：默认 **模式 B（6KRO + 全修饰键，兼容主板 BIOS/UEFI）**，已配置 `5ms` 利落按下/释放去抖；若需开启 86 键全无冲（模式 A），取消 `config/boards/shields/split75/split75_left.conf` 中 `# CONFIG_ZMK_HID_REPORT_TYPE_NKRO=y` 的注释重新编译即可。
 
 ---
 
@@ -40,5 +40,5 @@
 ---
 
 ## 4. 可选排错提示
-- **如果某天三方模块 `zmk-nice-oled` 上游更新导致编译冲突**：只需在 `build.yaml` 中将 `shield: split75_left nice_oled` 改为 `shield: split75_left`，并将 `config/boards/shields/split75/split75_left.conf` 中 `CONFIG_NICE_OLED_*` 与 `CONFIG_ZMK_DISPLAY_STATUS_SCREEN_CUSTOM=y` 注释掉，即可立即切回 ZMK 原生内置状态屏。
+- **如果某天三方模块 `zmk-dongle-display` 上游更新导致编译冲突**：只需在 `build.yaml` 中将 `shield: split75_left dongle_display` 改为 `shield: split75_left`，并将 `config/boards/shields/split75/split75_left.conf` 中 `CONFIG_ZMK_DONGLE_DISPLAY_*` 与 `CONFIG_ZMK_DISPLAY_STATUS_SCREEN_CUSTOM=y` 注释掉，即可立即切回 ZMK 原生内置横屏状态屏。
 - **如果滚轮或 EC11 旋转方向与直觉相反**：调换对应 overlay 中 `a-gpios` 与 `b-gpios` 的引脚，或在 `config/split75.keymap` 中把 `bindings` 的前后两个动作互换即可。

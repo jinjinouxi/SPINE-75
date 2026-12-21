@@ -6,9 +6,13 @@
  *        * Left  Mouse Scroll Wheel Click -> Row 5 Col 5 (Default: Middle Click, Fn: RGB Toggle)
  *        * Right EC11 Rotary Knob Click   -> Row 5 Col 15 (Default: Mute, Fn: Toggle USB/BLE Output)
  *
- * Sensors:
- *   - Sensor 0 (Left  Mouse Scroll Wheel): Default = Mouse Scroll Up/Down | Fn = RGB Brightness Up/Down
- *   - Sensor 1 (Right EC11 Rotary Knob):   Default = Volume Up/Down       | Fn = RGB Effect Next/Prev
+ * Sensors (per-sensor 1:1 detent calibrated in split75.dtsi):
+ *   - Sensor 0 (Left  TTC 11mm Scroll Wheel, 24 detents): Default = Mouse Scroll Up/Down | Fn = RGB Brightness Up/Down
+ *   - Sensor 1 (Right EC11 Rotary Knob,      20 detents): Default = Volume Up/Down       | Fn = BLE Profile Next/Prev (BT1..BT5)
+ *
+ * Bootloader Tip:
+ *   - Fn + Del triggers Central (Left) UF2 bootloader over software; to enter Right Peripheral bootloader,
+ *     double-tap the bottom L1 RST pinhole with a SIM ejector pin.
  */
 
 #include <behaviors.dtsi>

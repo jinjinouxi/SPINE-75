@@ -162,8 +162,13 @@ def build_footprint_library() -> Dict[str, str]:
     f = fp_header("SuperMini_nRF52840", "F.Cu", "through_hole",
                   "SuperMini nRF52840 (nice!nano v2 compatible) with P1.01/P1.02/P1.07 mid pads & B+/B-")
     f += [
-        fp_rect(-9.0, -16.65, 9.0, 16.65, "F.SilkS", 0.15),
+        fp_rect(-9.0, -15.60, 9.0, 16.40, "F.SilkS", 0.15),
+        fp_rect(-9.0, -16.65, 9.0, 16.65, "F.Fab", 0.12),
         fp_rect(-4.5, -17.8, 4.5, -13.0, "F.Fab", 0.12),  # USB-C port indicator at top
+        f'  (fp_text user "USB-C ^" (at 0 -14.2 0) (layer "F.SilkS") (effects (font (size 0.9 0.9) (thickness 0.15))) (uuid "{uid()}"))',
+        f'  (fp_text user "B-" (at -2.54 -7.7 0) (layer "F.SilkS") (effects (font (size 0.85 0.85) (thickness 0.15))) (uuid "{uid()}"))',
+        f'  (fp_text user "B+" (at 2.54 -7.7 0) (layer "F.SilkS") (effects (font (size 0.85 0.85) (thickness 0.15))) (uuid "{uid()}"))',
+        f'  (fp_text user "101 102 107" (at 0 9.0 0) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.14))) (uuid "{uid()}"))',
     ]
     # Left column pads 1..12 (x = -7.62, y from -13.97 to +13.97 step 2.54)
     for i in range(12):
@@ -310,6 +315,8 @@ def build_footprint_library() -> Dict[str, str]:
     f += [
         fp_rect(-4.35, -2.20, 4.35, 2.20, "F.SilkS", 0.15),
         fp_rect(-1.00, -6.20, 1.00, -2.20, "F.Fab", 0.12),   # 4mm handle extending toward rear wall (-Y)
+        f'  (fp_text user "ON" (at -2.4 3.3 0) (layer "F.SilkS") (effects (font (size 0.85 0.85) (thickness 0.14))) (uuid "{uid()}"))',
+        f'  (fp_text user "OFF" (at 2.4 3.3 0) (layer "F.SilkS") (effects (font (size 0.85 0.85) (thickness 0.14))) (uuid "{uid()}"))',
         pad_tht("1", -2.00, 0.0, 1.45, 0.85, "rect"),
         pad_tht("2",  0.00, 0.0, 1.45, 0.85, "circle"),
         pad_tht("3", +2.00, 0.0, 1.45, 0.85, "circle"),
@@ -319,10 +326,14 @@ def build_footprint_library() -> Dict[str, str]:
     ]
     fps["SlideSwitch_SK12D07VG4"] = f
 
-    # 14. JST_PH2_2P_Batt (2-pin 2.0mm LiPo battery header)
-    f = fp_header("JST_PH2_2P_Batt", "F.Cu", "through_hole", "JST PH 2.0mm 2-Pin LiPo Battery Connector (Check +/-!)")
+    # 14. JST_PH2_2P_Batt (Bottom-side 2-pin 2.0mm LiPo battery header — bold +/- RED/BLK silkscreen anchored per-pin!)
+    f = fp_header("JST_PH2_2P_Batt", "B.Cu", "through_hole", "JST PH 2.0mm 2-Pin LiPo Battery Connector (Check +/-!)")
     f += [
-        fp_rect(-3.0, -2.2, 3.0, 2.2, "F.SilkS", 0.15),
+        fp_rect(-3.0, -2.2, 3.0, 2.2, "B.SilkS", 0.15),
+        f'  (fp_text user "+" (at -1.8 -3.3 0) (layer "B.SilkS") (effects (font (size 1.1 1.1) (thickness 0.18)) (justify mirror)) (uuid "{uid()}"))',
+        f'  (fp_text user "-" (at 1.8 -3.3 0) (layer "B.SilkS") (effects (font (size 1.1 1.1) (thickness 0.18)) (justify mirror)) (uuid "{uid()}"))',
+        f'  (fp_text user "RED" (at -1.8 3.3 0) (layer "B.SilkS") (effects (font (size 0.85 0.85) (thickness 0.15)) (justify mirror)) (uuid "{uid()}"))',
+        f'  (fp_text user "BLK" (at 1.8 3.3 0) (layer "B.SilkS") (effects (font (size 0.85 0.85) (thickness 0.15)) (justify mirror)) (uuid "{uid()}"))',
         pad_tht("1", -1.00, 0.0, 1.55, 0.85, "rect"),    # BATT+ (RED)
         pad_tht("2", +1.00, 0.0, 1.55, 0.85, "circle"),  # GND   (BLACK)
         ')',
@@ -860,6 +871,26 @@ def generate_pcb(
             })
         fp_src = (PRETTY_DIR / f"{fp_name}.kicad_mod").read_text(encoding="utf-8").splitlines()
         out = [f'  (footprint "Split75:{fp_name}" (layer "{layer}") (at {x} {y} {rot}) (uuid "{uid(ref)}")']
+        # Clean boutique purple PCB silkscreen: keep crisp unclipped refs ONLY on key hand-soldered headers/switches,
+        # place SMT passive/LED/mounting-hole refs neatly on Fab layer so zero clipped white ink litters the purple soldermask!
+        ref_offsets = {
+            "OLED_1.3_I2C_4Pin": (0.0, -2.6),
+            "SlideSwitch_SK12D07VG4": (0.0, 4.7),
+            "JST_PH2_2P_Batt": (0.0, -4.8),
+            "SuperMini_nRF52840": (0.0, 13.6),
+            "Fuse_1206": (0.0, -2.2),
+            "Mouse_Encoder_11mm": (0.0, -6.6),
+            "Mouse_Microswitch_3P": (0.0, -7.6),
+            "RotaryEncoder_EC11_SW": (0.0, -9.2),
+        }
+        fab_only_refs = {
+            "D_SOD-123", "C_0603", "R_0603", "C_0805", "SOT-23",
+            "LED_SK6812MINI-E_3228", "SW_TS-1187A", "MountingHole_M2",
+            "SW_ChocV2_PG1353_Hotswap", "SW_ChocV2_PG1353_Hotswap_Stab",
+        }
+        rx_off, ry_off = ref_offsets.get(fp_name, (0.0, -1.5))
+        ref_layer_prefix = "B" if layer == "B.Cu" else "F"
+        ref_layer = f"{ref_layer_prefix}.Fab" if fp_name in fab_only_refs else f"{ref_layer_prefix}.SilkS"
         for line in fp_src[1:-1]:
             s = line.strip()
             if s.startswith("(version") or s.startswith("(generator") or s.startswith("(layer "):
@@ -868,9 +899,15 @@ def generate_pcb(
             line = re.sub(r'\(uuid "[^"]+"\)', lambda _: f'(uuid "{uid()}")', line)
             if s.startswith('(fp_text reference '):
                 mir = ' (justify mirror)' if layer == "B.Cu" else ''
-                line = f'    (fp_text reference "{esc(ref)}" (at 0 -1.5 0) (layer "{"B" if layer=="B.Cu" else "F"}.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12)){mir}) (uuid "{uid()}"))'
+                line = f'    (fp_text reference "{esc(ref)}" (at {rx_off} {ry_off} 0) (layer "{ref_layer}") (effects (font (size 0.85 0.85) (thickness 0.15)){mir}) (uuid "{uid()}"))'
             elif s.startswith('(fp_text value '):
-                line = f'    (fp_text value "{esc(val)}" (at 0 1.5 0) (layer "{"B" if layer=="B.Cu" else "F"}.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))) (uuid "{uid()}"))'
+                mir = ' (justify mirror)' if layer == "B.Cu" else ''
+                line = f'    (fp_text value "{esc(val)}" (at 0 1.5 0) (layer "{ref_layer_prefix}.Fab") (effects (font (size 0.8 0.8) (thickness 0.12)){mir}) (uuid "{uid()}"))'
+            elif s.startswith('(fp_text user '):
+                if layer == "B.Cu" and '(layer "F.SilkS")' in line:
+                    line = line.replace('(layer "F.SilkS")', '(layer "B.SilkS")')
+                    if '(justify mirror)' not in line:
+                        line = line.replace('(effects (font ', '(effects (justify mirror) (font ')
             elif s.startswith('(pad "'):
                 # Extract pad number and append net!
                 pnum = s.split('"')[1]
@@ -1022,6 +1059,34 @@ def generate_pcb(
     for h in side_holes:
         if (min(pxs) + 1.0 <= h.cx <= max(pxs) - 1.0) and (min(pys) + 1.0 <= h.cy <= max(pys) - 1.0):
             add_fp("MountingHole_M2", h.hole_id, "M2", h.cx, h.cy, 0, "F.Cu", {})
+
+    # --- 5.5 Boutique Purple-PCB Silkscreen Branding & Foolproof Pinout Guides (F.SilkS + B.SilkS) ---
+    def add_silk_text(txt: str, x_mm: float, y_mm: float, sz: float, thick: float, layer: str):
+        mir = ' (justify mirror)' if layer == "B.SilkS" else ''
+        pcb_lines.append(
+            f'  (gr_text "{esc(txt)}" (at {kx(x_mm)} {ky(y_mm)} 0) (layer "{layer}") '
+            f'(effects (font (size {sz} {sz}) (thickness {thick})){mir}) (uuid "{uid()}"))'
+        )
+
+    if is_left:
+        oled = side_mods["L_OLED"]
+        # Clear 1:VCC 2:GND 3:SCL 4:SDA pinout directly beneath J_LOLED (oled.cx, oled.cy + 10.0)
+        add_silk_text("VCC GND SCL SDA", oled.cx, oled.cy + 12.6, 0.85, 0.15, "F.SilkS")
+        add_silk_text("VCC GND 102 107", 118.0, FOREHEAD_Y_BOT - 3.3, 0.82, 0.15, "F.SilkS")
+        # Clean top forehead branding (sits in open zone behind OLED header, zero pad overlap!)
+        add_silk_text("SPINE-75  MK.I", oled.cx, oled.cy - 9.0, 2.2, 0.34, "F.SilkS")
+        add_silk_text("LEFT · CENTRAL · CHOC V2", oled.cx, oled.cy - 5.8, 1.0, 0.16, "F.SilkS")
+        # Bottom-side aesthetic & battery safety markings (visible cleanly through frosted smoked-black L1!)
+        add_silk_text("SPINE-75  MK.I  [LEFT]", oled.cx, oled.cy - 8.5, 1.8, 0.28, "B.SilkS")
+        add_silk_text("3.7V LiPo 305080 · CHECK B+ RED / B- BLK", oled.cx, oled.cy - 5.2, 0.9, 0.15, "B.SilkS")
+    else:
+        add_silk_text("VCC GND 102 107", 258.0, FOREHEAD_Y_BOT - 3.3, 0.82, 0.15, "F.SilkS")
+        # Clean wide-open forehead zone under Right magnetic nameplate (x=180, y=-19.5)
+        add_silk_text("SPINE-75  MK.I", 180.0, -22.0, 2.6, 0.40, "F.SilkS")
+        add_silk_text("RIGHT · PERIPHERAL · CHOC V2 (1353)", 180.0, -18.0, 1.05, 0.17, "F.SilkS")
+        add_silk_text("16U TRUE SPLIT · ZMK v0.3", 180.0, -15.2, 0.90, 0.15, "F.SilkS")
+        add_silk_text("SPINE-75  MK.I  [RIGHT]", 180.0, -21.5, 2.2, 0.34, "B.SilkS")
+        add_silk_text("3.7V LiPo 305080 · CHECK B+ RED / B- BLK", 180.0, -17.8, 0.95, 0.16, "B.SilkS")
 
     # --- 6. Ground Copper Pour Zones (F.Cu + B.Cu GND) ---
     poly_pts = " ".join(f"(xy {kx(p[0])} {ky(p[1])})" for p in outline)

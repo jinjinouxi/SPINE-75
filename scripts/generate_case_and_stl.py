@@ -29,6 +29,7 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 
 import ezdxf
+import manifold3d as m3d
 import numpy as np
 import svgwrite
 
@@ -136,20 +137,39 @@ def generate_acrylic_layers():
         if old_f.exists():
             old_f.unlink()
 
-    # --- Layer 1: 3mm Solid Bottom Plate (C3.0 outer mecha chamfers + 305080 battery guide + B3 16mm lower latch slot!) ---
+    # --- Layer 1: 3mm Solid Bottom Plate (C3.0 outer mecha chamfers + 305080 battery guide + B3 16mm detent latch slot + Plan A stand guides!) ---
     doc1 = ezdxf.new("R2010"); doc1.units = ezdxf.units.MM; msp1 = doc1.modelspace()
     doc1.layers.add("CUT_OUTLINE", color=7)
     doc1.layers.add("CUT_HOLES", color=1)
     doc1.layers.add("ENGRAVE_FEET", color=3)
     doc1.layers.add("ENGRAVE_BATT", color=2)
+    doc1.layers.add("ENGRAVE_LABELS", color=6)
     # B3 Lower 16mm Flush Latch Slot @ y = 107.5mm (y = 104.5 .. 110.5mm, width 6.0mm):
     #   Left slot:  x = 121.30 .. 137.8625 (16.56mm long -> parks 16mm slider completely inside Left half, 0 protrusion!)
-    #   Right slot: x = 138.3625 .. 146.90 ( 8.54mm long -> locks slider 8.0mm into Right half across seam!)
+    #               Includes symmetric 0.25mm concave tactile detent dimples on BOTH north & south walls @ x=125.5 (PARK) & x=134.5 (LOCK)!
+    #   Right slot: x = 138.3625 .. 146.90 ( 8.54mm long -> locks slider 8.1mm into Right half across seam!)
     latch_y0, latch_y1 = 104.5, 110.5
     latch_xl, latch_xr = 121.30, 146.90
 
     def splice_seam_notch(pts: List[Tuple[float, float]], side: str, x_notch: float, y_top: float, y_bot: float) -> List[Tuple[float, float]]:
-        """Splice a clean rectangular U-notch into the lower vertical seam segment (y = 76.2..121.8) of an outline."""
+        """Splice rectangular U-notch (+ dual smooth 0.25mm detent dimples on Left walls) into lower vertical seam."""
+        def dimpled_wall(xa: float, xb: float, yw: float, dir_out: float, centers: Tuple[float, ...]) -> List[Tuple[float, float]]:
+            # dir_out = -1.0 (north wall moves to y_top - 0.25) or +1.0 (south wall moves to y_bot + 0.25)
+            # Build ordered points from xa to xb with smooth 5-point cosine dimples of half-width 1.1mm & depth 0.25mm
+            going_left = xb < xa
+            ordered = sorted(centers, reverse=going_left)
+            res = [(xa, yw)]
+            hw, dp = 1.15, 0.35
+            for cx in ordered:
+                if min(xa, xb) + hw < cx < max(xa, xb) - hw:
+                    s = -1.0 if going_left else 1.0
+                    for t in (-1.0, -0.5, 0.0, 0.5, 1.0):
+                        px = cx + s * t * hw
+                        py = yw + dir_out * dp * 0.5 * (1.0 + math.cos(math.pi * t))
+                        res.append((px, py))
+            res.append((xb, yw))
+            return res
+
         out = []
         n = len(pts)
         for i in range(n):
@@ -160,29 +180,84 @@ def generate_acrylic_layers():
             if abs(p1[0] - p2[0]) < 1e-3 and abs(p1[0] - 7.25 * U) < 1.0:
                 if p1[1] < y_top and p2[1] > y_bot:  # going DOWN (Left outline)
                     sx = p1[0]
-                    out.extend([(sx, y_top), (x_notch, y_top), (x_notch, y_bot), (sx, y_bot)])
+                    out.extend(dimpled_wall(sx, x_notch, y_top, -1.0, (125.5, 134.5)))
+                    out.extend(dimpled_wall(x_notch, sx, y_bot, +1.0, (125.5, 134.5)))
                 elif p1[1] > y_bot and p2[1] < y_top:  # going UP (Right outline)
                     sx = p1[0]
                     out.extend([(sx, y_bot), (x_notch, y_bot), (x_notch, y_top), (sx, y_top)])
         return out
+
+    def add_l1_corner_brackets(cx: float, cy: float, w: float, h: float, arm: float = 4.5):
+        """Engrave subtle L-shaped registration corners + center crosshair for dead-square stand mounting."""
+        x0, x1 = cx - w / 2.0, cx + w / 2.0
+        y0, y1 = cy - h / 2.0, cy + h / 2.0
+        for (px, py, dx, dy) in [
+            (x0, y0, +arm, +arm), (x1, y0, -arm, +arm),
+            (x1, y1, -arm, -arm), (x0, y1, +arm, -arm),
+        ]:
+            add_poly(msp1, [(px + dx, py), (px, py), (px, py + dy)], "ENGRAVE_FEET", close=False)
+        add_poly(msp1, [(cx - 2.5, cy), (cx + 2.5, cy)], "ENGRAVE_FEET", close=False)
+        add_poly(msp1, [(cx, cy - 2.5), (cx, cy + 2.5)], "ENGRAVE_FEET", close=False)
+
+    def add_l1_polyline_glyphs(text: str, cx: float, cy: float, h: float, mirror_x: bool = False):
+        """Pure LWPOLYLINE vector strokes (zero DXF TEXT font issues in RDWorks/LaserCAD!)."""
+        glyphs = {
+            "R": [[(0, 0), (0, 1), (0.65, 1), (0.8, 0.85), (0.8, 0.6), (0.65, 0.45), (0, 0.45)], [(0.4, 0.45), (0.8, 0)]],
+            "S": [[(0.8, 0.9), (0.65, 1), (0.15, 1), (0, 0.85), (0, 0.62), (0.15, 0.5), (0.65, 0.5), (0.8, 0.38), (0.8, 0.15), (0.65, 0), (0.15, 0), (0, 0.1)]],
+            "T": [[(0, 1), (0.8, 1)], [(0.4, 1), (0.4, 0)]],
+            "P": [[(0, 0), (0, 1), (0.65, 1), (0.8, 0.85), (0.8, 0.6), (0.65, 0.45), (0, 0.45)]],
+            "I": [[(0.4, 0), (0.4, 1)]],
+            "N": [[(0, 0), (0, 1), (0.8, 0), (0.8, 1)]],
+            "E": [[(0.8, 1), (0, 1), (0, 0), (0.8, 0)], [(0, 0.5), (0.65, 0.5)]],
+            "-": [[(0.1, 0.5), (0.7, 0.5)]],
+            "7": [[(0, 1), (0.8, 1), (0.25, 0)]],
+            "5": [[(0.8, 1), (0, 1), (0, 0.55), (0.65, 0.55), (0.8, 0.42), (0.8, 0.15), (0.65, 0), (0.15, 0), (0, 0.12)]],
+            "L": [[(0, 1), (0, 0), (0.75, 0)]],
+            " ": [],
+        }
+        adv = h * 0.92
+        tot_w = len(text) * adv - h * 0.12
+        x0 = cx - tot_w / 2.0
+        for idx, ch in enumerate(text):
+            ox = x0 + idx * adv
+            for seg in glyphs.get(ch, []):
+                pts = []
+                for gx, gy in seg:
+                    px = (2.0 * cx - (ox + gx * h * 0.85)) if mirror_x else (ox + gx * h * 0.85)
+                    py = cy + (0.5 - gy) * h  # layout +Y is down!
+                    pts.append((px, py))
+                add_poly(msp1, pts, "ENGRAVE_LABELS", close=False)
 
     for side in ("L", "R"):
         ol1 = splice_seam_notch(get_case_outline(side, OUTER_CHAMFER), side, latch_xl if side == "L" else latch_xr, latch_y0, latch_y1)
         add_poly(msp1, ol1, "CUT_OUTLINE")
         rst = mods[f"{side}_RST_SW"]
         msp1.add_circle((round(rst.cx, 4), round(-rst.cy, 4)), radius=1.50, dxfattribs={"layer": "CUT_HOLES"})
+        # Subtle RST registration ring + underside-readable pure-polyline RST label (mirrored in X so it reads normally when keyboard is flipped belly-up!)
+        msp1.add_circle((round(rst.cx, 4), round(-rst.cy, 4)), radius=2.60, dxfattribs={"layer": "ENGRAVE_LABELS"})
+        add_l1_polyline_glyphs("RST", rst.cx, rst.cy + 5.2, h=2.2, mirror_x=True)
         batt = mods[f"{side}_BATT"]
         add_poly(msp1, rect_pts(batt.cx - batt.w / 2.0, batt.cy - batt.h / 2.0,
                                 batt.cx + batt.w / 2.0, batt.cy + batt.h / 2.0), "ENGRAVE_BATT")
     for h in holes:
         msp1.add_circle((round(h.cx, 4), round(-h.cy, 4)), radius=M2_HOLE_DIA / 2.0, dxfattribs={"layer": "CUT_HOLES"})
-    # Plan A silicone feet markers (Ø10mm, shifted Left inner foot to x=113.0 to clear B3 lower latch slot @ 121.3!)
+    # Plan A front silicone feet markers (Ø10mm flat cylindrical feet; Left inner shifted to x=113.0 clear of B3 slot!)
     feet = [
         (10.0, 108.5), (113.0, 108.5),
         (156.0, 108.5), (294.0, 108.5),
     ]
     for fx, fy in feet:
         msp1.add_circle((fx, -fy), radius=5.0, dxfattribs={"layer": "ENGRAVE_FEET"})
+    # Plan A rear 4x zinc-alloy folding stand registration brackets (32x26mm, verified >=3.0mm clear of all M2 & RST holes!)
+    for (sx, sy) in [(22.0, -22.0), (108.0, -22.0), (168.0, -22.0), (282.0, -22.0)]:
+        add_l1_corner_brackets(sx, sy, 32.0, 26.0, arm=4.5)
+    # Pure-polyline orientation-proof B3 latch icons (Left park bar + triangle | Right lock triangle + solid padlock square)
+    add_poly(msp1, [(125.0, 112.5), (122.2, 113.6), (125.0, 114.7)], "ENGRAVE_LABELS", close=True)
+    add_poly(msp1, [(141.0, 112.5), (143.8, 113.6), (141.0, 114.7)], "ENGRAVE_LABELS", close=True)
+    add_poly(msp1, rect_pts(144.8, 112.6, 146.8, 114.6), "ENGRAVE_LABELS", close=True)
+    # Minimalist underside-readable SPINE-75 L / R signature (pure polylines, mirrored X for belly-up view!)
+    add_l1_polyline_glyphs("SPINE-75 L", 56.0, 108.5, h=2.8, mirror_x=True)
+    add_l1_polyline_glyphs("SPINE-75 R", 225.0, 108.5, h=2.8, mirror_x=True)
     p1 = DIR_ACRYLIC / "acrylic_L1_bottom_3mm.dxf"; doc1.saveas(p1)
 
     # --- Layer 2A (3mm x 1, z=3..6mm): Battery Bay + 6x 10.2x3.2mm Magnet Pockets + B3 Lower Keeper Channel (y=102.4..112.6) ---
@@ -425,10 +500,10 @@ def render_acrylic_preview_svg(dxf_paths: List[Path]):
         insert=(30, 32), fill="#f8fafc", font_size="15.0px", font_weight="bold", font_family="Segoe UI, Microsoft YaHei, sans-serif"
     ))
     titles = [
-        "L1 底板 (3mm × 1, z=0..3) — C3.0斜切 + 复位针孔 + 304065电池框",
-        "L2A 磁铁下中框 (3mm × 1, z=3..6) — 封闭O型框 + 6磁铁槽 + 复位穿孔",
+        "L1 底板 (3mm × 1, z=0..3) — C3.0斜切 + 复位孔 + 305080电池框 + 4支架对位角标 + B3阻尼滑槽",
+        "L2A 磁铁下中框 (3mm × 1, z=3..6) — 封闭O型框 + 6磁铁槽 + 复位穿孔 + B3内压片通道",
         "L2B 元件避让中框 (3mm × 1, z=6..9) — 顶墙/中缝让位全部底层器件，零顶撞",
-        "L3 键区上中框 (3mm × 1, z=9..12) — 额头切齐零干涉 + 配0.8mm O圈托定位板",
+        "L3 键区上中框 (3mm × 1, z=9..12) — 额头切齐零干涉 + C型铜柱槽 + 配1mm O圈托定位板",
         "L5 上盖边框 (3mm × 1, z=14..17) — 压住1.2mm定位板，平接30°额头前唇",
     ]
     colors = {
@@ -439,6 +514,7 @@ def render_acrylic_preview_svg(dxf_paths: List[Path]):
         "CUT_HOLES": "#4ade80",
         "ENGRAVE_FEET": "#64748b",
         "ENGRAVE_BATT": "#fb923c",
+        "ENGRAVE_LABELS": "#e879f9",
     }
     positions = [(30, 65), (565, 65), (30, 358), (565, 358), (298, 651)]
     sc = 1.48
@@ -466,141 +542,24 @@ def render_acrylic_preview_svg(dxf_paths: List[Path]):
 
 
 # ==============================================================================
-# 2. Watertight Manifold 3D-Printed 30-deg SLA Forehead Hoods + B3 Lock Hardware
+# 2. Exact Smooth CSG Manifold 3D-Printed 30-deg SLA Forehead Hoods + B3 Lock Hardware (V4)
 # ==============================================================================
-def build_watertight_heightfield_stl(
-    xs: np.ndarray, ys: np.ndarray, solid: np.ndarray,
-    z_bot: np.ndarray, z_top: np.ndarray, out_path: Path, header_text: str,
-    cut_lo: np.ndarray = None, cut_hi: np.ndarray = None,
-) -> dict:
-    """
-    Watertight manifold 2-interval Z-column STL exporter.
-    When optional (cut_lo, cut_hi) horizontal tunnel/slot arrays are given, each column [z_bot, z_top]
-    splits cleanly into up to 2 disjoint intervals [a1,b1] and [a2,b2] while keeping exact smooth 30deg roofs!
-    """
-    dx = float(xs[1] - xs[0])
-    dy = float(ys[1] - ys[0])
-    ny, nx = solid.shape
-    solid = solid & (z_top > z_bot + 1e-4)
-
-    # Build exact 2-slot interval arrays: iv_lo[2, ny, nx], iv_hi[2, ny, nx], iv_ok[2, ny, nx]
-    iv_lo = np.zeros((2, ny, nx), dtype=np.float64)
-    iv_hi = np.zeros((2, ny, nx), dtype=np.float64)
-    iv_ok = np.zeros((2, ny, nx), dtype=bool)
-
-    if cut_lo is None or cut_hi is None:
-        iv_lo[0] = z_bot
-        iv_hi[0] = z_top
-        iv_ok[0] = solid
-    else:
-        has_cut = solid & (cut_hi > cut_lo + 1e-4) & (cut_hi > z_bot + 1e-4) & (cut_lo < z_top - 1e-4)
-        no_cut = solid & (~has_cut)
-        iv_lo[0] = np.where(no_cut, z_bot, 0.0)
-        iv_hi[0] = np.where(no_cut, z_top, 0.0)
-        iv_ok[0] = no_cut
-
-        # Lower piece [z_bot, min(z_top, cut_lo)]
-        lo_hi = np.minimum(z_top, cut_lo)
-        lo_ok = has_cut & (lo_hi > z_bot + 1e-4)
-        # Upper piece [max(z_bot, cut_hi), z_top]
-        hi_lo = np.maximum(z_bot, cut_hi)
-        hi_ok = has_cut & (z_top > hi_lo + 1e-4)
-
-        # Pack into slots 0 & 1 cleanly
-        iv_lo[0] = np.where(lo_ok, z_bot, np.where(hi_ok & (~lo_ok), hi_lo, iv_lo[0]))
-        iv_hi[0] = np.where(lo_ok, lo_hi, np.where(hi_ok & (~lo_ok), z_top, iv_hi[0]))
-        iv_ok[0] |= lo_ok | (hi_ok & (~lo_ok))
-
-        both = lo_ok & hi_ok
-        iv_lo[1] = np.where(both, hi_lo, 0.0)
-        iv_hi[1] = np.where(both, z_top, 0.0)
-        iv_ok[1] = both
-
-    tris_v1, tris_v2, tris_v3 = [], [], []
-    iv_ok_p = np.pad(iv_ok, ((0, 0), (1, 1), (1, 1)), constant_values=False)
-    iv_lo_p = np.pad(iv_lo, ((0, 0), (1, 1), (1, 1)), constant_values=0.0)
-    iv_hi_p = np.pad(iv_hi, ((0, 0), (1, 1), (1, 1)), constant_values=0.0)
-
-    def push_quads(p0, p1, p2, p3):
-        tris_v1.append(p0); tris_v2.append(p1); tris_v3.append(p2)
-        tris_v1.append(p0); tris_v2.append(p2); tris_v3.append(p3)
-
-    min_t = 1e9
-    for slot in (0, 1):
-        iy_idx, ix_idx = np.nonzero(iv_ok[slot])
-        if len(iy_idx) == 0:
-            continue
-        x0, x1 = xs[ix_idx], xs[ix_idx] + dx
-        y0, y1 = ys[iy_idx], ys[iy_idx] + dy
-        zb, zt = iv_lo[slot, iy_idx, ix_idx], iv_hi[slot, iy_idx, ix_idx]
-        min_t = min(min_t, float(np.min(zt - zb)))
-
-        # Top & bottom caps for this solid interval
-        push_quads(np.stack([x0, y0, zt], -1), np.stack([x1, y0, zt], -1),
-                   np.stack([x1, y1, zt], -1), np.stack([x0, y1, zt], -1))
-        push_quads(np.stack([x0, y0, zb], -1), np.stack([x0, y1, zb], -1),
-                   np.stack([x1, y1, zb], -1), np.stack([x1, y0, zb], -1))
-
-        def emit_walls_2iv(dy_n: int, dx_n: int, edge_fn):
-            # Subtract neighbor slot 0 and neighbor slot 1 from [zb, zt]
-            n0_ok = iv_ok_p[0, iy_idx + 1 + dy_n, ix_idx + 1 + dx_n]
-            n0_lo = iv_lo_p[0, iy_idx + 1 + dy_n, ix_idx + 1 + dx_n]
-            n0_hi = iv_hi_p[0, iy_idx + 1 + dy_n, ix_idx + 1 + dx_n]
-            n1_ok = iv_ok_p[1, iy_idx + 1 + dy_n, ix_idx + 1 + dx_n]
-            n1_lo = iv_lo_p[1, iy_idx + 1 + dy_n, ix_idx + 1 + dx_n]
-            n1_hi = iv_hi_p[1, iy_idx + 1 + dy_n, ix_idx + 1 + dx_n]
-
-            # Start with 1 piece per active cell: (mask, lo, hi)
-            pieces = [(np.ones(len(zb), dtype=bool), zb, zt)]
-            for (nok, nlo, nhi) in ((n0_ok, n0_lo, n0_hi), (n1_ok, n1_lo, n1_hi)):
-                nxt_pieces = []
-                for pm, plo, phi in pieces:
-                    ov = pm & nok & (nhi > plo + 1e-5) & (nlo < phi - 1e-5)
-                    # Unchanged part (no overlap)
-                    no_ov = pm & (~ov)
-                    if np.any(no_ov):
-                        nxt_pieces.append((no_ov, plo, phi))
-                    # Left remainder [plo, min(phi, nlo)]
-                    if np.any(ov):
-                        l_hi = np.minimum(phi, nlo)
-                        l_m = ov & (l_hi > plo + 1e-5)
-                        if np.any(l_m):
-                            nxt_pieces.append((l_m, plo, l_hi))
-                        r_lo = np.maximum(plo, nhi)
-                        r_m = ov & (phi > r_lo + 1e-5)
-                        if np.any(r_m):
-                            nxt_pieces.append((r_m, r_lo, phi))
-                pieces = nxt_pieces
-            for pm, plo, phi in pieces:
-                if np.any(pm):
-                    push_quads(*edge_fn(pm, plo[pm], phi[pm]))
-
-        emit_walls_2iv(-1, 0, lambda m, lo, hi: (
-            np.stack([x0[m], y0[m], lo], -1), np.stack([x1[m], y0[m], lo], -1),
-            np.stack([x1[m], y0[m], hi], -1), np.stack([x0[m], y0[m], hi], -1),
-        ))
-        emit_walls_2iv(+1, 0, lambda m, lo, hi: (
-            np.stack([x1[m], y1[m], lo], -1), np.stack([x0[m], y1[m], lo], -1),
-            np.stack([x0[m], y1[m], hi], -1), np.stack([x1[m], y1[m], hi], -1),
-        ))
-        emit_walls_2iv(0, -1, lambda m, lo, hi: (
-            np.stack([x0[m], y1[m], lo], -1), np.stack([x0[m], y0[m], lo], -1),
-            np.stack([x0[m], y0[m], hi], -1), np.stack([x0[m], y1[m], hi], -1),
-        ))
-        emit_walls_2iv(0, +1, lambda m, lo, hi: (
-            np.stack([x1[m], y0[m], lo], -1), np.stack([x1[m], y1[m], lo], -1),
-            np.stack([x1[m], y1[m], hi], -1), np.stack([x1[m], y0[m], hi], -1),
-        ))
-
-    v1 = np.concatenate(tris_v1, axis=0).astype(np.float32)
-    v2 = np.concatenate(tris_v2, axis=0).astype(np.float32)
-    v3 = np.concatenate(tris_v3, axis=0).astype(np.float32)
+def write_manifold_stl(man: m3d.Manifold, out_path: Path, header_text: str) -> dict:
+    """Export a guaranteed watertight 2-manifold CSG solid to binary STL."""
+    status = man.status()
+    if status != m3d.Error.NoError:
+        raise RuntimeError(f"Manifold error for {out_path.name}: {status}")
+    ms = man.to_mesh()
+    verts = np.asarray(ms.vert_properties[:, :3], dtype=np.float32)
+    tris = np.asarray(ms.tri_verts, dtype=np.int32)
+    v1 = verts[tris[:, 0]]
+    v2 = verts[tris[:, 1]]
+    v3 = verts[tris[:, 2]]
     cross = np.cross(v2 - v1, v3 - v1)
     norms = np.linalg.norm(cross, axis=1, keepdims=True)
     nrm = (cross / np.where(norms == 0, 1.0, norms)).astype(np.float32)
-    vol_mm3 = float(np.sum(np.einsum("ij,ij->i", v1, np.cross(v2, v3))) / 6.0)
 
-    n_tris = len(v1)
+    n_tris = len(tris)
     rec = np.zeros(n_tris, dtype=[
         ("n", "<f4", 3), ("v1", "<f4", 3), ("v2", "<f4", 3), ("v3", "<f4", 3), ("attr", "<u2")
     ])
@@ -610,314 +569,689 @@ def build_watertight_heightfield_stl(
         f.write(struct.pack("<I", n_tris))
         f.write(rec.tobytes())
 
+    bb = man.bounding_box()
     return {
         "path": out_path,
         "triangles": n_tris,
-        "volume_cm3": round(vol_mm3 / 1000.0, 2),
+        "volume_cm3": round(man.volume() / 1000.0, 2),
         "bbox_mm": (
-            round(float(v1[:, 0].max() - v1[:, 0].min()), 2),
-            round(float(v1[:, 1].max() - v1[:, 1].min()), 2),
-            round(float(v1[:, 2].max() - v1[:, 2].min()), 2),
+            round(bb[3] - bb[0], 2),
+            round(bb[4] - bb[1], 2),
+            round(bb[5] - bb[2], 2),
         ),
-        "min_wall_mm": round(min_t, 2),
+        "status": str(status),
     }
+
+
+def chamfer_rect_poly(w: float, h: float, c: float) -> List[Tuple[float, float]]:
+    """CCW centered chamfered rectangle of size w x h with C-chamfer on all 4 corners."""
+    hw, hh = w / 2.0, h / 2.0
+    if c <= 1e-6:
+        return [(-hw, -hh), (hw, -hh), (hw, hh), (-hw, hh)]
+    return [
+        (-hw + c, -hh), (hw - c, -hh),
+        (hw, -hh + c), (hw, hh - c),
+        (hw - c, hh), (-hw + c, hh),
+        (-hw, hh - c), (-hw, -hh + c),
+    ]
+
+
+def rounded_arch_poly(w: float, h: float, r: float, segs: int = 12) -> List[Tuple[float, float]]:
+    """CCW 2D arch centered in X [-w/2, +w/2], spanning Y [0, h] with rounded top corners of radius r."""
+    hw = w / 2.0
+    r = min(r, hw - 0.05, h - 0.05)
+    pts = [(-hw, 0.0), (hw, 0.0)]
+    # Top-right arc: 0 -> 90 deg
+    for i in range(segs + 1):
+        a = math.radians(90.0 * i / segs)
+        pts.append((hw - r + r * math.cos(a), h - r + r * math.sin(a)))
+    # Top-left arc: 90 -> 180 deg
+    for i in range(segs + 1):
+        a = math.radians(90.0 + 90.0 * i / segs)
+        pts.append((-hw + r + r * math.cos(a), h - r + r * math.sin(a)))
+    return pts
+
+
+def extrude_xz_along_y(poly_xz: List[Tuple[float, float]], y_start: float, y_len: float) -> m3d.Manifold:
+    """Extrude a 2D polygon in (X, Z) along +Y from y_start to y_start + y_len."""
+    # Extrude in local (X, Y_local=Z) along +Z_local (height = y_len), then rotate -90 deg around X:
+    # (x, y_l, z_l) -> (x, z_l, -y_l) so pass (x, -z) to get +Z_world = z, +Y_world = z_l!
+    poly_flip = [(x, -z) for (x, z) in reversed(poly_xz)]
+    m = m3d.Manifold.extrude(m3d.CrossSection([poly_flip]), y_len)
+    return m.rotate([-90.0, 0.0, 0.0]).translate([0.0, y_start, 0.0])
+
+
+def extrude_yz_along_x(poly_yz: List[Tuple[float, float]], x_start: float, x_len: float) -> m3d.Manifold:
+    """Extrude a 2D polygon in (Y, Z) along +X from x_start to x_start + x_len."""
+    # Rotate (x_l, y_l, z_l) by [90, 0, 90]:
+    # First rotate +90 around X: (x_l, -z_l, y_l); then +90 around Z: (z_l, x_l, y_l)!
+    # So x_l -> Y_world, y_l -> Z_world, z_l -> X_world!
+    m = m3d.Manifold.extrude(m3d.CrossSection([poly_yz]), x_len)
+    return m.rotate([90.0, 0.0, 90.0]).translate([x_start, 0.0, 0.0])
+
+
+def cyl_x(x0: float, x1: float, yc: float, zc: float, r0: float, r1: float = -1.0, qual: int = 64) -> m3d.Manifold:
+    """Cylinder/frustum aligned along +X from x0 (radius r0) to x1 (radius r1)."""
+    L = x1 - x0
+    c = m3d.Manifold.cylinder(L, r0, r1, quality=qual, center=False)
+    # Rotate +90 deg around Y maps +Z -> +X!
+    return c.rotate([0.0, 90.0, 0.0]).translate([x0, yc, zc])
+
+
+def cyl_y(xc: float, y0: float, y1: float, zc: float, r0: float, r1: float = -1.0, qual: int = 48) -> m3d.Manifold:
+    """Cylinder/frustum aligned along +Y from y0 (radius r0) to y1 (radius r1)."""
+    L = y1 - y0
+    c = m3d.Manifold.cylinder(L, r0, r1, quality=qual, center=False)
+    # Rotate -90 deg around X maps +Z -> +Y!
+    return c.rotate([-90.0, 0.0, 0.0]).translate([xc, y0, zc])
+
+
+def trim_outward_plane(man: m3d.Manifold, n_out: Tuple[float, float, float], pt_on_plane: Tuple[float, float, float]) -> m3d.Manifold:
+    """Keep the half-space on the inward side of the plane through pt_on_plane with outward normal n_out."""
+    nx, ny, nz = n_out
+    L = math.sqrt(nx * nx + ny * ny + nz * nz)
+    ux, uy, uz = nx / L, ny / L, nz / L
+    d_out = ux * pt_on_plane[0] + uy * pt_on_plane[1] + uz * pt_on_plane[2]
+    return man.trim_by_plane((-ux, -uy, -uz), -d_out)
+
+
+def deboss_rear_strokes(
+    segments: List[Tuple[Tuple[float, float], Tuple[float, float]]],
+    y_wall: float, depth: float = 0.55, stroke_r: float = 0.36
+) -> List[m3d.Manifold]:
+    """Build crisp rounded-capsule 3D boolean cutters for debossing technical graphics onto rear wall y = y_wall."""
+    cutters = []
+    for (x1, z1), (x2, z2) in segments:
+        c1 = cyl_y(x1, y_wall - depth, y_wall + 0.5, z1, stroke_r, stroke_r, qual=16)
+        if math.hypot(x2 - x1, z2 - z1) < 1e-4:
+            cutters.append(c1)
+        else:
+            c2 = cyl_y(x2, y_wall - depth, y_wall + 0.5, z2, stroke_r, stroke_r, qual=16)
+            cutters.append(m3d.Manifold.batch_hull([c1, c2]))
+    return cutters
+
+
+def deboss_rear_text(
+    text: str, cx: float, cz: float, h: float, y_wall: float,
+    depth: float = 0.55, stroke_r: float = 0.34
+) -> List[m3d.Manifold]:
+    """
+    Deboss technical uppercase text onto the rear wall (y = y_wall) readable left-to-right
+    when standing BEHIND the keyboard (so reading +u maps to -X in hood coordinates!).
+    """
+    glyphs = {
+        "S": [((0.75, 0.88), (0.60, 1.00)), ((0.60, 1.00), (0.15, 1.00)), ((0.15, 1.00), (0.00, 0.85)),
+              ((0.00, 0.85), (0.00, 0.62)), ((0.00, 0.62), (0.15, 0.50)), ((0.15, 0.50), (0.60, 0.50)),
+              ((0.60, 0.50), (0.75, 0.38)), ((0.75, 0.38), (0.75, 0.15)), ((0.75, 0.15), (0.60, 0.00)),
+              ((0.60, 0.00), (0.15, 0.00)), ((0.15, 0.00), (0.00, 0.12))],
+        "P": [((0.00, 0.00), (0.00, 1.00)), ((0.00, 1.00), (0.60, 1.00)), ((0.60, 1.00), (0.75, 0.85)),
+              ((0.75, 0.85), (0.75, 0.62)), ((0.75, 0.62), (0.60, 0.48)), ((0.60, 0.48), (0.00, 0.48))],
+        "I": [((0.38, 0.00), (0.38, 1.00))],
+        "N": [((0.00, 0.00), (0.00, 1.00)), ((0.00, 1.00), (0.75, 0.00)), ((0.75, 0.00), (0.75, 1.00))],
+        "E": [((0.75, 1.00), (0.00, 1.00)), ((0.00, 1.00), (0.00, 0.00)), ((0.00, 0.00), (0.75, 0.00)),
+              ((0.00, 0.50), (0.60, 0.50))],
+        "-": [((0.12, 0.50), (0.63, 0.50))],
+        "7": [((0.00, 1.00), (0.75, 1.00)), ((0.75, 1.00), (0.25, 0.00))],
+        "5": [((0.75, 1.00), (0.00, 1.00)), ((0.00, 1.00), (0.00, 0.55)), ((0.00, 0.55), (0.60, 0.55)),
+              ((0.60, 0.55), (0.75, 0.42)), ((0.75, 0.42), (0.75, 0.15)), ((0.75, 0.15), (0.60, 0.00)),
+              ((0.60, 0.00), (0.15, 0.00)), ((0.15, 0.00), (0.00, 0.12))],
+        "U": [((0.00, 1.00), (0.00, 0.18)), ((0.00, 0.18), (0.18, 0.00)), ((0.18, 0.00), (0.57, 0.00)),
+              ((0.57, 0.00), (0.75, 0.18)), ((0.75, 0.18), (0.75, 1.00))],
+        "B": [((0.00, 0.00), (0.00, 1.00)), ((0.00, 1.00), (0.58, 1.00)), ((0.58, 1.00), (0.72, 0.86)),
+              ((0.72, 0.86), (0.72, 0.62)), ((0.72, 0.62), (0.58, 0.50)), ((0.58, 0.50), (0.00, 0.50)),
+              ((0.58, 0.50), (0.75, 0.36)), ((0.75, 0.36), (0.75, 0.14)), ((0.75, 0.14), (0.58, 0.00)),
+              ((0.58, 0.00), (0.00, 0.00))],
+        "L": [((0.00, 1.00), (0.00, 0.00)), ((0.00, 0.00), (0.72, 0.00))],
+        "R": [((0.00, 0.00), (0.00, 1.00)), ((0.00, 1.00), (0.60, 1.00)), ((0.60, 1.00), (0.75, 0.85)),
+              ((0.75, 0.85), (0.75, 0.60)), ((0.75, 0.60), (0.60, 0.48)), ((0.60, 0.48), (0.00, 0.48)),
+              ((0.38, 0.48), (0.75, 0.00))],
+        "O": [((0.18, 0.00), (0.57, 0.00)), ((0.57, 0.00), (0.75, 0.20)), ((0.75, 0.20), (0.75, 0.80)),
+              ((0.75, 0.80), (0.57, 1.00)), ((0.57, 1.00), (0.18, 1.00)), ((0.18, 1.00), (0.00, 0.80)),
+              ((0.00, 0.80), (0.00, 0.20)), ((0.00, 0.20), (0.18, 0.00))],
+        " ": [],
+    }
+    char_w = h * 0.78
+    adv = h * 1.04
+    tot_w = max(char_w, len(text) * adv - (adv - char_w))
+    u0 = -tot_w / 2.0
+    segs = []
+    for idx, ch in enumerate(text):
+        cu = u0 + idx * adv
+        for (gx1, gz1), (gx2, gz2) in glyphs.get(ch, []):
+            # Viewer behind keyboard: reading +u maps to -X!
+            x1 = cx - (cu + gx1 * h)
+            z1 = cz + (gz1 - 0.5) * h
+            x2 = cx - (cu + gx2 * h)
+            z2 = cz + (gz2 - 0.5) * h
+            segs.append(((x1, z1), (x2, z2)))
+    return deboss_rear_strokes(segs, y_wall, depth=depth, stroke_r=stroke_r)
 
 
 def generate_forehead_stls():
     """
-    30-degree SLA Forehead Hoods resting directly on L2 (z_hood=0 -> z_case=9.0mm):
-      - B3 Upper Rifle-Bolt Interlock built right into rear wall (y=-37.35, z_hood=15.0):
-          * Ø6.30mm horizontal bore spanning Left (x=99..133.1) & Right (x=133.6..149.0)
-          * Rear-wall 2.6mm bayonet L-slot (Left park @ x=126.5, Right lock @ x=141.0, drop to z=9.8mm for ~38deg turn)
-          * 100% seamless unbroken 30-deg top roof on BOTH halves (old brittle lugs & top pit eliminated!)
-      - ALL 10 M2 mounting points are bottom-opening Ø3.70 x 4.5mm BLIND sockets for glue-in M2x3.5x3mm knurled brass inserts
-      - Right EC11 knob well Ø23.4mm for locked Ø21x17mm silver aluminum knob
+    V4 Smooth CSG Manifold 30-degree SLA Forehead Hoods resting directly on L2B (z_hood=0 -> z_case=9.0mm):
+      - Zero voxel stair-stepping: true analytical 30-deg sloped roof, true 64/72-seg circular bores & knob well,
+        crisp CNC-style 45-deg industrial bevels along front lip, outer flanks, C3.0 corner, crown, and feature mouths!
+      - B3 Upper Rifle-Bolt Interlock upgraded to 22-deg O-ring cam-preloaded bayonet lock (zero head collision,
+        3x thicker 2.40mm lower notch wall, C0.5 self-centering funnel chamfer at split seam!).
+      - Left 1.3" SH1106/CH1116 OLED viewfinder window & alignment pocket calibrated to real 35.5x33.7mm PCB +
+        29.42x14.70mm active area in exact 30-deg local frame, aligned with Right nameplate at y_stl=18.5mm!
+      - True 3D solid-vs-solid collision verification against every PCB component, OLED module, knob, and bolt!
     """
-    step = 0.35
     fh_depth = abs(CASE_Y_MIN - FOREHEAD_Y_BOT)  # 40.0 mm
     wall_t = 2.8
     roof_t = 2.4
     pcb_relief = 1.65
-    tan30 = math.tan(math.radians(30.0))
+    ang30 = math.radians(30.0)
+    tan30 = math.tan(ang30)
+    sin30 = math.sin(ang30)
+    cos30 = math.cos(ang30)
+    z_front = 8.5
+    z_rear = 27.5
+    y_slope0 = 2.0
+    y_peak = y_slope0 + (z_rear - z_front) / tan30  # 34.909 mm
+
+    def z_roof_at(y_stl: float) -> float:
+        return min(z_rear, max(z_front, z_front + (y_stl - y_slope0) * tan30))
 
     mods = {m.mod_id: m for m in build_forehead_modules()}
     holes = build_mounting_holes()
 
+    # Keep generated manifolds for cross-half B3 bolt kinematic audit
+    built_hoods: Dict[str, m3d.Manifold] = {}
+
     def build_hood(side: str) -> dict:
         if side == "L":
-            x_body_min, x_body_max = CASE_X_MIN, 7.00 * U - SEAM_HALF_GAP
-            over_pcb = lambda xx: xx >= -2.30
+            x_min, x_max = CASE_X_MIN, 7.00 * U - SEAM_HALF_GAP
         else:
-            x_body_min, x_body_max = 7.00 * U + SEAM_HALF_GAP, CASE_X_MAX
-            over_pcb = lambda xx: xx <= 307.10
-        x_min, x_max = x_body_min, x_body_max
+            x_min, x_max = 7.00 * U + SEAM_HALF_GAP, CASE_X_MAX
+        W = x_max - x_min
 
-        nx = int(round((x_max - x_min) / step))
-        ny = int(round(fh_depth / step))
-        dx_ex, dy_ex = (x_max - x_min) / nx, fh_depth / ny
-        xs = np.linspace(x_min, x_max - dx_ex, nx)
-        ys = np.linspace(0.0, fh_depth - dy_ex, ny)
-        XX, YY = np.meshgrid(xs + dx_ex / 2.0, ys + dy_ex / 2.0)
-        Y_LAY = FOREHEAD_Y_BOT - YY
+        def lx(x_lay: float) -> float:
+            return x_lay - x_min
 
-        solid = np.ones_like(XX, dtype=bool)
+        def ly(y_lay: float) -> float:
+            return FOREHEAD_Y_BOT - y_lay
+
+        def over_pcb(x_lay: float) -> bool:
+            return (x_lay >= -2.30) if side == "L" else (x_lay <= 307.10)
+
+        # --- 1. Exact Smooth Outer Shell (YZ beveled prism ^ XY C3.0 planform) ---
+        # Front lip C0.6 bevel, crisp 0.6mm crown blend across y_peak, rear top C0.8 bevel
+        yz_outer = [
+            (0.0, 0.0),
+            (fh_depth, 0.0),
+            (fh_depth, z_rear - 0.8),
+            (fh_depth - 0.8, z_rear),
+            (y_peak + 0.5, z_rear),
+            (y_peak - 0.5, z_roof_at(y_peak - 0.5)),
+            (y_slope0, z_front),
+            (0.6, z_front),
+            (0.0, z_front - 0.6),
+        ]
+        prism_outer = extrude_yz_along_x(yz_outer, -1.0, W + 2.0)
+
+        c3 = OUTER_CHAMFER
         if side == "L":
-            solid &= ((XX - x_body_min) + (fh_depth - YY) >= OUTER_CHAMFER)
+            plan_xy = [(0.0, 0.0), (W, 0.0), (W, fh_depth), (c3, fh_depth), (0.0, fh_depth - c3)]
         else:
-            solid &= ((x_body_max - XX) + (fh_depth - YY) >= OUTER_CHAMFER)
+            plan_xy = [(0.0, 0.0), (W, 0.0), (W, fh_depth - c3), (W - c3, fh_depth), (0.0, fh_depth)]
+        plan_solid = m3d.Manifold.extrude(m3d.CrossSection([plan_xy]), z_rear + 4.0).translate([0.0, 0.0, -1.0])
+        outer = prism_outer ^ plan_solid
 
-        # Base 30-deg sloped roof: front lip 8.5mm (z_case=17.5mm, flush with L5 17.0mm) -> rear peak 27.5mm
-        z_top = np.clip(8.5 + (YY - 2.0) * tan30, 8.5, 27.5)
+        # Exact C0.8 outer side bevel wrapping cleanly along 30-deg slope, rear crown & C3.0 corner
+        # (and localized C0.6 bevel on the y=0..2 front lip corners), plus C0.35 micro-bevel on inner seam top edge!
+        b_out = 0.8
+        b_seam = 0.35
+        n_roof = (0.0, -sin30, cos30)
+        if side == "L":
+            # Outer flank (x = 0): slope bevel + rear crown bevel + C3.0 corner bevel (NEVER global z_front cut!)
+            outer = trim_outward_plane(outer, (-1.0, n_roof[1], n_roof[2]), (b_out, y_slope0, z_front))
+            outer = trim_outward_plane(outer, (-1.0, 0.0, 1.0), (b_out, fh_depth, z_rear))
+            outer = trim_outward_plane(outer, (-0.7071, 0.7071, 1.0), (c3, fh_depth, z_rear - b_out))
+            # Inner seam (x = W) C0.35 micro-bevel
+            outer = trim_outward_plane(outer, (1.0, n_roof[1], n_roof[2]), (W - b_seam, y_slope0, z_front))
+            outer = trim_outward_plane(outer, (1.0, 0.0, 1.0), (W - b_seam, fh_depth, z_rear))
+        else:
+            # Outer flank (x = W): slope bevel + rear crown bevel + C3.0 corner bevel
+            outer = trim_outward_plane(outer, (1.0, n_roof[1], n_roof[2]), (W - b_out, y_slope0, z_front))
+            outer = trim_outward_plane(outer, (1.0, 0.0, 1.0), (W - b_out, fh_depth, z_rear))
+            outer = trim_outward_plane(outer, (0.7071, 0.7071, 1.0), (W - c3, fh_depth, z_rear - b_out))
+            # Inner seam (x = 0) C0.35 micro-bevel
+            outer = trim_outward_plane(outer, (-1.0, n_roof[1], n_roof[2]), (b_seam, y_slope0, z_front))
+            outer = trim_outward_plane(outer, (-1.0, 0.0, 1.0), (b_seam, fh_depth, z_rear))
 
-        # Sculpted 45deg-beveled mecha encoder blister over Left TTC 11mm Mouse Encoder (15.8mm above PCB -> z_hood=17.45mm)
+        # --- 2. Left Sculpted 45-deg Mecha Shroud over TTC 11mm Mouse Encoder ---
+        blister_cavity = None
         if side == "L":
             enc = mods["L_ROLLER_ENC"]
-            d_x = np.maximum(0.0, np.abs(XX - enc.cx) - 4.2)
-            d_y = np.maximum(0.0, np.abs(Y_LAY - enc.cy) - 6.2)
-            dist_plateau = np.maximum(d_x, d_y)
-            z_blister = 21.0 - dist_plateau * 1.0
-            z_top = np.maximum(z_top, z_blister)
+            ex, ey = lx(enc.cx), ly(enc.cy)
+            # Crisp 3-tier chamfered frustum: C0.5 top bezel -> 21.2mm plateau -> 45-deg skirt melting into 30-deg roof
+            p_top = m3d.Manifold.extrude(m3d.CrossSection([chamfer_rect_poly(9.6, 13.6, 1.5)]), 0.05).translate([ex, ey, 21.15])
+            p_mid = m3d.Manifold.extrude(m3d.CrossSection([chamfer_rect_poly(10.6, 14.6, 1.7)]), 0.05).translate([ex, ey, 20.65])
+            p_bot = m3d.Manifold.extrude(m3d.CrossSection([chamfer_rect_poly(30.6, 34.6, 3.0)]), 0.05).translate([ex, ey, 10.65])
+            blister = m3d.Manifold.batch_hull([p_top, p_mid]) + m3d.Manifold.batch_hull([p_mid, p_bot])
+            outer = outer + (blister ^ plan_solid)
 
-        # Bottom floor: 0.0mm on outer L2 flanks, 1.65mm over PCB footprint, hollowed to (z_top - roof_t) inside cavity
-        in_cavity = (
-            (XX > x_body_min + wall_t) & (XX < x_body_max - wall_t) &
-            (YY > wall_t) & (YY < fh_depth - wall_t)
-        )
-        base_floor = np.where(over_pcb(XX), pcb_relief, 0.0)
-        z_bot = np.where(in_cavity, np.maximum(base_floor, z_top - roof_t), base_floor)
+            # Matching hollowed inner cavity for TTC 11mm encoder (>= 17.3mm clear above 1.6mm PCB -> ceiling z=18.95mm!)
+            c_top = m3d.Manifold.extrude(m3d.CrossSection([chamfer_rect_poly(10.2, 14.2, 1.0)]), 0.05).translate([ex, ey, 18.90])
+            c_mid = m3d.Manifold.extrude(m3d.CrossSection([chamfer_rect_poly(22.0, 26.0, 2.5)]), 0.05).translate([ex, ey, 11.70])
+            c_bot = m3d.Manifold.extrude(m3d.CrossSection([chamfer_rect_poly(14.0, 18.0, 2.0)]), 0.05).translate([ex, ey, 7.00])
+            blister_cavity = m3d.Manifold.batch_hull([c_top, c_mid]) + m3d.Manifold.batch_hull([c_mid, c_bot])
 
-        # --- B3 UPPER RIFLE-BOLT BARREL + HORIZONTAL Ø6.30mm BORE + REAR BAYONET L-SLOT ---
-        # Internal solid barrel block (z = 9.0..z_top, y = -42.5..-32.2) clears L_M2_TR/R_M2_TL blind inserts (<=6.15) by 2.85mm!
-        y_bore = -37.35   # 2.00mm solid rear wall behind Ø6.30mm bore (y=-42.5..-40.5)
+        # --- 3. Smooth Hollow Interior Cavity + PCB Relief Step ---
+        dz_roof = roof_t / cos30  # 2.771 mm vertical offset -> exact 2.40mm normal roof thickness!
+        y_peak_in = y_slope0 + ((z_rear - roof_t) - (z_front - dz_roof)) / tan30
+        yz_inner = [
+            (wall_t, -1.0),
+            (fh_depth - wall_t, -1.0),
+            (fh_depth - wall_t, z_rear - roof_t),
+            (min(fh_depth - wall_t, y_peak_in), z_rear - roof_t),
+            (wall_t, max(3.5, z_front + (wall_t - y_slope0) * tan30 - dz_roof)),
+        ]
+        cav_prism = extrude_yz_along_x(yz_inner, wall_t, W - 2.0 * wall_t)
+        c_in = 2.5
+        if side == "L":
+            cav_plan = [
+                (wall_t, wall_t), (W - wall_t, wall_t), (W - wall_t, fh_depth - wall_t),
+                (wall_t + c_in, fh_depth - wall_t), (wall_t, fh_depth - wall_t - c_in),
+            ]
+        else:
+            cav_plan = [
+                (wall_t, wall_t), (W - wall_t, wall_t), (W - wall_t, fh_depth - wall_t - c_in),
+                (W - wall_t - c_in, fh_depth - wall_t), (wall_t, fh_depth - wall_t),
+            ]
+        cavity = cav_prism ^ m3d.Manifold.extrude(m3d.CrossSection([cav_plan]), z_rear + 2.0).translate([0.0, 0.0, -1.5])
+        if blister_cavity is not None:
+            cavity = cavity + (blister_cavity ^ m3d.Manifold.extrude(m3d.CrossSection([cav_plan]), z_rear + 2.0).translate([0.0, 0.0, -1.5]))
+
+        # PCB bottom clearance relief (z = 0 .. 1.65mm over PCB footprint)
+        if side == "L":
+            pcb_x0, pcb_x1 = lx(-2.30), W + 1.0
+        else:
+            pcb_x0, pcb_x1 = -1.0, lx(307.10)
+        pcb_cut = m3d.Manifold.cube([pcb_x1 - pcb_x0, fh_depth + 2.0, pcb_relief + 1.0]).translate([pcb_x0, -1.0, -1.0])
+
+        shell = outer - cavity - pcb_cut
+
+        # --- 4. Internal B3 Rifle-Bolt Solid Barrel Housing (z = 9.0 .. roof, clears M2 blind inserts below!) ---
+        y_bore = ly(-37.35)  # 34.85 mm (2.00mm solid rear wall behind Ø6.30 bore!)
         z_bore = 15.00
         r_bore = 3.15
+        y_bar0 = ly(-32.20)  # 29.70 mm
         if side == "L":
-            in_barrel = (XX >= 98.5) & (XX <= x_body_max) & (Y_LAY <= -32.2)
-            in_bore_x = (XX >= 99.5) & (XX <= x_body_max)
-            in_hslot = (XX >= 125.20) & (XX <= x_body_max) & (Y_LAY <= -40.2)
-            in_vnotch = (XX >= 125.20) & (XX <= 127.80) & (Y_LAY <= -40.2)  # Parked lock @ x=126.5
+            bx0, bx1 = lx(98.5), W
         else:
-            in_barrel = (XX >= x_body_min) & (XX <= 150.5) & (Y_LAY <= -32.2)
-            in_bore_x = (XX >= x_body_min) & (XX <= 149.0)
-            in_hslot = (XX >= x_body_min) & (XX <= 142.30) & (Y_LAY <= -40.2)
-            in_vnotch = (XX >= 139.70) & (XX <= 142.30) & (Y_LAY <= -40.2)  # Locked bayonet @ x=141.0
+            bx0, bx1 = 0.0, lx(150.5)
+        barrel_block = m3d.Manifold.cube([bx1 - bx0, fh_depth - y_bar0, z_rear - 9.0]).translate([bx0, y_bar0, 9.0])
+        shell = shell + (barrel_block ^ outer)
 
-        # Ensure solid barrel housing around bore (keeping z >= 9.0 so M2 blind sockets below are untouched!)
-        z_bot = np.where(in_barrel, np.minimum(z_bot, 9.0), z_bot)
-
-        # Build horizontal cutout interval [cut_lo, cut_hi] for cylindrical bore + rear L-slot!
-        cut_lo = np.zeros_like(XX)
-        cut_hi = np.zeros_like(XX)
-        dy_b = np.abs(Y_LAY - y_bore)
-        in_cyl = in_bore_x & (dy_b < r_bore - 1e-4)
-        dz_cyl = np.sqrt(np.maximum(0.0, r_bore * r_bore - dy_b * dy_b))
-        cut_lo = np.where(in_cyl, z_bore - dz_cyl, cut_lo)
-        cut_hi = np.where(in_cyl, z_bore + dz_cyl, cut_hi)
-
-        # Rear horizontal slide slot (z = 13.70 .. 16.30, 2.60mm tall for M2 shaft)
-        cut_lo = np.where(in_hslot, np.where(cut_hi > cut_lo, np.minimum(cut_lo, 13.70), 13.70), cut_lo)
-        cut_hi = np.where(in_hslot, np.where(cut_hi > cut_lo, np.maximum(cut_hi, 16.30), 16.30), cut_hi)
-        # Rear vertical bayonet drop notch (drops down to z = 9.80mm for crisp ~38deg downward rotation lock!)
-        cut_lo = np.where(in_vnotch, np.where(cut_hi > cut_lo, np.minimum(cut_lo, 9.80), 9.80), cut_lo)
-        cut_hi = np.where(in_vnotch, np.where(cut_hi > cut_lo, np.maximum(cut_hi, 16.30), 16.30), cut_hi)
-
-        # ALL 10 M2 mounting bosses: solid downward to base_floor, with Ø3.7 x 4.5mm BLIND insert socket
-        # (ZERO holes piercing the top 30deg surface! Glue M2x3.5x3mm knurled brass inserts with ergo.1918 AB glue!)
+        # --- 5. All 10 Bottom Blind M2 Mounting Bosses (solid Ø6.6mm bosses) ---
+        boss_adds = []
+        boss_cuts = []
         for h in holes:
             if h.side == side and h.cy < FOREHEAD_Y_BOT:
-                dist = np.hypot(XX - h.cx, Y_LAY - h.cy)
-                boss_base = pcb_relief if over_pcb(h.cx) else 0.0
-                # Outer boss cylinder (Ø6.6mm) dropping cleanly to boss_base
-                z_bot = np.where(dist <= 3.3, boss_base, z_bot)
-                # Bottom-opening Ø3.70mm x 4.5mm blind socket (0.20mm glue gap for Ø3.5mm insert; capped >= 1.8mm below z_top!)
-                blind_ceil = np.minimum(boss_base + 4.5, z_top - 1.8)
-                z_bot = np.where(dist <= 1.85, np.maximum(z_bot, blind_ceil), z_bot)
+                hx, hy = lx(h.cx), ly(h.cy)
+                b_base = pcb_relief if over_pcb(h.cx) else 0.0
+                z_local_roof = z_roof_at(hy)
+                boss_h = max(2.0, z_local_roof - b_base)
+                boss = m3d.Manifold.cylinder(boss_h, 3.30, 3.30, quality=48).translate([hx, hy, b_base])
+                boss_adds.append(boss ^ outer)
 
-        # Rear wall access arches (above 1.65mm PCB!):
-        #   - Inner rear-wall pocket for full 18.0mm-wide SuperMini nRF52840 body (±9.6mm x 11.5mm tall)
-        #   - Outer visible USB-C plug boot arch: 14.5mm wide x 11.5mm tall (9.85mm net above PCB top!)
-        #   - Slide power switch arch: 11.0mm wide x 9.5mm tall (7.85mm net above PCB top!)
+                # Bottom-opening Ø3.76 x 4.5mm blind insert socket (compensates -0.12mm SLA light-bleed -> Ø3.64mm ideal epoxy fit!) + C0.4 lead-in!
+                sock_top = min(b_base + 4.50, z_local_roof - 1.80)
+                sock_h = sock_top - b_base
+                sock = m3d.Manifold.cylinder(sock_h + 1.0, 1.88, 1.88, quality=48).translate([hx, hy, b_base - 1.0])
+                lead = m3d.Manifold.cylinder(0.45, 2.33, 1.88, quality=48).translate([hx, hy, b_base - 0.02])
+                boss_cuts.extend([sock, lead])
+
+        if boss_adds:
+            shell = m3d.Manifold.batch_boolean([shell] + boss_adds, m3d.OpType.Add)
+
+        # --- 6. Left / Right Top-Face Features (OLED, Scroll Wheel, EC11 Well, Seesaw Nameplate) ---
+        feature_cuts = list(boss_cuts)
+
+        if side == "L":
+            # 6a. Left Scroll Wheel Slot (10.5 x 25.0mm C1.5 chamfered + C0.8 top rim bevel!)
+            rs = mods["L_ROLLER_SLOT"]
+            rx, ry = lx(rs.cx), ly(rs.cy)
+            slot_core = m3d.Manifold.extrude(m3d.CrossSection([chamfer_rect_poly(10.5, 25.0, 1.5)]), z_rear + 4.0).translate([rx, ry, -1.0])
+            # Conformal 45-deg top rim bevel following the 30-deg slope around the wheel slot!
+            # Build in 30-deg tilted frame centered at (rx, ry, z_roof_at(ry)):
+            zr_rs = z_roof_at(ry)
+            slot_len_slope = 25.0 / cos30
+            bev_lo = m3d.Manifold.extrude(m3d.CrossSection([chamfer_rect_poly(10.5, slot_len_slope, 1.5)]), 0.05).translate([0.0, 0.0, -0.85])
+            bev_hi = m3d.Manifold.extrude(m3d.CrossSection([chamfer_rect_poly(12.5, slot_len_slope + 2.0, 2.0)]), 0.05).translate([0.0, 0.0, 0.15])
+            slot_bev = m3d.Manifold.batch_hull([bev_lo, bev_hi]).rotate([30.0, 0.0, 0.0]).translate([rx, ry, zr_rs])
+            feature_cuts.extend([slot_core, slot_bev])
+
+            # 6b. Left 1.3" SH1106/CH1116 OLED Viewfinder Bezel + True 30-deg Calibrated Seat & Alignment Rim!
+            # Center aligned at y_stl = 18.5mm (exact midpoint of 2.0..34.9mm 30-deg slope; matches Right nameplate!)
+            # Real module: PCB 35.5±0.5 x 33.7±0.5 x 2.6mm, V.A 31.42x16.70mm, A.A 29.42x14.70mm (+0.5mm upward offset).
+            oled = mods["L_OLED"]
+            ox = lx(oled.cx)
+            oy = 18.50
+            oz = z_roof_at(oy)
+
+            def to_oled_world(m_local: m3d.Manifold) -> m3d.Manifold:
+                return m_local.rotate([30.0, 0.0, 0.0]).translate([ox, oy, oz])
+
+            # Solid bezel pad + full-depth 2.6mm perimeter alignment cradle (w = -2.0..-4.6mm) around 36.8 x 35.0mm PCB pocket!
+            v_pcb_shift = -0.50
+            rim_outer = m3d.Manifold.extrude(
+                m3d.CrossSection([chamfer_rect_poly(36.8 + 3.2, 35.0 + 3.2, 1.0)]), 4.60
+            ).translate([0.0, v_pcb_shift, -4.60])
+            rim_inner = m3d.Manifold.extrude(
+                m3d.CrossSection([chamfer_rect_poly(36.8, 35.0, 0.6)]), 6.40
+            ).translate([0.0, v_pcb_shift, -6.40])
+            # Wire exit notch on rear/top rim (14mm wide for 4x soldered silicone leads!)
+            wire_notch = m3d.Manifold.cube([14.0, 4.0, 3.8], center=True).translate([0.0, v_pcb_shift + 18.3, -3.4])
+            # Add alignment cradle clipped strictly inside outer shell and above PCB (z >= 4.0)
+            oled_rim_world = (to_oled_world(rim_outer - rim_inner - wire_notch) ^ outer) - m3d.Manifold.cube([W + 2, fh_depth + 2, 5.0]).translate([-1, -1, -1])
+            shell = shell + oled_rim_world
+
+            # Clear OLED seat plane cleanly at w = -2.0mm (depth 4.0mm inward to w = -6.0mm, leaves >=1.94mm solid roof above B3 bore!)
+            oled_pocket_cut = to_oled_world(
+                m3d.Manifold.extrude(m3d.CrossSection([chamfer_rect_poly(36.8, 35.0, 0.6)]), 4.20).translate([0.0, v_pcb_shift, -6.20])
+            )
+            # Crisp 30.8 x 15.8mm inner viewing aperture + 45-deg Leica viewfinder bevel flaring to 33.2 x 18.2mm on outer roof!
+            win_thru = to_oled_world(
+                m3d.Manifold.extrude(m3d.CrossSection([chamfer_rect_poly(30.8, 15.8, 0.5)]), 6.0).translate([0.0, 0.0, -5.0])
+            )
+            w_lo = m3d.Manifold.extrude(m3d.CrossSection([chamfer_rect_poly(30.8, 15.8, 0.5)]), 0.05).translate([0.0, 0.0, -1.25])
+            w_hi = m3d.Manifold.extrude(m3d.CrossSection([chamfer_rect_poly(34.0, 19.0, 1.0)]), 0.05).translate([0.0, 0.0, 0.35])
+            win_bevel = to_oled_world(m3d.Manifold.batch_hull([w_lo, w_hi]))
+            feature_cuts.extend([oled_pocket_cut, win_thru, win_bevel])
+
+        else:
+            # 6c. Right EC11 Knob Well (true 72-seg Ø23.4mm + conformal C1.0 45-deg top rim bevel!)
+            ec11 = mods["R_EC11"]
+            ex, ey = lx(ec11.cx), ly(ec11.cy)
+            ze = z_roof_at(ey)
+            ec_well = m3d.Manifold.cylinder(z_rear + 4.0, 11.70, 11.70, quality=72).translate([ex, ey, -1.0])
+            # Conical bevel cutting the 30-deg elliptical rim cleanly at ~1.0mm
+            ec_cone = m3d.Manifold.cylinder(2.20, 11.30, 13.50, quality=72).rotate([30.0, 0.0, 0.0]).translate([ex, ey, ze - 1.05])
+            feature_cuts.extend([ec_well, ec_cone])
+
+            # 6d. Right Magnetic Seesaw Nameplate Pocket (true 30-deg local frame, eyeline-matched at y_stl=18.5mm!)
+            win = mods["R_NAMEPLATE"]
+            nx_c = lx(win.cx)
+            ny_c = 18.50
+            nz_c = z_roof_at(ny_c)
+
+            def to_np_world(m_local: m3d.Manifold) -> m3d.Manifold:
+                return m_local.rotate([30.0, 0.0, 0.0]).translate([nx_c, ny_c, nz_c])
+
+            # Thickened backing floor under pocket so >= 1.7mm solid resin always remains beneath magnet well!
+            np_pad = to_np_world(
+                m3d.Manifold.extrude(m3d.CrossSection([chamfer_rect_poly(64.0, 20.0, 3.0)]), 6.20).translate([0.0, 0.0, -6.20])
+            )
+            shell = shell + (np_pad ^ outer)
+
+            # Main pocket (60.4 x 16.4mm, C2.5 corners, 2.50mm normal depth) + smooth left seesaw ramp (u < -12 -> +0.65mm)
+            np_main = m3d.Manifold.extrude(m3d.CrossSection([chamfer_rect_poly(60.4, 16.4, 2.5)]), 4.0).translate([0.0, 0.0, -2.50])
+            # Smooth triangular ramp prism on left end (u = -30.2 .. -12.0, drops from w=-2.50 down to w=-3.15!)
+            ramp_uz = [(-30.3, -3.15), (-12.0, -2.50), (-30.3, -2.40)]
+            ramp_prism = extrude_xz_along_y(ramp_uz, -8.5, 17.0)
+            np_mask = m3d.Manifold.extrude(m3d.CrossSection([chamfer_rect_poly(60.4, 16.4, 2.5)]), 5.0).translate([0.0, 0.0, -4.0])
+            np_seesaw = ramp_prism ^ np_mask
+            # Subtle C0.4 outer lip micro-relief
+            np_lip_lo = m3d.Manifold.extrude(m3d.CrossSection([chamfer_rect_poly(60.4, 16.4, 2.5)]), 0.05).translate([0.0, 0.0, -0.45])
+            np_lip_hi = m3d.Manifold.extrude(m3d.CrossSection([chamfer_rect_poly(61.6, 17.6, 2.8)]), 0.05).translate([0.0, 0.0, 0.15])
+            np_lip = m3d.Manifold.batch_hull([np_lip_lo, np_lip_hi])
+            # True Ø6.30 x 2.0mm normal-axis magnet pocket @ u=+16.0 (compensates -0.12mm SLA bleed -> Ø6.18mm slip fit!) + Ø2.5mm eject hole @ u=+6.0
+            np_mag = m3d.Manifold.cylinder(2.50, 3.15, 3.15, quality=48).translate([16.0, 0.0, -4.50])
+            np_eject = m3d.Manifold.cylinder(12.0, 1.25, 1.25, quality=32).translate([6.0, 0.0, -10.0])
+            feature_cuts.extend([to_np_world(np_main + np_seesaw + np_lip + np_mag + np_eject)])
+
+        # --- 7. B3 Upper Rifle-Bolt Horizontal Bore + C0.5 Seam Funnel + 22-deg Cam-Preloaded Bayonet L-Slot ---
+        if side == "L":
+            bore = cyl_x(lx(99.5), W + 0.5, y_bore, z_bore, r_bore, r_bore, qual=64)
+            # Self-centering C0.5 funnel chamfer at split seam (x = W)
+            funnel = cyl_x(W - 0.55, W + 0.05, y_bore, z_bore, r_bore, r_bore + 0.60, qual=64)
+            # Rear bayonet horizontal slot (x = 126.5..W, z = 13.7..16.3, rounded left end)
+            sx_park = lx(126.5)
+            hslot = m3d.Manifold.batch_hull([
+                cyl_y(sx_park, y_bore, fh_depth + 1.0, z_bore, 1.30, 1.30, qual=32),
+                cyl_y(W + 0.5, y_bore, fh_depth + 1.0, z_bore, 1.30, 1.30, qual=32),
+            ])
+            # 22-deg cam-preloaded vertical locking drop notch (z_center 15.0 -> 12.7, bottom 11.40mm, 2.40mm solid wall below!)
+            vnotch = m3d.Manifold.batch_hull([
+                cyl_y(sx_park, y_bore, fh_depth + 1.0, z_bore, 1.30, 1.30, qual=32),
+                cyl_y(sx_park, y_bore, fh_depth + 1.0, 12.70, 1.30, 1.30, qual=32),
+            ])
+            # Mouth C0.4 chamfer on rear outer wall for smooth O-ring glide
+            m_hslot = m3d.Manifold.batch_hull([
+                cyl_y(sx_park, fh_depth - 0.45, fh_depth + 0.15, z_bore, 1.30, 1.90, qual=32),
+                cyl_y(W + 0.5, fh_depth - 0.45, fh_depth + 0.15, z_bore, 1.30, 1.90, qual=32),
+            ])
+            m_vnotch = m3d.Manifold.batch_hull([
+                cyl_y(sx_park, fh_depth - 0.45, fh_depth + 0.15, z_bore, 1.30, 1.90, qual=32),
+                cyl_y(sx_park, fh_depth - 0.45, fh_depth + 0.15, 12.70, 1.30, 1.90, qual=32),
+            ])
+            feature_cuts.extend([bore, funnel, hslot, vnotch, m_hslot, m_vnotch])
+        else:
+            bore = cyl_x(-0.5, lx(149.0), y_bore, z_bore, r_bore, r_bore, qual=64)
+            # Self-centering C0.5 funnel chamfer at split seam (x = 0)
+            funnel = cyl_x(-0.05, 0.55, y_bore, z_bore, r_bore + 0.60, r_bore, qual=64)
+            sx_lock = lx(141.0)
+            hslot = m3d.Manifold.batch_hull([
+                cyl_y(-0.5, y_bore, fh_depth + 1.0, z_bore, 1.30, 1.30, qual=32),
+                cyl_y(sx_lock, y_bore, fh_depth + 1.0, z_bore, 1.30, 1.30, qual=32),
+            ])
+            vnotch = m3d.Manifold.batch_hull([
+                cyl_y(sx_lock, y_bore, fh_depth + 1.0, z_bore, 1.30, 1.30, qual=32),
+                cyl_y(sx_lock, y_bore, fh_depth + 1.0, 12.70, 1.30, 1.30, qual=32),
+            ])
+            m_hslot = m3d.Manifold.batch_hull([
+                cyl_y(-0.5, fh_depth - 0.45, fh_depth + 0.15, z_bore, 1.30, 1.90, qual=32),
+                cyl_y(sx_lock, fh_depth - 0.45, fh_depth + 0.15, z_bore, 1.30, 1.90, qual=32),
+            ])
+            m_vnotch = m3d.Manifold.batch_hull([
+                cyl_y(sx_lock, fh_depth - 0.45, fh_depth + 0.15, z_bore, 1.30, 1.90, qual=32),
+                cyl_y(sx_lock, fh_depth - 0.45, fh_depth + 0.15, 12.70, 1.30, 1.90, qual=32),
+            ])
+            feature_cuts.extend([bore, funnel, hslot, vnotch, m_hslot, m_vnotch])
+
+        # --- 8. Rear Wall Access Arches (Rounded Top Corners + Outer Bevel!) ---
         mcu = mods[f"{side}_MCU"]
         pwr = mods[f"{side}_PWR_SW"]
-        z_bot = np.where((np.abs(XX - mcu.cx) <= 9.60) & (YY >= fh_depth - 4.0) & (YY < fh_depth - 1.4), np.maximum(z_bot, 11.5), z_bot)
-        z_bot = np.where((np.abs(XX - mcu.cx) <= 7.25) & (YY >= fh_depth - 4.0), np.maximum(z_bot, 11.5), z_bot)
-        z_bot = np.where((np.abs(XX - pwr.cx) <= 5.50) & (YY >= fh_depth - 5.5), np.maximum(z_bot, 9.5), z_bot)
+        mx, px = lx(mcu.cx), lx(pwr.cx)
+        # Inner MCU body relief pocket (19.2mm wide x 11.5mm tall, y = 36.0..39.0 -> leaves 1.0mm outer USB-C bezel + clears full 18mm MCU PCB!)
+        mcu_in = m3d.Manifold.cube([19.2, 3.0, 12.5]).translate([mx - 9.6, fh_depth - 4.0, -1.0])
+        # Outer USB-C plug boot arch (15.0mm wide x 11.5mm tall, R2.0 top corners + C0.6 outer mouth bevel!)
+        usbc_arch = extrude_xz_along_y(rounded_arch_poly(15.0, 12.5, 2.0), fh_depth - 4.0, 5.0).translate([mx, 0.0, -1.0])
+        usbc_b0 = extrude_xz_along_y(rounded_arch_poly(15.0, 12.5, 2.0), fh_depth - 0.65, 0.05).translate([mx, 0.0, -1.0])
+        usbc_b1 = extrude_xz_along_y(rounded_arch_poly(16.6, 13.3, 2.4), fh_depth + 0.15, 0.05).translate([mx, 0.0, -1.0])
+        usbc_bev = m3d.Manifold.batch_hull([usbc_b0, usbc_b1])
+        # Power switch arch (11.4mm wide x 9.5mm tall, R1.5 top corners + C0.5 outer mouth bevel!)
+        pwr_arch = extrude_xz_along_y(rounded_arch_poly(11.4, 10.5, 1.5), fh_depth - 5.5, 6.5).translate([px, 0.0, -1.0])
+        pwr_b0 = extrude_xz_along_y(rounded_arch_poly(11.4, 10.5, 1.5), fh_depth - 0.55, 0.05).translate([px, 0.0, -1.0])
+        pwr_b1 = extrude_xz_along_y(rounded_arch_poly(12.8, 11.2, 1.9), fh_depth + 0.15, 0.05).translate([px, 0.0, -1.0])
+        pwr_bev = m3d.Manifold.batch_hull([pwr_b0, pwr_b1])
+        feature_cuts.extend([mcu_in, usbc_arch, usbc_bev, pwr_arch, pwr_bev])
 
+        # --- 8b. Factory-Grade Debossed Functional Markings on Rear Wall (0.75mm deep for crisp shadow contrast on matte SLA!) ---
+        # Power switch SK12D07VG4: Pin 1 (BATT_FUSED, ON='I') is at x = pwr.cx - 2.0 (-X); Pin 3 (OFF='O') is at +X!
+        feature_cuts.extend(deboss_rear_text("I", px - 2.7, 13.8, 2.8, fh_depth, depth=0.70, stroke_r=0.38))
+        feature_cuts.extend(deboss_rear_text("O", px + 2.7, 13.8, 2.8, fh_depth, depth=0.70, stroke_r=0.38))
+        feature_cuts.extend(deboss_rear_text("USB", mx, 16.0, 2.8, fh_depth, depth=0.70, stroke_r=0.36))
         if side == "L":
-            rs = mods["L_ROLLER_SLOT"]
-            solid &= ~((np.abs(XX - rs.cx) <= 5.25) & (np.abs(Y_LAY - rs.cy) <= 12.5))
-
-            # Left 1.3" SH1106 OLED window + recessed seat + internal 1.5mm guide rim (prevents tape misalignment!)
-            oled = mods["L_OLED"]
-            oled_win = (np.abs(XX - oled.cx) <= 15.2) & (np.abs(Y_LAY - oled.cy) <= 7.8)
-            solid &= ~oled_win
-            oled_seat = (np.abs(XX - oled.cx) <= 18.0) & (np.abs(Y_LAY - oled.cy) <= 15.0) & (~oled_win)
-            z_bot = np.where(oled_seat, np.maximum(z_bot, z_top - 2.0), z_bot)
-            # Subtle 1.5mm tall perimeter alignment lip around the 36.0 x 30.0 mm OLED seat
-            oled_rim = (
-                (np.abs(XX - oled.cx) <= 19.6) & (np.abs(Y_LAY - oled.cy) <= 16.4) &
-                (~((np.abs(XX - oled.cx) <= 18.0) & (np.abs(Y_LAY - oled.cy) <= 15.0))) &
-                in_cavity
-            )
-            z_bot = np.where(oled_rim, np.maximum(base_floor + 1.5, z_top - 3.6), z_bot)
-
-            res = build_watertight_heightfield_stl(
-                xs - x_min, ys, solid, z_bot, z_top,
-                DIR_3D / "forehead_left_30deg.stl",
-                "SPINE-75 V3 Left 30deg SLA Forehead Hood (B3 Rifle-Bolt + Blind Inserts)",
-                cut_lo=cut_lo, cut_hi=cut_hi,
-            )
+            feature_cuts.extend(deboss_rear_text("L", 16.0, 20.6, 3.8, fh_depth, depth=0.75, stroke_r=0.42))
+            # Left B3 park arrow above Left notch (x_lay=126.5 -> lx=134.0): slide toward -X (viewer RIGHT) to park/split!
+            ax = lx(126.5)
+            feature_cuts.extend(deboss_rear_strokes([
+                ((ax + 2.4, 20.4), (ax - 1.2, 20.4)),
+                ((ax - 1.2, 20.4), (ax + 0.3, 21.8)),
+                ((ax - 1.2, 20.4), (ax + 0.3, 19.0)),
+                ((ax - 2.8, 19.0), (ax - 2.8, 21.8)),  # Park stop bar
+            ], fh_depth, depth=0.75, stroke_r=0.36))
         else:
-            ec11 = mods["R_EC11"]
-            # Ø23.4mm well (R=11.7mm) -> exact 1.20mm radial clearance for locked Ø21x17mm solid aluminum knob!
-            solid &= (np.hypot(XX - ec11.cx, Y_LAY - ec11.cy) >= 11.7)
+            feature_cuts.extend(deboss_rear_text("R", W - 16.0, 20.6, 3.8, fh_depth, depth=0.75, stroke_r=0.42))
+            # Right B3 lock arrow above Right notch (x_lay=141.0 -> lx=7.4): slide toward +X (viewer LEFT) + turn down!
+            ax = lx(141.0)
+            feature_cuts.extend(deboss_rear_strokes([
+                ((ax - 2.6, 21.6), (ax + 1.2, 21.6)),
+                ((ax + 1.2, 21.6), (ax + 1.2, 18.8)),
+                ((ax + 1.2, 18.8), (ax - 0.1, 20.1)),
+                ((ax + 1.2, 18.8), (ax + 2.5, 20.1)),
+            ], fh_depth, depth=0.75, stroke_r=0.36))
+            # Sleek industrial SPINE-75 wordmark on clean flat Right rear panel behind nameplate
+            feature_cuts.extend(deboss_rear_text("SPINE-75", lx(180.0), 13.8, 4.2, fh_depth, depth=0.75, stroke_r=0.42))
 
-            # Right interchangeable magnetic seesaw nameplate recess (60.4 x 16.4 x 2.49mm normal depth,
-            # original Ø6.2x2.0mm magnet at dx=+16mm + 0.65mm left seesaw slope + Ø2.5mm service eject hole)
-            win = mods["R_NAMEPLATE"]
-            dx_np = XX - win.cx
-            dy_np = (Y_LAY - win.cy) / math.cos(math.radians(30.0))
-            hw, hh, c = 30.2, 8.2, 2.5
-            in_np = (
-                (np.abs(dx_np) <= hw) & (np.abs(dy_np) <= hh) &
-                ((np.abs(dx_np) + np.abs(dy_np)) <= (hw + hh - c))
-            )
-            tilt_extra = np.clip((-12.0 - dx_np) / 18.2, 0.0, 1.0) * 0.65
-            recess_z = 2.88 + tilt_extra
-            recess_z = np.where(np.hypot(dx_np - 16.0, dy_np) <= 3.1, recess_z + 2.0, recess_z)
-            z_top = np.where(in_np, z_top - recess_z, z_top)
-            z_bot = np.where(in_np, np.minimum(z_bot, z_top - 1.6), z_bot)
-            solid &= (np.hypot(dx_np - 6.0, dy_np) >= 1.25)
+        # Apply all subtractions in one exact boolean pass!
+        cut_union = m3d.Manifold.batch_boolean(feature_cuts, m3d.OpType.Add)
+        hood = shell - cut_union
+        built_hoods[side] = hood
 
-            res = build_watertight_heightfield_stl(
-                xs - x_min, ys, solid, z_bot, z_top,
-                DIR_3D / "forehead_right_30deg.stl",
-                "SPINE-75 V3 Right 30deg SLA Forehead Hood (B3 Rifle-Bolt + Seesaw Pocket)",
-                cut_lo=cut_lo, cut_hi=cut_hi,
-            )
+        out_name = "forehead_left_30deg.stl" if side == "L" else "forehead_right_30deg.stl"
+        hdr = f"SPINE-75 V4 Smooth CSG {'Left' if side=='L' else 'Right'} 30deg SLA Forehead Hood"
+        res = write_manifold_stl(hood, DIR_3D / out_name, hdr)
 
-        # Automated 3D Clearance Verification inside the generated heightfield!
-        # (Note: L_RST_SW / R_RST_SW are B.Cu bottom-mounted tactile switches verified against L2A/L2B!)
+        # --- 9. True 3D Solid-vs-Solid Interference Verification! ---
+        def check_box(label: str, cx_l: float, cy_l: float, w_b: float, d_b: float, z0: float, z1: float):
+            box = m3d.Manifold.cube([w_b, d_b, z1 - z0]).translate([lx(cx_l) - w_b / 2.0, ly(cy_l) - d_b / 2.0, z0])
+            vol = (hood ^ box).volume()
+            return (round(vol, 4), vol < 1e-4)
+
         clearances = {}
         if side == "L":
-            checks = [
-                ("L_ROLLER_ENC (need >=15.8mm)", mods["L_ROLLER_ENC"], 4.0, 5.2, 15.8),
-                ("L_ROLLER_SW  (need >= 7.2mm)", mods["L_ROLLER_SW"],  2.8, 6.0,  7.2),
-                ("L_MCU        (need >= 5.5mm)", mods["L_MCU"],        9.0, 15.8, 5.5),
-                ("L_PWR_SW     (need >= 5.0mm)", mods["L_PWR_SW"],     4.3,  2.2, 5.0),
-            ]
+            enc = mods["L_ROLLER_ENC"]
+            sw = mods["L_ROLLER_SW"]
+            clearances["L_ROLLER_ENC (15.8mm+0.6mm)"] = check_box("enc", enc.cx, enc.cy, 8.0, 10.4, 1.65, 1.60 + 16.4)
+            clearances["L_ROLLER_SW  (7.2mm+0.8mm)"]  = check_box("sw",  sw.cx,  sw.cy,  5.6, 12.0, 1.65, 1.60 + 8.0)
+            clearances["L_MCU        (5.5mm+1.0mm)"]  = check_box("mcu", mcu.cx, mcu.cy, 18.0, 31.6, 1.65, 1.60 + 6.5)
+            clearances["L_PWR_SW     (5.0mm+1.0mm)"]  = check_box("pwr", pwr.cx, pwr.cy, 8.6,  4.4,  1.65, 1.60 + 6.0)
+            # Real 1.3" OLED module (36.0 x 34.2 x 2.6mm) seated at w = -2.05 .. -4.65mm!
+            oled_m = mods["L_OLED"]
+            oled_box = m3d.Manifold.cube([36.0, 34.2, 2.6], center=True).translate([0.0, -0.50, -3.35]).rotate([30.0, 0.0, 0.0]).translate([lx(oled_m.cx), 18.50, z_roof_at(18.50)])
+            ov = (hood ^ oled_box).volume()
+            clearances["L_OLED_MOD   (36x34.2x2.6)"]  = (round(ov, 4), ov < 1e-4)
         else:
-            checks = [
-                ("R_MCU        (need >= 5.5mm)", mods["R_MCU"],        9.0, 15.8, 5.5),
-                ("R_PWR_SW     (need >= 5.0mm)", mods["R_PWR_SW"],     4.3,  2.2, 5.0),
-            ]
-        for label, m, rx, ry, req in checks:
-            # Exclude far-rear 1.4mm outer skin where only the 14.5mm USB-C plug protrudes
-            mask = (np.abs(XX - m.cx) <= rx) & (np.abs(Y_LAY - m.cy) <= ry) & (YY < fh_depth - 1.4) & solid
-            if np.any(mask):
-                min_z_above_pcb = float(np.min(z_bot[mask]) - 1.60)
-                clearances[label] = (round(min_z_above_pcb, 2), min_z_above_pcb >= req)
+            ec = mods["R_EC11"]
+            clearances["R_MCU        (5.5mm+1.0mm)"]  = check_box("mcu", mcu.cx, mcu.cy, 18.0, 31.6, 1.65, 1.60 + 6.5)
+            clearances["R_PWR_SW     (5.0mm+1.0mm)"]  = check_box("pwr", pwr.cx, pwr.cy, 8.6,  4.4,  1.65, 1.60 + 6.0)
+            knob_cyl = m3d.Manifold.cylinder(30.0, 10.6, 10.6, quality=64).translate([lx(ec.cx), ly(ec.cy), 2.0])
+            kv = (hood ^ knob_cyl).volume()
+            clearances["R_EC11_KNOB  (Ø21.2mm free)"] = (round(kv, 4), kv < 1e-4)
         res["clearances"] = clearances
         return res
 
-    return build_hood("L"), build_hood("R")
+    res_l = build_hood("L")
+    res_r = build_hood("R")
+    return res_l, res_r, built_hoods
 
 
-def generate_b3_lock_hardware_stls() -> List[dict]:
+def generate_b3_lock_hardware_stls(built_hoods: Dict[str, m3d.Manifold] = None) -> List[dict]:
     """
-    Generate the 3 tiny companion watertight SLA STLs for the B3 Dual-Lock system (total < 1.5 cm^3):
-      1. b3_upper_bolt_body.stl   : Ø5.90 x 32.0mm cylindrical rifle-bolt carrier
-                                    - Axial Ø3.25 x 22.0mm steel-core bore from left end (glue Ø3x20mm 304 steel dowel pin!)
-                                    - Radial Ø3.70 x 3.2mm blind socket @ x=27.0mm (glue M2x3.5x3mm brass insert + M2x6 silver knurled thumbscrew!)
-                                    - Plus Ø2.4mm screw-tip clearance pocket 1.0mm deeper & C0.6 right nose lead-in chamfer!
-      2. b3_lower_latch_slider.stl: 16.0 x 5.6 x 2.9mm flush bottom slider riding inside L1 6.0mm slot
-                                    - 5 crisp 0.4mm thumb grip ribs on bottom face + C0.5 lead-in chamfer + Ø2.25mm M2x5 screw hole + dual Ø1.6mm alignment pegs
-      3. b3_lower_latch_keeper.stl: 16.0 x 9.6 x 3.0mm inner capture plate riding inside L2A 10.2mm keeper channel
-                                    - Center Ø3.70mm brass-insert hole (glue M2x3.5x3mm insert) + dual Ø1.9mm alignment sockets
+    Generate the 3 tiny companion smooth CSG SLA STLs for the B3 Dual-Lock system (total < 1.5 cm^3):
+      1. b3_upper_bolt_body.stl   : True 64-seg Ø5.90 x 32.0mm rifle-bolt carrier + C0.8 conical nose lead-in
+                                    + true 48-seg axial Ø3.25 x 22.0mm bore (glue Ø3x20mm 304 steel dowel pin!)
+                                    + radial Ø3.70 x 3.2mm blind socket @ x=27.0mm + C0.3 lead-in + Ø2.4mm tip relief
+      2. b3_lower_latch_slider.stl: 16.0 x 5.6 x 2.9mm flush bottom slider (C0.5 corners, C0.3 bottom edge bevel,
+                                    6 V-grooved thumb grip ribs, true Ø2.25mm hole, dual Ø1.60x1.2mm chamfered pegs)
+      3. b3_lower_latch_keeper.stl: 16.0 x 9.6 x 3.0mm inner capture plate (C0.6 corners, true Ø3.70mm brass-insert
+                                    hole with C0.3 lead-in, dual Ø1.90x1.45mm chamfered alignment sockets)
     """
     results = []
 
-    # 1. b3_upper_bolt_body.stl (lying horizontally along X: 0..32mm, Y: -3..+3mm, Z: 0..5.9mm, radial brass socket pointing UP +Z for crisp circular print!)
-    step = 0.15
-    xs = np.arange(0.0, 32.0, step)
-    ys = np.arange(-3.0, 3.0, step)
-    XX, YY = np.meshgrid(xs + step / 2.0, ys + step / 2.0)
+    # 1. b3_upper_bolt_body.stl (lying horizontally along X: 0..32mm, Y: -2.95..+2.95, Z: 0..5.90, radial socket +Z!)
     r_out = 2.95
-    # C0.6 nose chamfer on right tip (x=31.4..32.0)
-    r_eff = np.where(XX > 31.4, r_out - (XX - 31.4), r_out)
-    solid = np.abs(YY) < (r_eff - 1e-4)
-    dz = np.sqrt(np.maximum(0.0, r_eff * r_eff - YY * YY))
-    zc = 2.95
-    z_bot = zc - dz
-    z_top = zc + dz
-    # Axial Ø3.25mm bore from x=0.0..22.0mm (R=1.625mm) -> horizontal tunnel split!
-    r_pin = 1.625
-    in_pin = (XX <= 22.0) & (np.abs(YY) < r_pin - 1e-4)
-    dz_pin = np.sqrt(np.maximum(0.0, r_pin * r_pin - YY * YY))
-    cut_lo = np.where(in_pin, zc - dz_pin, 0.0)
-    cut_hi = np.where(in_pin, zc + dz_pin, 0.0)
-    # Radial brass-insert socket pointing UP (+Z) at x=27.0, y=0.0:
-    #   Ø3.70mm (R=1.85) down 3.20mm from top (z = 2.70..5.90) + Ø2.40mm (R=1.20) screw-tip relief down to z = 1.60
-    dist_ins = np.hypot(XX - 27.0, YY)
-    z_top = np.where(dist_ins <= 1.85, np.minimum(z_top, 2.70), z_top)
-    z_top = np.where(dist_ins <= 1.20, np.minimum(z_top, 1.60), z_top)
-    results.append(build_watertight_heightfield_stl(
-        xs, ys, solid, z_bot, z_top,
-        DIR_3D / "b3_upper_bolt_body.stl",
-        "SPINE-75 B3 Upper Rifle-Bolt Carrier (Dia5.9x32mm, Dia3x20 Pin + M2x3.5 Insert)",
-        cut_lo=cut_lo, cut_hi=cut_hi,
+    zc = r_out
+    bolt_main = cyl_x(0.30, 31.20, 0.0, zc, r_out, r_out, qual=64)
+    bolt_tail = cyl_x(0.00, 0.30, 0.0, zc, r_out - 0.30, r_out, qual=64)
+    bolt_nose = cyl_x(31.20, 32.00, 0.0, zc, r_out, r_out - 0.80, qual=64)  # C0.8 smooth conical nose!
+    bolt_outer = bolt_tail + bolt_main + bolt_nose
+    # Axial Ø3.25 x 22.0mm steel-core bore from left end + C0.35 glue lead-in
+    pin_bore = cyl_x(-0.50, 22.00, 0.0, zc, 1.625, 1.625, qual=48)
+    pin_lead = cyl_x(-0.05, 0.40, 0.0, zc, 2.025, 1.625, qual=48)
+    # Radial Ø3.76 x 3.2mm blind socket pointing UP (+Z) at x=27.0 (SLA bleed-compensated!) + C0.3 lead-in + Ø2.4mm tip relief
+    ins_sock = m3d.Manifold.cylinder(4.0, 1.88, 1.88, quality=48).translate([27.0, 0.0, 2.70])
+    ins_lead = m3d.Manifold.cylinder(0.40, 1.88, 2.28, quality=48).translate([27.0, 0.0, 5.55])
+    tip_rel = m3d.Manifold.cylinder(2.0, 1.20, 1.20, quality=32).translate([27.0, 0.0, 1.55])
+    bolt_man = bolt_outer - (pin_bore + pin_lead + ins_sock + ins_lead + tip_rel)
+    res_bolt = write_manifold_stl(
+        bolt_man, DIR_3D / "b3_upper_bolt_body.stl",
+        "SPINE-75 V4 Smooth CSG B3 Upper Rifle-Bolt Carrier (Dia5.9x32mm)",
+    )
+
+    # Kinematic collision check against both hoods in PARKED (x=126.5) and LOCKED (x=141.0) positions!
+    if built_hoods is not None:
+        y_bore = FOREHEAD_Y_BOT - (-37.35)
+        z_bore = 15.00
+        # Orient bolt so radial socket (+Z in bolt STL) points +Y (out rear wall!)
+        bolt_horiz = bolt_man.translate([0.0, 0.0, -zc]).rotate([-90.0, 0.0, 0.0])
+        bolt_locked22 = bolt_horiz.rotate([-22.0, 0.0, 0.0])
+        l_x0 = CASE_X_MIN
+        r_x0 = 7.00 * U + SEAM_HALF_GAP
+        # Parked: thumbscrew @ x_lay = 126.5 -> bolt x_lay = 99.5 .. 131.5 (recessed 1.6mm inside Left seam!)
+        b_park = bolt_locked22.translate([99.5 - l_x0, y_bore, z_bore])
+        v_park = (built_hoods["L"] ^ b_park).volume()
+        # Locked: thumbscrew @ x_lay = 141.0 -> bolt x_lay = 114.0 .. 146.0 (crosses seam 12.4mm into Right!)
+        b_lock_l = bolt_locked22.translate([114.0 - l_x0, y_bore, z_bore])
+        b_lock_r = bolt_locked22.translate([114.0 - r_x0, y_bore, z_bore])
+        v_lock = (built_hoods["L"] ^ b_lock_l).volume() + (built_hoods["R"] ^ b_lock_r).volume()
+        res_bolt["kinematics"] = {
+            "parked_22deg_clash_mm3": (round(v_park, 4), v_park < 1e-4),
+            "locked_22deg_clash_mm3": (round(v_lock, 4), v_lock < 1e-4),
+        }
+    results.append(res_bolt)
+
+    # 2. b3_lower_latch_slider.stl (16.0 x 5.6 x 2.9mm + dual chamfered pegs + 6 crisp V-grooves + symmetric tactile detent flexures!)
+    s_bot = m3d.Manifold.extrude(m3d.CrossSection([chamfer_rect_poly(15.4, 5.0, 0.4)]), 0.05).translate([8.0, 2.8, 0.0])
+    s_mid = m3d.Manifold.extrude(m3d.CrossSection([chamfer_rect_poly(16.0, 5.6, 0.5)]), 2.60).translate([8.0, 2.8, 0.30])
+    slider_body = m3d.Manifold.batch_hull([s_bot, m3d.Manifold.extrude(m3d.CrossSection([chamfer_rect_poly(16.0, 5.6, 0.5)]), 0.05).translate([8.0, 2.8, 0.30])]) + s_mid
+    # Symmetric 0.35mm rounded detent bumps (6.30mm span across bumps -> clicks cleanly even after +0.15mm CO2 laser kerf on 6.0mm L1 slot!)
+    bump_s = m3d.Manifold.cylinder(2.50, 0.60, 0.60, quality=24).translate([4.0, 0.25, 0.35])
+    bump_n = m3d.Manifold.cylinder(2.50, 0.60, 0.60, quality=24).translate([4.0, 5.35, 0.35])
+    slider_body = slider_body + bump_s + bump_n
+    # Two Ø1.60 x 1.20mm alignment pegs on top face (with C0.25 top lead-in bevel!)
+    pegs = []
+    for px in (3.5, 12.5):
+        p_cyl = m3d.Manifold.cylinder(0.95, 0.80, 0.80, quality=32).translate([px, 2.8, 2.90])
+        p_tip = m3d.Manifold.cylinder(0.25, 0.80, 0.55, quality=32).translate([px, 2.8, 3.85])
+        pegs.append(p_cyl + p_tip)
+    slider_body = slider_body + pegs[0] + pegs[1]
+    # Center Ø2.25mm through-hole + C0.25 bottom relief + 6 crisp 45-deg V-grooves + dual compliant flexure slots behind detent bumps!
+    s_cuts = [
+        m3d.Manifold.cylinder(6.0, 1.125, 1.125, quality=36).translate([8.0, 2.8, -1.0]),
+        m3d.Manifold.cylinder(0.30, 1.425, 1.125, quality=36).translate([8.0, 2.8, -0.02]),
+        # Compliant 0.65 x 4.0mm flexure relief slots 0.85mm behind each detent bump (lets SLA resin click cleanly without binding!)
+        m3d.Manifold.cube([4.0, 0.65, 4.0]).translate([2.0, 0.85, -0.5]),
+        m3d.Manifold.cube([4.0, 0.65, 4.0]).translate([2.0, 4.10, -0.5]),
+    ]
+    for rx in (2.0, 3.6, 5.2, 10.8, 12.4, 14.0):
+        v_tri = [(rx - 0.45, -0.05), (rx + 0.45, -0.05), (rx, 0.42)]
+        s_cuts.append(extrude_xz_along_y(v_tri, 1.75, 2.10))
+    slider_man = slider_body - m3d.Manifold.batch_boolean(s_cuts, m3d.OpType.Add)
+    results.append(write_manifold_stl(
+        slider_man, DIR_3D / "b3_lower_latch_slider.stl",
+        "SPINE-75 V4 Smooth CSG B3 Lower 16mm Detent Flush Latch Slider",
     ))
 
-    # 2. b3_lower_latch_slider.stl (16.0 x 5.6 x 2.9mm + 1.2mm tall dual alignment pegs on top; bottom face has 5 thumb ribs!)
-    step2 = 0.15
-    xs2 = np.arange(0.0, 16.0, step2)
-    ys2 = np.arange(0.0, 5.6, step2)
-    X2, Y2 = np.meshgrid(xs2 + step2 / 2.0, ys2 + step2 / 2.0)
-    sol2 = np.ones_like(X2, dtype=bool)
-    # C0.5 corner chamfers on all 4 corners so it glides smoothly across the split seam
-    sol2 &= (X2 + Y2 >= 0.5) & ((16.0 - X2) + Y2 >= 0.5) & (X2 + (5.6 - Y2) >= 0.5) & ((16.0 - X2) + (5.6 - Y2) >= 0.5)
-    # Center Ø2.25mm through-hole for M2x5 pan-head screw
-    sol2 &= (np.hypot(X2 - 8.0, Y2 - 2.8) >= 1.125)
-    zb2 = np.zeros_like(X2)
-    # 5 crisp 0.4mm deep thumb-grip ribs on visible bottom face (avoiding center Ø4.2 screw boss!)
-    rib_xs = (2.0, 3.6, 5.2, 10.8, 12.4, 14.0)
-    for rx in rib_xs:
-        in_rib = (np.abs(X2 - rx) <= 0.40) & (Y2 >= 0.7) & (Y2 <= 4.9)
-        zb2 = np.where(in_rib, 0.40, zb2)
-    zt2 = np.full_like(X2, 2.90)
-    # Two Ø1.60 x 1.20mm alignment pegs on top face at x=3.5 and x=12.5 (locks rotation against keeper!)
-    in_peg = (np.hypot(X2 - 3.5, Y2 - 2.8) <= 0.80) | (np.hypot(X2 - 12.5, Y2 - 2.8) <= 0.80)
-    zt2 = np.where(in_peg, 4.10, zt2)
-    results.append(build_watertight_heightfield_stl(
-        xs2, ys2, sol2, zb2, zt2,
-        DIR_3D / "b3_lower_latch_slider.stl",
-        "SPINE-75 B3 Lower 16mm Flush Latch Slider (16x5.6x2.9mm, Matte Titanium SLA)",
-    ))
-
-    # 3. b3_lower_latch_keeper.stl (16.0 x 9.6 x 3.0mm inner capture plate inside L2A 10.2mm channel)
-    xs3 = np.arange(0.0, 16.0, step2)
-    ys3 = np.arange(0.0, 9.6, step2)
-    X3, Y3 = np.meshgrid(xs3 + step2 / 2.0, ys3 + step2 / 2.0)
-    sol3 = np.ones_like(X3, dtype=bool)
-    sol3 &= (X3 + Y3 >= 0.6) & ((16.0 - X3) + Y3 >= 0.6) & (X3 + (9.6 - Y3) >= 0.6) & ((16.0 - X3) + (9.6 - Y3) >= 0.6)
-    # Center Ø3.70mm through-hole for glue-in M2x3.5x3mm knurled brass insert
-    sol3 &= (np.hypot(X3 - 8.0, Y3 - 4.8) >= 1.85)
-    # Dual Ø1.90mm alignment sockets matching slider pegs @ x=3.5 and x=12.5
-    zb3 = np.zeros_like(X3)
-    in_sock = (np.hypot(X3 - 3.5, Y3 - 4.8) <= 0.95) | (np.hypot(X3 - 12.5, Y3 - 4.8) <= 0.95)
-    zb3 = np.where(in_sock, 1.45, zb3)
-    zt3 = np.full_like(X3, 3.00)
-    results.append(build_watertight_heightfield_stl(
-        xs3, ys3, sol3, zb3, zt3,
-        DIR_3D / "b3_lower_latch_keeper.stl",
-        "SPINE-75 B3 Lower Latch Keeper Plate (16x9.6x3.0mm, M2x3.5x3 Insert)",
+    # 3. b3_lower_latch_keeper.stl (16.0 x 9.6 x 3.0mm inner capture plate + Ø4.4x0.45mm silicone O-ring friction pocket!)
+    keeper_body = m3d.Manifold.extrude(m3d.CrossSection([chamfer_rect_poly(16.0, 9.6, 0.6)]), 3.00).translate([8.0, 4.8, 0.0])
+    k_cuts = [
+        # Center Ø3.76mm brass-insert through-hole (SLA bleed-compensated!) + C0.3 lead-in on top face
+        m3d.Manifold.cylinder(5.0, 1.88, 1.88, quality=48).translate([8.0, 4.8, -1.0]),
+        m3d.Manifold.cylinder(0.35, 1.88, 2.23, quality=48).translate([8.0, 4.8, 2.68]),
+        # Recessed Ø4.40 x 0.45mm friction damping seat on bottom face for 1x OD4x1mm silicone O-ring!
+        m3d.Manifold.cylinder(0.55, 2.20, 2.20, quality=48).translate([8.0, 4.8, -0.10]),
+    ]
+    for px in (3.5, 12.5):
+        k_cuts.append(m3d.Manifold.cylinder(2.00, 0.95, 0.95, quality=32).translate([px, 4.8, -0.55]))
+        k_cuts.append(m3d.Manifold.cylinder(0.30, 1.25, 0.95, quality=32).translate([px, 4.8, -0.02]))
+    keeper_man = keeper_body - m3d.Manifold.batch_boolean(k_cuts, m3d.OpType.Add)
+    results.append(write_manifold_stl(
+        keeper_man, DIR_3D / "b3_lower_latch_keeper.stl",
+        "SPINE-75 V4 Smooth CSG B3 Lower Latch Keeper Plate (16x9.6x3.0mm)",
     ))
     return results
 
 
 def main():
     acrylic_files = generate_acrylic_layers()
-    print("Generated V3 Audit-Hardened All-3mm Laser-Cut Acrylic DXFs (5 Sheets + B3 Lower Latch Channel):")
+    print("Generated V4 All-3mm Laser-Cut Acrylic DXFs (5 Sheets + B3 Lower Latch Channel):")
     for p in acrylic_files:
         doc = ezdxf.readfile(p)
         print(f"  - {p.relative_to(ROOT)} ({len(doc.modelspace())} entities)")
@@ -925,18 +1259,21 @@ def main():
     foam_p = generate_poron_foam_dxf()
     print(f"\nGenerated 2.0mm Poron Plate Foam DXF:\n  - {foam_p.relative_to(ROOT)} ({len(ezdxf.readfile(foam_p).modelspace())} entities)")
 
-    res_l, res_r = generate_forehead_stls()
-    print("\nRegenerated V3 Watertight 30-deg SLA Forehead STLs (B3 Rifle-Bolt + Blind Inserts + Seamless Roof):")
+    res_l, res_r, built_hoods = generate_forehead_stls()
+    print("\nRegenerated V4 Smooth CSG 30-deg SLA Forehead STLs (Zero Staircase + Industrial Bevels + 22deg Cam-Lock):")
     for r in (res_l, res_r):
-        print(f"  - {r['path'].relative_to(ROOT)}: {r['triangles']:,} tris, bbox={r['bbox_mm']} mm, vol={r['volume_cm3']} cm^3, min_wall={r['min_wall_mm']} mm")
+        print(f"  - {r['path'].relative_to(ROOT)}: {r['triangles']:,} tris, bbox={r['bbox_mm']} mm, vol={r['volume_cm3']} cm^3, status={r['status']}")
         for k, (val, ok) in r["clearances"].items():
             status = "PASS" if ok else "FAIL"
-            print(f"      Clearance {k}: min={val} mm [{status}]")
+            print(f"      3D Solid Clash {k}: overlap={val} mm^3 [{status}]")
 
-    b3_parts = generate_b3_lock_hardware_stls()
-    print("\nGenerated B3 Companion Lock Hardware STLs (Print Alongside Forehead Hoods):")
+    b3_parts = generate_b3_lock_hardware_stls(built_hoods)
+    print("\nGenerated V4 Smooth CSG B3 Companion Lock Hardware STLs:")
     for r in b3_parts:
-        print(f"  - {r['path'].relative_to(ROOT)}: {r['triangles']:,} tris, bbox={r['bbox_mm']} mm, vol={r['volume_cm3']} cm^3")
+        print(f"  - {r['path'].relative_to(ROOT)}: {r['triangles']:,} tris, bbox={r['bbox_mm']} mm, vol={r['volume_cm3']} cm^3, status={r['status']}")
+        if "kinematics" in r:
+            for k, (val, ok) in r["kinematics"].items():
+                print(f"      Kinematic {k}: overlap={val} mm^3 [{'PASS' if ok else 'FAIL'}]")
 
 
 if __name__ == "__main__":

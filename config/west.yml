@@ -2,16 +2,17 @@ manifest:
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
-    - name: mctechnology17
-      url-base: https://github.com/mctechnology17
+    - name: englmaxi
+      url-base: https://github.com/englmaxi
   projects:
     - name: zmk
       remote: zmkfirmware
       revision: v0.3
       import: app/west.yml
-    - name: zmk-nice-oled
-      remote: mctechnology17
-      # Pinned to verified green-build commit (2026-11-19) so upstream changes cannot break CI
-      revision: 84a98807fd97f8930859d1eb633966aaec17b72a
+    - name: zmk-dongle-display
+      remote: englmaxi
+      # Native horizontal 128x64 SH1106 dashboard (Bongo Cat + Dual Left/Right Battery + WPM + Layer + Modifiers + HID Locks)
+      # Pinned to verified v0.3 release commit so upstream changes cannot break CI
+      revision: c6c4be11c5ede722086a2a1f355cec9c101b9390
   self:
     path: config
