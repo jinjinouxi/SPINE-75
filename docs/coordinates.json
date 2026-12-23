@@ -1355,9 +1355,9 @@
       "kind": "switch",
       "cx": 46.5,
       "cy": -39.5,
-      "w": 8.6,
-      "h": 4.5,
-      "note": "MSK-12C02 / SS-12D00G3 slide switch accessible from top edge",
+      "w": 8.7,
+      "h": 4.4,
+      "note": "SK12D07VG4 2.0mm-pitch 90-deg side slide switch (4mm handle) accessible from top edge",
       "radius": 0.0
     },
     {

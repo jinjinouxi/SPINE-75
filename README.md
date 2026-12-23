@@ -57,9 +57,12 @@ SPINE-75/
 │       ├── 3d_print/                          # V4 平滑 CSG 左右 30° 额头罩 + B3 双锁 3 小件共 5 个水密 STL
 │       └── nameplate/                         # SPINE-75 樱桃木激光铭牌 DXF / 1:1 mm SVG / STL（背面 1.0mm 浅雕 Ø6×1 强磁槽）
 ├── bom/                               # 嘉立创 SMT BOM/最终 CPL、淘宝手焊/五金采购清单与统一预算
-├── docs/                              # 全套设计总账、坐标审计、引脚说明、ZMK 手册与品牌矢量(brand/)
-├── ergogen/                           # Ergogen v4.3 声明式键位配置
-└── scripts/                           # 全套单一数据源 Python 参数化生成与校验脚本
+├── docs/                              # 全套设计总账、分层解耦架构(ARCHITECTURE.md)、坐标审计、引脚说明、ZMK 手册与品牌矢量
+├── ergogen/                           # Ergogen v4.3 声明式参考配置（历史遗留，已与主生成链路解耦）
+└── scripts/                           # 四层单向解耦工程脚本
+    ├── build.py                       # Layer 2: 统一调度 CLI + AST 层级防火墙审计（自动切换系统/KiCad Python）
+    ├── spec/                          # Layer 0: 纯标准库真相源（paths.py / layout.py / pinout.py，零 I/O）
+    └── domains/                       # Layer 1: 7 个零横向耦合独立域（layout/plate/acrylic/stl/nameplate/pcb/zmk）
 ```
 
 ---
@@ -77,6 +80,7 @@ SPINE-75/
 
 ## 详细工程文档
 
+- 依赖关系与分层解耦架构：[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - 项目完整总账：[docs/SPINE75_Master_Summary.md](docs/SPINE75_Master_Summary.md)
 - 引脚分配与防漏电电路：[docs/pinout_and_circuit.md](docs/pinout_and_circuit.md)
 - 坐标与碰撞审计：[docs/coordinates_summary.md](docs/coordinates_summary.md)

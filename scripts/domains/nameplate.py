@@ -27,17 +27,21 @@ from fontTools.pens.basePen import BasePen
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageFilter
 
-ROOT = Path(__file__).resolve().parent.parent
-BRAND_DIR = ROOT / "docs" / "brand"
-OUT_DIR = ROOT / "hardware" / "case" / "nameplate"
+import sys
+_SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+
+from spec.layout import (
+    NAMEPLATE_W as W,
+    NAMEPLATE_H as H,
+    NAMEPLATE_THICK as THICK,
+    NAMEPLATE_CHAMFER as CHAMFER,
+)
+from spec.paths import ROOT, DIR_BRAND as BRAND_DIR, DIR_NAMEPLATE as OUT_DIR
+
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 BRAND_DIR.mkdir(parents=True, exist_ok=True)
-
-# Plate mechanical specs (mm)
-W = 60.0
-H = 16.0
-THICK = 3.0
-CHAMFER = 2.5
 T_MARGIN = 0.85
 C_INNER = CHAMFER - 0.35  # 2.15 mm
 DIV_X = 22.0
@@ -847,7 +851,7 @@ def export_spine75_stl() -> Path:
     return out_path
 
 
-def main():
+def run():
     n_v2a = export_standalone_logo_svg(
         BRAND_DIR / "macracantha_v2a_sym.jpg",
         BRAND_DIR / "macracantha_v2a_sym.svg",
@@ -880,4 +884,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    run()

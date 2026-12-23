@@ -25,9 +25,12 @@ from typing import Dict, List, Optional, Set, Tuple
 
 import pcbnew
 
-ROOT = Path(__file__).resolve().parent.parent
-KICAD_DIR = ROOT / "hardware" / "kicad"
-KICAD_CLI = r"C:\Users\admin\AppData\Local\Programs\KiCad\10.0\bin\kicad-cli.exe"
+_SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+
+from spec.paths import ROOT, DIR_KICAD as KICAD_DIR, find_kicad_cli
+KICAD_CLI = str(find_kicad_cli())
 
 GRID = 0.25              # 0.25 mm routing grid
 VIA_OD = 0.60            # 0.60 mm via diameter (JLCPCB standard)
@@ -1046,7 +1049,7 @@ def run_drc(pcb_path: Path, report_path: Path) -> dict:
     return json.loads(report_path.read_text(encoding="utf-8"))
 
 
-def main():
+def run():
     targets = sys.argv[1:] if len(sys.argv) > 1 else ["split75_left", "split75_right"]
     for bname in targets:
         pdir = KICAD_DIR / bname
@@ -1090,4 +1093,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    run()

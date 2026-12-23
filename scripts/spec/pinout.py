@@ -1,25 +1,18 @@
-"""
-Single Source of Truth for Split75-ChocV2 (SPINE-75) Electrical Pinout & Netlist.
-Shared verbatim by KiCad 10 schematic/PCB generator (Step 3) and ZMK firmware (Step 4).
+"""Layer 0: Single Source of Truth for SPINE-75 Electrical Pinout, Netlist & MCU Footprint Geometry.
 
-MCU: SuperMini nRF52840 (nice!nano v2 compatible) × 2
-  - Left Half  = Central (USB-C + BLE 5-channel host + 1.3" SH1106 OLED + Mouse Scroll Wheel + 37 keys)
+Shared verbatim by:
+  - Domain 6 (PCB KiCad schematic/footprint/PCB generator)
+  - Domain 7 (ZMK firmware pinout verifier & DTS generator)
+
+MCU: SuperMini nRF52840 (nice!nano v2 compatible) x 2
+  - Left Half  = Central (USB-C + BLE 5-channel host + 1.3" SH1106/CH1116 OLED + Mouse Scroll Wheel + 37 keys)
   - Right Half = Peripheral (BLE split slave + EC11 Rotary Encoder + 49 keys)
 Both halves use 19 / 21 GPIOs (18 edge pins + 1 mid-board pin P1.01), leaving P1.02 & P1.07 spare!
 """
 
-# Physical pad number mapping on SuperMini_nRF52840 footprint (1..29)
-# Left edge top->bottom (USB-C at top):
-#   1: P0.06 (TX/D1)   2: P0.08 (RX/D0)   3: GND   4: GND
-#   5: P0.17 (D2/SDA)  6: P0.20 (D3/SCL)  7: P0.22 (D4)  8: P0.24 (D5)
-#   9: P1.00 (D6)     10: P0.11 (D7)     11: P1.04 (D8) 12: P1.06 (D9)
-# Right edge bottom->top (counter-clockwise DIP numbering):
-#  13: P0.09 (D10/NFC1) 14: P0.10 (D16/NFC2) 15: P1.11 (D14) 16: P1.13 (D15)
-#  17: P1.15 (D18/A0)   18: P0.02 (D19/A1)   19: P0.29 (D20/A2) 20: P0.31 (D21/A3)
-#  21: VCC (3.3V)       22: RST              23: GND          24: RAW (VBUS 5V)
-# Extra SuperMini mid-board pads & battery pads:
-#  25: P1.01  26: P1.02  27: P1.07  28: B+ (LiPo/Charger 3.7-4.2V)  29: B- (GND)
+from typing import List, Tuple
 
+# Physical pad number mapping on SuperMini_nRF52840 footprint (1..29)
 SUPERMINI_PADS = {
     "P0.06": 1,  "P0.08": 2,  "GND1": 3,  "GND2": 4,
     "P0.17": 5,  "P0.20": 6,  "P0.22": 7, "P0.24": 8,
@@ -29,6 +22,34 @@ SUPERMINI_PADS = {
     "VCC":   21, "RST":   22, "GND3":  23, "RAW":   24,
     "P1.01": 25, "P1.02": 26, "P1.07": 27, "B+":    28, "B-": 29,
 }
+
+# ==============================================================================
+# Gate #1 Tunable Parameters: SuperMini_nRF52840 Physical Pad Coordinates (mm)
+# Format: (pad_num_str, x_mm, y_mm, pad_dia_mm, drill_mm, shape)
+# When DZQJ ProMicro nRF52840 arrives, caliper-measure pads 25..29 (P1.01/1.02/1.07
+# and B+/B-), update ONLY the 5 extra-pad entries below, then run:
+#   python scripts/build.py pcb
+# ==============================================================================
+SUPERMINI_EDGE_LEFT_PADS: List[Tuple[str, float, float, float, float, str]] = [
+    (str(i + 1), -7.62, -13.97 + i * 2.54, 1.75, 1.05, "rect" if i == 0 else "circle")
+    for i in range(12)
+]
+SUPERMINI_EDGE_RIGHT_PADS: List[Tuple[str, float, float, float, float, str]] = [
+    (str(24 - i), +7.62, -13.97 + i * 2.54, 1.75, 1.05, "rect" if (24 - i) == 24 else "circle")
+    for i in range(12)
+]
+SUPERMINI_EXTRA_PADS: List[Tuple[str, float, float, float, float, str]] = [
+    # Mid-board pads (P1.01=25, P1.02=26, P1.07=27) — VERIFY WITH CALIPER AT GATE #1
+    ("25", -2.54, +11.43, 1.70, 1.00, "circle"),  # P1.01
+    ("26",  0.00, +11.43, 1.70, 1.00, "circle"),  # P1.02
+    ("27", +2.54, +11.43, 1.70, 1.00, "circle"),  # P1.07
+    # Battery pads (B+=28, B-=29) — VERIFY WITH CALIPER AT GATE #1
+    ("28", +2.54, -10.16, 1.75, 1.00, "rect"),    # B+
+    ("29", -2.54, -10.16, 1.75, 1.00, "circle"),  # B-
+]
+SUPERMINI_ALL_PADS: List[Tuple[str, float, float, float, float, str]] = (
+    SUPERMINI_EDGE_LEFT_PADS + SUPERMINI_EDGE_RIGHT_PADS + SUPERMINI_EXTRA_PADS
+)
 
 # ZMK devicetree macro equivalents for nice_nano_v2
 ZMK_GPIO = {
@@ -84,8 +105,10 @@ RIGHT_PINOUT = {
     "ENC_B":      "P1.01",  # Right EC11 Rotary Encoder B (SuperMini mid-board pad)
 }
 
-# Encoder push-switch matrix assignments (use spare slots in Row 5!)
-# Left Row 5 has 5 keys (COL0..COL4) -> Mouse middle-click uses (ROW5, COL5)!
+# Encoder push-switch matrix assignments (use spare slots in Row 5)
 LEFT_ENC_SW_RC = (5, 5)
-# Right Row 5 has 7 keys (COL0..COL6) -> EC11 push-switch uses (ROW5, COL8)!
 RIGHT_ENC_SW_RC = (5, 8)
+
+# Per-key RGB chain lengths (37 Left + 49 Right = 86 pure per-key SK6812MINI-E)
+LEFT_LED_COUNT = 37
+RIGHT_LED_COUNT = 49

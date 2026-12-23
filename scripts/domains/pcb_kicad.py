@@ -20,17 +20,20 @@ import uuid
 from pathlib import Path
 from typing import Dict, List, Tuple
 
-from layout_spec import (
+import sys
+_SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+
+from spec.paths import ROOT, DIR_KICAD as KICAD_DIR
+from spec.layout import (
     U, CASE_Y_MIN, FOREHEAD_Y_BOT, STAB_2U_OFFSET_X,
     build_keys, build_forehead_modules, build_mounting_holes, get_pcb_outline,
     KeyDef, ModuleBox, HoleDef,
 )
-from pinout_spec import (
-    SUPERMINI_PADS, LEFT_PINOUT, RIGHT_PINOUT, LEFT_ENC_SW_RC, RIGHT_ENC_SW_RC,
+from spec.pinout import (
+    SUPERMINI_PADS, SUPERMINI_ALL_PADS, LEFT_PINOUT, RIGHT_PINOUT, LEFT_ENC_SW_RC, RIGHT_ENC_SW_RC,
 )
-
-ROOT = Path(__file__).resolve().parent.parent
-KICAD_DIR = ROOT / "hardware" / "kicad"
 PRETTY_DIR = KICAD_DIR / "Split75.pretty"
 PRETTY_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -170,22 +173,9 @@ def build_footprint_library() -> Dict[str, str]:
         f'  (fp_text user "B+" (at 2.54 -7.7 0) (layer "F.SilkS") (effects (font (size 0.85 0.85) (thickness 0.15))) (uuid "{uid()}"))',
         f'  (fp_text user "101 102 107" (at 0 9.0 0) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.14))) (uuid "{uid()}"))',
     ]
-    # Left column pads 1..12 (x = -7.62, y from -13.97 to +13.97 step 2.54)
-    for i in range(12):
-        y = -13.97 + i * 2.54
-        f.append(pad_tht(str(i + 1), -7.62, y, 1.75, 1.05, "rect" if i == 0 else "circle"))
-    # Right column pads 24..13 top->bottom (pad 24=RAW at top, pad 13=P0.09 at bottom)
-    for i in range(12):
-        pad_num = 24 - i
-        y = -13.97 + i * 2.54
-        f.append(pad_tht(str(pad_num), +7.62, y, 1.75, 1.05, "rect" if pad_num == 24 else "circle"))
-    # Extra mid-board pads (P1.01=25, P1.02=26, P1.07=27 near lower middle of SuperMini)
-    f.append(pad_tht("25", -2.54, +11.43, 1.70, 1.00, "circle"))  # P1.01
-    f.append(pad_tht("26",  0.00, +11.43, 1.70, 1.00, "circle"))  # P1.02
-    f.append(pad_tht("27", +2.54, +11.43, 1.70, 1.00, "circle"))  # P1.07
-    # Battery B+ (28) and B- (29) near upper middle
-    f.append(pad_tht("28", +2.54, -10.16, 1.75, 1.00, "rect"))    # B+
-    f.append(pad_tht("29", -2.54, -10.16, 1.75, 1.00, "circle"))  # B-
+    # All 29 pads driven directly from Layer 0 spec.pinout.SUPERMINI_ALL_PADS (Gate #1 SSOT)
+    for pnum, px, py, pdia, pdrill, pshape in SUPERMINI_ALL_PADS:
+        f.append(pad_tht(pnum, px, py, pdia, pdrill, pshape))
     f.append(')')
     fps["SuperMini_nRF52840"] = f
 
@@ -1106,7 +1096,7 @@ def generate_pcb(
     return cpl_rows
 
 
-def main():
+def run():
     keys = build_keys()
     mods = build_forehead_modules()
     holes = build_mounting_holes()
@@ -1139,4 +1129,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    run()

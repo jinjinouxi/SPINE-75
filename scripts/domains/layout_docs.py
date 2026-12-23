@@ -1,28 +1,29 @@
-"""
-Step 1 Generator for Split75-ChocV2:
-  1. Emits Ergogen v4 config (ergogen/config.yaml) from single source of truth.
-  2. Emits precision DXFs:
-       - hardware/case/pcb_left_outline.dxf
-       - hardware/case/pcb_right_outline.dxf
-       - hardware/case/plate_left_1.2mm.dxf
-       - hardware/case/plate_right_1.2mm.dxf
-       - hardware/case/merged_check.dxf
-  3. Emits high-resolution engineering blueprint SVG:
-       - hardware/case/step1_layout_preview.svg
-  4. Emits docs/coordinates.json & docs/coordinates_summary.md.
-  5. Runs automated geometric collision & clearance audit.
+"""Domain 1 (Layout Reference & 2D Geometric Audit): PCB Outlines, Blueprint SVG & Coordinate Docs.
+
+Decoupled from: Plate/Foam fabrication (Domain 2) and legacy Ergogen scaffolding.
+Outputs:
+  - hardware/case/pcb_left_outline.dxf
+  - hardware/case/pcb_right_outline.dxf
+  - hardware/case/merged_check.dxf
+  - hardware/case/step1_layout_preview.svg
+  - docs/coordinates.json
+  - docs/coordinates_summary.md
 """
 
 import json
 import math
-import os
+import sys
 from pathlib import Path
 from typing import List, Tuple
 
 import ezdxf
 import svgwrite
 
-from layout_spec import (
+_SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+
+from spec.layout import (
     U, TOTAL_WIDTH_U, KEY_GRID_W, KEY_GRID_H,
     CASE_X_MIN, CASE_X_MAX, CASE_Y_MIN, CASE_Y_MAX,
     FOREHEAD_Y_TOP, FOREHEAD_Y_BOT, FOREHEAD_H,
@@ -32,203 +33,15 @@ from layout_spec import (
     KeyDef, ModuleBox, HoleDef, MagnetDef,
     build_keys, build_forehead_modules, build_mounting_holes, build_magnets,
     get_case_outline, get_pcb_outline, get_plate_outline,
+    switch_rect_pts, stabilized_2u_plate_cutout_polys,
     export_summary_dict,
 )
+from spec.paths import ROOT, DIR_CASE, DIR_DOCS
 
-ROOT = Path(__file__).resolve().parent.parent
-DIR_ERGOGEN = ROOT / "ergogen"
-DIR_CASE = ROOT / "hardware" / "case"
-DIR_DOCS = ROOT / "docs"
-
-
-# ==============================================================================
-# 1. Unified 2U Switch + MX Plate-Mount Stabilizer Cutout (South-wire)
-# ==============================================================================
-def switch_rect_pts(cx: float, cy: float, size: float = SWITCH_CUTOUT, corner_relief: float = 0.35) -> List[Tuple[float, float]]:
-    """
-    14.00 x 14.00 mm Choc V2 switch cutout with tiny 0.35mm CNC corner dogbone reliefs
-    so JLCPCB's Ø1.0mm FR4 router bit leaves zero rounded corner interference on 13.95mm switch housings.
-    """
-    h = size / 2.0
-    if corner_relief <= 0.0:
-        return [
-            (cx - h, cy - h),
-            (cx + h, cy - h),
-            (cx + h, cy + h),
-            (cx - h, cy + h),
-        ]
-    r = corner_relief
-    # Subtle outward micro-dogbone notches along X at the 4 corners (leaves full snap-fit ledges on N/S clips!)
-    return [
-        (cx - h - r, cy - h),
-        (cx + h + r, cy - h),
-        (cx + h + r, cy - h + r),
-        (cx + h,     cy - h + r),
-        (cx + h,     cy + h - r),
-        (cx + h + r, cy + h - r),
-        (cx + h + r, cy + h),
-        (cx - h - r, cy + h),
-        (cx - h - r, cy + h - r),
-        (cx - h,     cy + h - r),
-        (cx - h,     cy - h + r),
-        (cx - h - r, cy - h + r),
-    ]
+DIR_CASE.mkdir(parents=True, exist_ok=True)
+DIR_DOCS.mkdir(parents=True, exist_ok=True)
 
 
-def stabilized_2u_plate_cutout_polys(cx: float, cy: float) -> List[List[Tuple[float, float]]]:
-    """
-    Returns clean closed polygon(s) for a 1.2mm FR4 plate cutout of a 2U MX plate-mount
-    low-profile stabilizer (straight-line ±11.938mm, wire on South/+Y side to clear
-    north-facing SK6812 MINI-E LED).
-    Notice:
-      - Switch square: x in [-6.95, +6.95], y in [-6.95, +6.95]
-      - Left/Right stab pockets: x in [±11.938 - 3.375, ±11.938 + 3.375] = [±8.563, ±15.313]
-      - Gap between switch edge (6.95) and stab inner edge (8.563) = 1.613 mm solid bridge!
-      - South wire channel connects switch pocket & stab pockets along y in [+4.2, +7.0]
-        so the stabilizer wire passes cleanly with zero interference.
-    We emit a single unified closed polygon (standard Swillkb/ai03 plate-mount style) so
-    CNC milling on 1.2mm FR4 produces one clean connected opening!
-    """
-    sw = SWITCH_CUTOUT / 2.0         # 6.95 mm
-    sx_in = STAB_2U_OFFSET_X - STAB_HOUSING_W / 2.0   # 8.563 mm
-    sx_out = STAB_2U_OFFSET_X + STAB_HOUSING_W / 2.0  # 15.313 mm
-    y_st_n = -STAB_TOP_EXT           # -6.75 mm (North)
-    y_st_s = +STAB_BOT_EXT           # +7.25 mm (South, wire side)
-    y_wire_n = +4.20                 # South wire bridge top
-    y_wire_s = +7.00                 # South wire bridge bottom
-
-    # Single unified closed polygon traversing clockwise in layout coords (+X right, +Y down)
-    pts = [
-        # Start top-left of Left Stabilizer
-        (cx - sx_out, cy + y_st_n),
-        (cx - sx_in,  cy + y_st_n),
-        # Down inner edge of Left Stabilizer to wire channel
-        (cx - sx_in,  cy + y_wire_n),
-        # Right across bridge to Left edge of Switch cutout
-        (cx - sw,     cy + y_wire_n),
-        # Up Left edge of Switch cutout
-        (cx - sw,     cy - sw),
-        # Across North edge of Switch cutout
-        (cx + sw,     cy - sw),
-        # Down Right edge of Switch cutout to wire channel
-        (cx + sw,     cy + y_wire_n),
-        # Right across bridge to inner edge of Right Stabilizer
-        (cx + sx_in,  cy + y_wire_n),
-        # Up inner edge of Right Stabilizer
-        (cx + sx_in,  cy + y_st_n),
-        # Across North edge of Right Stabilizer
-        (cx + sx_out, cy + y_st_n),
-        # Down outer edge of Right Stabilizer
-        (cx + sx_out, cy + y_st_s),
-        # Across South edge of Right Stabilizer
-        (cx + sx_in,  cy + y_st_s),
-        # Slight step to South wire channel
-        (cx + sx_in,  cy + y_wire_s),
-        # Across South edge of Switch & Left wire channel
-        (cx - sx_in,  cy + y_wire_s),
-        # Step to South edge of Left Stabilizer
-        (cx - sx_in,  cy + y_st_s),
-        # Across South edge of Left Stabilizer
-        (cx - sx_out, cy + y_st_s),
-    ]
-    return [pts]
-
-
-# ==============================================================================
-# 2. Ergogen v4 YAML Generator
-# ==============================================================================
-def generate_ergogen_yaml(keys: List[KeyDef]) -> Path:
-    """
-    Generate a clean, valid Ergogen v4 config.yaml encoding all 86 exact keys
-    plus interlocking left/right PCB & case outlines so Ergogen can build base
-    KiCad/DXF assets cleanly.
-    """
-    lines = [
-        "# Auto-generated by scripts/generate_step1.py from scripts/layout_spec.py",
-        "# Split75-ChocV2: 16U True Split Low-Profile Keyboard (Left 37 + Right 49 = 86 keys)",
-        "units:",
-        f"  u: {U}",
-        f"  cutout: {SWITCH_CUTOUT}",
-        "",
-        "points:",
-        "  zones:",
-    ]
-
-    # Emit each key as a precise 1-point zone (guarantees 0.000mm drift on row-staggered ANSI 75%)
-    for k in keys:
-        x_erg = round(k.cx, 4)
-        y_erg = round(-k.cy, 4)  # Ergogen uses +Y up
-        safe_name = k.key_id.lower()
-        lines.extend([
-            f"    {safe_name}:",
-            f"      anchor:",
-            f"        shift: [{x_erg}, {y_erg}]",
-            f"      key:",
-            f"        width: {round(k.w_u * U - 1.0, 3)}",
-            f"        height: {round(U - 1.0, 3)}",
-            f"        tags: [{k.side.lower()}_key, row_{k.row}{', stab' if k.stab else ''}]",
-        ])
-
-    lines.extend([
-        "",
-        "outlines:",
-        "  pcb_left:",
-        "    - what: polygon",
-        "      points:",
-    ])
-    for px, py in get_pcb_outline("L"):
-        lines.append(f"        - shift: [{round(px, 4)}, {round(-py, 4)}]")
-
-    lines.extend([
-        "  pcb_right:",
-        "    - what: polygon",
-        "      points:",
-    ])
-    for px, py in get_pcb_outline("R"):
-        lines.append(f"        - shift: [{round(px, 4)}, {round(-py, 4)}]")
-
-    lines.extend([
-        "  case_left:",
-        "    - what: polygon",
-        "      points:",
-    ])
-    for px, py in get_case_outline("L"):
-        lines.append(f"        - shift: [{round(px, 4)}, {round(-py, 4)}]")
-
-    lines.extend([
-        "  case_right:",
-        "    - what: polygon",
-        "      points:",
-    ])
-    for px, py in get_case_outline("R"):
-        lines.append(f"        - shift: [{round(px, 4)}, {round(-py, 4)}]")
-
-    lines.extend([
-        "  keys_preview:",
-        "    - what: rectangle",
-        "      where: true",
-        "      size: [u - 1.0, u - 1.0]",
-        "  combo_preview:",
-        "    - name: case_left",
-        "    - operation: stack",
-        "      name: case_right",
-        "    - operation: stack",
-        "      name: pcb_left",
-        "    - operation: stack",
-        "      name: pcb_right",
-        "    - operation: stack",
-        "      name: keys_preview",
-        "",
-    ])
-
-    out_path = DIR_ERGOGEN / "config.yaml"
-    out_path.write_text("\n".join(lines), encoding="utf-8")
-    return out_path
-
-
-# ==============================================================================
-# 3. Precision DXF Exporters (Cartesian +Y Up)
-# ==============================================================================
 def to_dxf_pts(pts: List[Tuple[float, float]]) -> List[Tuple[float, float]]:
     return [(round(x, 4), round(-y, 4)) for x, y in pts]
 
@@ -274,37 +87,6 @@ def export_pcb_dxf(side: str, mods: List[ModuleBox], holes: List[HoleDef]) -> Pa
                 msp.add_circle((round(m.cx, 4), round(-m.cy, 4)), radius=m.radius, dxfattribs={"layer": "KEEPOUT_REF"})
 
     out_path = DIR_CASE / f"pcb_{'left' if side == 'L' else 'right'}_outline.dxf"
-    doc.saveas(out_path)
-    return out_path
-
-
-def export_plate_dxf(side: str, keys: List[KeyDef], holes: List[HoleDef]) -> Path:
-    doc = ezdxf.new("R2010")
-    doc.units = ezdxf.units.MM
-    msp = doc.modelspace()
-    doc.layers.add("OUTLINE", color=7)
-    doc.layers.add("SWITCH_CUTOUTS", color=1)
-    doc.layers.add("STAB_CUTOUTS", color=6)
-    doc.layers.add("MOUNT_HOLES", color=3)
-
-    plate_poly = get_plate_outline(side)
-    add_closed_poly(msp, plate_poly, "OUTLINE")
-
-    for k in keys:
-        if k.side != side:
-            continue
-        if k.stab:
-            for poly in stabilized_2u_plate_cutout_polys(k.cx, k.cy):
-                add_closed_poly(msp, poly, "STAB_CUTOUTS")
-        else:
-            add_closed_poly(msp, switch_rect_pts(k.cx, k.cy), "SWITCH_CUTOUTS")
-
-    # Include all case M2 holes that fall inside the plate Y range (y >= FOREHEAD_Y_BOT)
-    for h in holes:
-        if h.side == side and h.cy >= FOREHEAD_Y_BOT + 1.0:
-            msp.add_circle((round(h.cx, 4), round(-h.cy, 4)), radius=h.dia / 2.0, dxfattribs={"layer": "MOUNT_HOLES"})
-
-    out_path = DIR_CASE / f"plate_{'left' if side == 'L' else 'right'}_1.2mm.dxf"
     doc.saveas(out_path)
     return out_path
 
@@ -825,18 +607,14 @@ def write_docs(summary: dict, audit: dict):
 
     (DIR_DOCS / "coordinates_summary.md").write_text("\n".join(md), encoding="utf-8")
 
-
-def main():
+def run():
     keys = build_keys()
     mods = build_forehead_modules()
     holes = build_mounting_holes()
     mags = build_magnets()
 
-    erg_path = generate_ergogen_yaml(keys)
     pcb_l = export_pcb_dxf("L", mods, holes)
     pcb_r = export_pcb_dxf("R", mods, holes)
-    plt_l = export_plate_dxf("L", keys, holes)
-    plt_r = export_plate_dxf("R", keys, holes)
     mrg = export_merged_check_dxf(keys, mods, holes, mags)
     svg = export_blueprint_svg(keys, mods, holes, mags)
 
@@ -844,19 +622,16 @@ def main():
     summary = export_summary_dict()
     write_docs(summary, audit)
 
-    print("Generated files:")
-    for p in (erg_path, pcb_l, pcb_r, plt_l, plt_r, mrg, svg):
+    print("[Domain 1: Layout Reference & 2D Audit]")
+    for p in (pcb_l, pcb_r, mrg, svg):
         print(f"  - {p.relative_to(ROOT)}")
-    print("\nGeometric Audit:")
     for c in audit["checks"]:
         print(f"  [OK] {c}")
     if audit["errors"]:
-        print("ERRORS:")
         for e in audit["errors"]:
             print(f"  [ERR] {e}")
         raise SystemExit(1)
-    print("\nALL CHECKS PASSED (0 collisions).")
 
 
 if __name__ == "__main__":
-    main()
+    run()

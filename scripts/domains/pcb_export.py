@@ -35,11 +35,16 @@ from typing import Dict, List, Tuple
 
 import pcbnew
 
-ROOT = Path(__file__).resolve().parent.parent
-KICAD_DIR = ROOT / "hardware" / "kicad"
-PROD_DIR = KICAD_DIR / "production"
-PANEL_DIR = KICAD_DIR / "split75_panel"
-KICAD_CLI = r"C:\Users\admin\AppData\Local\Programs\KiCad\10.0\bin\kicad-cli.exe"
+import sys
+_SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+
+from spec.paths import (
+    ROOT, DIR_KICAD as KICAD_DIR, DIR_KICAD_PROD as PROD_DIR,
+    DIR_KICAD_PANEL as PANEL_DIR, find_kicad_cli,
+)
+KICAD_CLI = str(find_kicad_cli())
 
 SMT_LCSC_MAP = {
     ("1N4148W",      "D_SOD-123"):             ("1N4148W",      "SOD-123",      "C81598"),
@@ -352,7 +357,7 @@ def build_smt_rail_panel() -> Path:
     return panel_pcb
 
 
-def main():
+def run():
     print("=== 1. Building Factory-Grade 5mm-Rail JLCPCB SMT Panel (Left + Right) ===")
     panel_pcb = build_smt_rail_panel()
     panel_drc = PANEL_DIR / "drc_report.json"
@@ -384,4 +389,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    run()
